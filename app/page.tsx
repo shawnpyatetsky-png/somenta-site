@@ -130,6 +130,8 @@ const CSS = `
 
     /* Mobile rhythm — tighter gutters, calmer vertical spacing */
     section:not(.np-hero-section){padding:4.5rem 1.25rem!important}
+    #np-stories{padding-bottom:0!important}
+    .np-final-cta{padding-top:3rem!important}
     footer{padding:2rem 1.25rem!important}
     .np-who-card{padding:1.6rem 0.25rem!important;gap:1.1rem!important}
 
@@ -1276,7 +1278,7 @@ function ChangesSection() {
   const firstName = item.name.split(/[,·]/)[0].trim()
 
   return (
-    <section id="np-stories" style={{ background: P.green, padding: '8rem 3rem 4.5rem' }}>
+    <section id="np-stories" style={{ background: P.green, padding: '8rem 3rem 0' }}>
       <div style={{ maxWidth: 1100, margin: '0 auto' }}>
 
         <div className="np-changes-grid" style={{ display: 'grid', gridTemplateColumns: '38% 1fr', gap: '5rem', alignItems: 'end' }}>
@@ -1409,11 +1411,8 @@ function ChangesSection() {
 // ── Final CTA ─────────────────────────────────────────────────────────────────
 function FinalCTASection() {
   return (
-    <section style={{ background: P.green, padding: '2rem 3rem 8rem', textAlign: 'center' }}>
+    <section className="np-final-cta" style={{ background: P.green, padding: '5rem 3rem 8rem', textAlign: 'center' }}>
       <div style={{ maxWidth: 680, margin: '0 auto' }}>
-        <Reveal>
-          <div aria-hidden="true" style={{ width: 1, height: 64, background: 'rgba(247,243,236,0.35)', margin: '0 auto 3rem' }} />
-        </Reveal>
         <Reveal>
           <h2 style={{
             ...serif,
