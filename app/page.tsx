@@ -78,10 +78,18 @@ const CSS = `
   .np-week-day:not(.np-week-day-active):hover{transform:translateY(-1px)}
   .np-week-day:not(.np-week-day-active):hover{background:rgba(184,80,48,0.05)!important}
 
+  .np-new-short{display:none}
+  @media(max-width:600px){
+    .np-nav-new{display:none!important}
+    .np-hero-new{display:block!important}
+  }
+
   @media(max-width:860px){
     /* Nav — flex on mobile so CTA sits at far right */
     .np-nav-links{display:none!important}
     .np-nav-cta{padding:10px 16px!important;font-size:13px!important}
+    .np-new-full{display:none}
+    .np-new-short{display:inline!important}
     .np-nav-inner{display:flex!important;justify-content:space-between!important;align-items:center!important;grid-template-columns:unset!important;gap:0!important}
 
     /* Hero */
@@ -219,7 +227,7 @@ const WHO_ICONS: Record<string, ReactNode> = {
 
 // ── Feature icons ─────────────────────────────────────────────────────────────
 const ICONS: Record<string, ReactNode> = {
-  'The Daily Drop': (
+  'Monday themes': (
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
       <line x1="3" y1="12" x2="4.5" y2="12" strokeOpacity="0.4" />
       <line x1="6.5" y1="9" x2="6.5" y2="15" strokeOpacity="0.6" />
@@ -229,13 +237,13 @@ const ICONS: Record<string, ReactNode> = {
       <line x1="18.5" y1="11.5" x2="18.5" y2="12.5" strokeOpacity="0.35" />
     </svg>
   ),
-  'Guided Classes': (
+  'Breathwork & meditation': (
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
       <path d="M2 12 C4.5 7 7.5 7 9.5 12 C11.5 17 14.5 17 16.5 12 C18.5 7 21 7 22 12" />
       <path d="M5 17.5 C6.2 15.2 7.8 15.2 9 17.5" strokeOpacity="0.38" />
     </svg>
   ),
-  'Integration Circles': (
+  'Share circles': (
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
       <circle cx="8" cy="8" r="3" />
       <circle cx="16" cy="8" r="3" />
@@ -245,16 +253,16 @@ const ICONS: Record<string, ReactNode> = {
       <line x1="15" y1="10.6" x2="13" y2="14" />
     </svg>
   ),
-  'The Practice Room': (
+  'Life experiments': (
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M4 5 C4 5 8 4 12 5 L12 20 C8 19 4 20 4 20 Z" />
-      <path d="M20 5 C20 5 16 4 12 5 L12 20 C16 19 20 20 20 20 Z" />
-      <line x1="15" y1="9" x2="18" y2="9" />
-      <line x1="15" y1="12.5" x2="18" y2="12.5" />
-      <line x1="15" y1="16" x2="17" y2="16" />
+      <path d="M9.5 3 L14.5 3" />
+      <path d="M10.5 3 L10.5 9 L5.2 18.2 C4.6 19.3 5.3 20.5 6.5 20.5 L17.5 20.5 C18.7 20.5 19.4 19.3 18.8 18.2 L13.5 9 L13.5 3" />
+      <path d="M7.6 15 L16.4 15" strokeOpacity="0.5" />
+      <circle cx="10.5" cy="17.6" r="0.6" strokeOpacity="0.6" />
+      <circle cx="13.6" cy="17.9" r="0.4" strokeOpacity="0.6" />
     </svg>
   ),
-  'Connection Events': (
+  'Coaches & tracks': (
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
       <circle cx="8.5" cy="7.5" r="2.5" />
       <circle cx="15.5" cy="7.5" r="2.5" />
@@ -263,7 +271,7 @@ const ICONS: Record<string, ReactNode> = {
       <path d="M10.5 18.5 C10.5 16.5 13.5 16.5 13.5 18.5" />
     </svg>
   ),
-  'Monthly Ritual': (
+  'Monthly events': (
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
       <circle cx="12" cy="8.5" r="3" />
       <path d="M6 21 C6 17 8.5 15 12 15 C15.5 15 18 17 18 21" />
@@ -289,65 +297,52 @@ const JL = (s: string) => <><span style={{ fontSize: '8.5px', fontWeight: 700, l
 
 const WEEK_DAYS = [
   {
-    num: '01', day: 'Monday', tag: 'Async Drop',
-    theme: 'Establishing Safety',
+    day: 'Monday', tag: 'New Theme · Live Meditation',
+    theme: 'A new theme begins',
     sentences: [
-      AL('2-minute guided body scan to help you find a physical sense of calm.'),
-      <>The week&rsquo;s new theme arrives {EM('softly, without demand.')} Set your intention, then step away.</>,
-    ],
-  },
-  {
-    num: '02', day: 'Tuesday', tag: 'Async Drop & Practice Room',
-    theme: 'Observing the Tension',
-    sentences: [
-      AL('2-minute guided somatic practice to gently notice physical holding.'),
+      <>This week&rsquo;s theme lands in the community, with short audios, micro-practices, and prompts to {EM('carry with you through the week.')}</>,
       JL('Without trying to fix or judge it, where is your body currently holding tension or bracing against change?'),
-      <>Your daily practice continues — complete it on your own time. Or do it together: a 30-minute silent co-working session, {EM('the accountability of being in the room')} without the pressure of speaking.</>,
+      'Live meditation, morning and evening.',
     ],
   },
   {
-    num: '03', day: 'Wednesday', tag: 'Live Online Class',
-    theme: 'Live Somatic Regulation',
+    day: 'Tuesday', tag: 'Live Breathwork',
+    theme: 'Breathe together',
     sentences: [
-      'A 60-minute session safely guided by a somatic facilitator.',
-      <><strong style={{ fontWeight: 600, color: P.text }}>This week&rsquo;s focus: Body Awareness</strong></>,
-      <><span style={{ fontSize: '8.5px', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: P.rust, marginRight: '0.45rem' }}>Class</span><em style={{ fontStyle: 'italic' }}>Through a <strong style={{ fontWeight: 600 }}>guided meditation</strong>, you will explore where your emotions live in your body, ask what they might be needing, and close with a moment of appreciation for the parts of yourself that often go unnoticed.</em></>,
-      EM('The session your nervous system has been waiting for.'),
+      '20-minute live breathwork, morning and evening.',
+      EM('Drop in when it fits your day. Come as often as you like.'),
     ],
   },
   {
-    num: '04', day: 'Thursday', tag: 'Async Drop & Practice Room',
-    theme: 'Reflection & Undoing',
+    day: 'Wednesday', tag: 'Live Practice & Share Circle',
+    theme: 'Practice, share, connect',
     sentences: [
-      AL('2-minute guided somatic unwinding.'),
-      JL('Reflecting on what surfaced during yesterday\'s live class, what physical tension or "armor" are you finally giving yourself permission to let go of?'),
-      <>Your daily practice continues. Another chance to drop into the Practice Room for {EM('quiet, shared accountability.')} No performance required.</>,
+      'A short practice, then a share circle, then time to just talk. Different every week.',
+      EM('Open to every member, and kept small so everyone has room to share.'),
     ],
   },
   {
-    num: '05', day: 'Friday', tag: 'Async Drop',
-    theme: 'Inviting the Good',
+    day: 'Thursday', tag: 'Life Experiment · Live Breathwork',
+    theme: 'This week\u2019s life experiment',
     sentences: [
-      'A final 2-minute guided practice to gently close the week.',
-      EM('Let what landed, land.'),
+      <>One small thing to try in your real life this week. Then {EM('notice what happens.')}</>,
+      '20-minute live breathwork, morning and evening.',
     ],
   },
   {
-    num: '06', day: 'Saturday', tag: 'Rest',
-    theme: 'Integration in the Wild',
+    day: 'Friday', tag: 'Journaling Room',
+    theme: 'Write it down',
     sentences: [
-      'No drops. No classes. Let the week settle into your body.',
-      EM('Give yourself full permission to rest, unplug, and simply experience your daily life.'),
+      'A quiet live room on Friday mornings to journal alongside other members.',
+      EM('No sharing required. Just the company of people doing the same thing.'),
     ],
   },
   {
-    num: '07', day: 'Sunday', tag: 'Share Pod · 12-Week Sprint',
-    theme: 'Translation into Action',
+    day: 'Sunday', tag: 'Live Practice & Share Circle',
+    theme: 'Close the week together',
     sentences: [
-      "A closed circle of 8 to 10 peers, safely guided by a dedicated facilitator.",
-      EM("Every Sunday is your space to process the week’s insights and translate them into ongoing growth."),
-      <><strong style={{ fontWeight: 600, color: P.text }}>This week&rsquo;s focus: The Body</strong></>,
-      "You will share the physical tension that surfaced over the last few days, and together, set a new, small physical commitment for the week ahead.",
+      'A short practice and a share circle to talk through what came up this week.',
+      EM('Small circles, so there is room for everyone to be heard.'),
     ],
   },
 ]
@@ -358,12 +353,6 @@ const TESTIMONIALS = [
   { outcome: 'Staying grounded, not scattered', quote: "It's an active group with great leaders/coaches and good interactive workshops… that really help ground and bring yourself into your body and the present.", name: 'Evan, Founding Member', photo: '/assets/evan.jpg' },
 ]
 
-const STEPS = [
-  { num: '01', title: 'Find your path', body: "Take our 2-minute assessment to explore your current needs. Based on your results, we will match you with the path and level of commitment that is exactly right for you.", aside: null },
-  { num: '02', title: 'Step into your matched path', body: 'Because our community scales to your current energy levels, your assessment will guide you to the container that is exactly right for you.', aside: 'If you are ready for deep, reflective work, you will be matched with an intimate 8-to-10 person pod for a 12-week live share circle sprint. If you require a lighter commitment right now, you will be guided to our Foundation tier, giving you access to our large-group classes and events at your own pace.' },
-  { num: '03', title: 'Show up daily & weekly', body: 'Engage with our Daily Async Drops (short somatic audios and journal prompts) and our live Wednesday Regulation Class to actively calm your nervous system.', aside: null },
-  { num: '04', title: 'Stay connected', body: 'Between sessions, your community is always there. Drop into our live Practice Rooms for silent social accountability, or lean on your pod as you translate your insights into daily action.', aside: null },
-]
 
 // ── Hero quote data ───────────────────────────────────────────────────────────
 const HERO_QUOTES = [
@@ -412,7 +401,7 @@ function Nav() {
       </button>
       {/* Links center */}
       <div className="np-nav-links" style={{ display: 'flex', gap: '32px', justifyContent: 'center' }}>
-        {([['np-value', "What\u2019s Inside"], ['np-stories', 'Transformations'], ['np-how', 'Getting Started'], ['np-faq', 'FAQ']] as [string, string][]).map(([id, label]) => (
+        {([['np-value', "What\u2019s Inside"], ['np-stories', 'Transformations'], ['np-faq', 'FAQ']] as [string, string][]).map(([id, label]) => (
           <button key={id} onClick={() => go(id)} className="np-nav-link" style={{
             background: 'none', border: 'none', cursor: 'pointer',
             fontSize: '13.5px', color: P.text,
@@ -424,6 +413,17 @@ function Nav() {
       </div>
       {/* Right cluster: log in (existing members) + primary CTA */}
       <div style={{ justifySelf: 'end', display: 'flex', alignItems: 'center', gap: 'clamp(12px, 2vw, 22px)' }}>
+        <a
+          href="/new-to-plant-medicine"
+          className="np-nav-link np-nav-new"
+          style={{
+            textDecoration: 'none', color: P.rust,
+            fontSize: '13.5px', letterSpacing: '0.01em', whiteSpace: 'nowrap',
+          }}
+        >
+          <span className="np-new-full">New to plant medicine?</span>
+          <span className="np-new-short">New here?</span>
+        </a>
         <a
           href="https://community.joinsomenta.com"
           target="_blank"
@@ -440,7 +440,7 @@ function Nav() {
           <button className="np-btn-outline np-nav-cta" style={{
             background: 'transparent', color: P.accent, border: `1.5px solid ${P.accent}`,
             borderRadius: 100, padding: '14px 28px',
-            fontSize: '14px', fontWeight: 600, cursor: 'pointer', letterSpacing: '0.01em',
+            fontSize: '14px', fontWeight: 600, cursor: 'pointer', letterSpacing: '0.01em', whiteSpace: 'nowrap',
           }}>
             Find your path
           </button>
@@ -499,7 +499,7 @@ function Hero() {
 
           <Reveal>
             <p style={{ ...eyebrow, marginBottom: 24 }}>
-              For life after a retreat or plant medicine journey
+              Find people you can actually talk to.
             </p>
           </Reveal>
 
@@ -520,7 +520,7 @@ function Hero() {
                 fontSize: 'clamp(14px, min(1.2vw, 1.9vh), 17px)', lineHeight: 1.8,
                 color: P.text, margin: 0, opacity: 0.82,
               }}>
-                Daily somatic practices — breathwork, meditation, yoga nidra — plus a live weekly class and an intimate share pod of people who actually get it. So what shifted becomes how you live, before it fades.{' '}
+                Weekly themes, live breathwork and meditation, share circles, and monthly coach-led ceremonies with people who actually get it.{' '}
                 <em style={{ fontStyle: 'italic', fontWeight: 500 }}>Not another content library.</em>
               </p>
             </div>
@@ -532,6 +532,11 @@ function Hero() {
                 Find your path →
               </button>
             </a>
+            <div className="np-hero-new" style={{ display: 'none', marginTop: 18 }}>
+              <a href="/new-to-plant-medicine" style={{ color: P.rust, fontSize: '14px', textDecoration: 'none', borderBottom: '1px solid rgba(184,80,48,0.35)' }}>
+                New to plant medicine? Start here
+              </a>
+            </div>
           </Reveal>
 
         </div>
@@ -666,7 +671,7 @@ function PhilosophySection() {
             fontSize: 'clamp(16.5px, 1.5vw, 20px)', lineHeight: 1.7,
             color: 'rgba(247,243,236,0.85)', maxWidth: '44ch', margin: '0 auto',
           }}>
-            Profound experiences can leave you feeling disconnected from the everyday world. Your journey makes more sense when you are truly seen and heard by others.
+            Profound experiences can leave you feeling disconnected after you return. Your journey makes more sense when you are seen, heard, and truly supported by others.
           </p>
         </Reveal>
         <Reveal d={3}>
@@ -703,27 +708,27 @@ function PhilosophySection() {
 // ── Practice (Value) ──────────────────────────────────────────────────────────
 const PILLARS = [
   {
-    num: '01', title: 'Daily Grounding', tag: 'Solo & Async', cue: 'View Practices',
-    desc: 'Translate your insights into lasting change, even on your busiest days.',
+    key: 'week', title: 'Every week', tag: 'At your own pace', cue: 'See more',
+    desc: 'A new theme every Monday, and small ways to live it out.',
     features: [
-      { name: 'The Daily Drop', body: <><strong style={{ fontWeight: 600 }}>5 minutes a day</strong> of guided somatic audios and journaling prompts based on our Weekly Focus.</> },
-      { name: 'The Practice Room', body: 'A quiet, dedicated live space to journal and reflect alongside others who are showing up too.' },
+      { name: 'Monday themes', body: 'Each week opens a new theme from a different part of integration, like mind, body, spirit, or relationships, with short audios, micro-practices, and prompts to carry through your week.' },
+      { name: 'Life experiments', body: 'One small thing to try in your real life each week, then notice what happens. Often something you would never have thought to do on your own.' },
     ],
   },
   {
-    num: '02', title: 'Live Regulation', tag: 'Large Group', cue: 'View Classes',
-    desc: 'Stay present and out of your head with expert-led somatic tracking.',
+    key: 'live', title: 'Live practice', tag: 'Most days', cue: 'See more',
+    desc: 'Breathe, sit, and share together, live, throughout the week.',
     features: [
-      { name: 'Guided Classes', body: 'Live weekly breathwork, meditation, and movement to recalibrate your nervous system.' },
-      { name: 'Monthly Ritual', body: 'A monthly chance to go deeper together — a focused practice, a new theme, or a ceremony like cacao.' },
+      { name: 'Breathwork & meditation', body: '20-minute live breathwork and meditation sessions, mornings and evenings. Join the ones that fit your day.' },
+      { name: 'Share circles', body: 'Small circles, open to every member, to talk through what is coming up with people who get it. Between circles, everyone in the community can message each other.' },
     ],
   },
   {
-    num: '03', title: 'Community Bonding', tag: 'Interactive', cue: 'View Gatherings',
-    desc: 'Process what is surfacing with peers who truly get it.',
+    key: 'deeper', title: 'Go deeper', tag: 'Coach-led', cue: 'See more',
+    desc: 'Monthly events, direct access to coaches, and short tracks when you want more.',
     features: [
-      { name: 'Integration Circles', body: 'Intimate, 12-week facilitated share pods with the same trusted people each time.' },
-      { name: 'Connection Events', body: 'Exclusive, capped gatherings with small breakout rooms to form real, lasting relationships.' },
+      { name: 'Monthly events', body: 'Once a month, a coach-led event for the whole community, like an online cacao ceremony or an emotional workshop. Plus extras like spiritual book clubs.' },
+      { name: 'Coaches & tracks', body: 'Message integration coaches 1:1, or ask them questions live in share circles. Short coach-led tracks go deeper on things like heartbreak, loss, and creativity.' },
     ],
   },
 ]
@@ -734,7 +739,7 @@ function PracticeSection() {
   return (
     <section id="np-value" className="np-grain" style={{ background: P.bg, padding: '8rem 3rem' }}>
       <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-        <div className="np-practice-grid" style={{ display: 'grid', gridTemplateColumns: '42% 58%', gap: '5rem', alignItems: 'start' }}>
+        <div className="np-practice-grid" style={{ display: 'grid', gridTemplateColumns: '42fr 58fr', gap: '5rem', alignItems: 'start' }}>
 
           <div className="np-practice-sticky" style={{ position: 'sticky', top: 110, display: 'flex', flexDirection: 'column' }}>
             <Reveal style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
@@ -778,7 +783,7 @@ function PracticeSection() {
             {PILLARS.map((pillar, i) => {
               const isOpen = openPillar === i
               return (
-                <Reveal key={pillar.num} d={i + 1 as 1 | 2 | 3}>
+                <Reveal key={pillar.key} d={i + 1 as 1 | 2 | 3}>
                   <div style={{ borderBottom: `1px solid ${P.div}` }}>
                     {/* Clickable pillar header */}
                     <button
@@ -789,9 +794,6 @@ function PracticeSection() {
                       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '1rem' }}>
                         <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.85rem', flex: 1 }}>
                           {/* Number */}
-                          <span style={{ ...serif, fontStyle: 'italic', fontSize: '12px', color: 'rgba(140,124,104,0.55)', fontWeight: 400, flexShrink: 0 }}>
-                            {pillar.num}
-                          </span>
                           <div style={{ flex: 1 }}>
                             {/* Title + tag */}
                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap', marginBottom: '0.4rem' }}>
@@ -887,8 +889,8 @@ const PHOTO_CARD_STYLE: CSSProperties = {
   width: 165, height: 274, flexShrink: 0,
   boxShadow: '0 4px 18px rgba(40,27,13,0.14)', background: '#E8E0D0',
 }
-const DAY_ABBR  = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-const DAY_DATES = ['18',  '19',  '20',  '21',  '22',  '23',  '24']
+const DAY_ABBR  = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sun']
+const DAY_DATES = ['18',  '19',  '20',  '21',  '22',  '24']
 
 const DAY_INACTIVE_BG = '#F5F0E8'  // all 7 cells when not selected
 const DAY_ACTIVE_BG   = '#EDE7D9'  // the one selected cell + content area
@@ -907,7 +909,6 @@ const MOBILE_BANNERS: Record<string, { src: string; pos: string }> = {
   Wednesday: { src: '/assets/Laying_meditation_park.jpg',   pos: 'center 55%' },
   Thursday:  { src: '/assets/reflection_undoing.jpg',       pos: 'center 86%' },
   Friday:    { src: '/assets/pexels-solo-meadow.jpg',       pos: 'center 92%' },
-  Saturday:  { src: '/assets/Integration_wild.jpg',         pos: '65% center' },
   Sunday:    { src: '/assets/inviting_good.jpg',            pos: 'center 52%' },
 }
 
@@ -917,7 +918,6 @@ const POLAROIDS: Record<string, { src: string; pos: string }> = {
   Tuesday:  { src: '/assets/body_scan.jpg',           pos: 'center center' },
   Thursday: { src: '/assets/reflection_undoing.jpg',  pos: 'center center' },
   Friday:   { src: '/assets/pexels-solo-meadow.jpg',  pos: 'center center' },
-  Saturday: { src: '/assets/Integration_wild.jpg',    pos: '65% center' },
 }
 
 // ── Shared day-panel frame: text column left, day-specific right column ──────
@@ -1003,8 +1003,8 @@ function ScheduleSection() {
   }
 
   const day = WEEK_DAYS[openDay]
-  const isWednesday = openDay === 2
-  const isSunday = openDay === 6
+  const isWednesday = day.day === 'Wednesday'
+  const isSunday = day.day === 'Sunday'
   const polaroid = POLAROIDS[day.day]
 
   return (
@@ -1021,7 +1021,7 @@ function ScheduleSection() {
           </h2>
           <p style={{ fontSize: '0.95rem', color: bodyText, lineHeight: 1.7, margin: '0 auto', maxWidth: '52ch', textAlign: 'center' }}>
             <span style={{ ...serif, fontStyle: 'italic', fontSize: '1.05rem', color: P.rust, fontWeight: 400 }}>Not another content library.</span>{' '}
-            Guided daily practices, live online classes, and a community that shows up with you — day after day.
+            Live practice most days, small share circles, and a community that shows up with you, week after week.
           </p>
         </Reveal>
 
@@ -1054,9 +1054,8 @@ function ScheduleSection() {
               {WEEK_DAYS.map((d, i) => {
                 const isActive = i === openDay
                 const isAnchorDay = d.day === 'Wednesday' || d.day === 'Sunday'
-                const isRestDay = d.day === 'Saturday'
-                const isPracticeDay = d.day === 'Tuesday' || d.day === 'Thursday'
-                const isAsyncDay = !isAnchorDay && !isRestDay && !isPracticeDay
+                                const isPracticeDay = d.day === 'Tuesday' || d.day === 'Thursday'
+                const isAsyncDay = !isAnchorDay && !isPracticeDay
                 return (
                   <button
                     key={d.day}
@@ -1118,7 +1117,7 @@ function ScheduleSection() {
                               }} />
                               Live
                             </>
-                          ) : 'Pod'}
+                          ) : 'Circle'}
                         </span>
                       ) : isPracticeDay ? (
                         <div style={{ display: 'flex', alignItems: 'flex-end', gap: '3px', height: 10 }}>
@@ -1171,9 +1170,6 @@ function ScheduleSection() {
                         <span style={{ fontSize: '9px', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#FDFBF6', lineHeight: 1 }}>Live</span>
                       </div>
                     </div>
-                    <p style={{ margin: '0.65rem 0 0', fontSize: '0.75rem', color: P.muted, lineHeight: 1.5, textAlign: 'center' }}>
-                      This week led by <strong style={{ fontWeight: 600, color: P.text }}>Britt</strong>, Somatic Facilitator
-                    </p>
                   </div>
                 </DayPanel>
               )}
@@ -1244,6 +1240,20 @@ function ScheduleSection() {
                 </DayPanel>
               )}
 
+            </div>
+
+            {/* Monthly event strip */}
+            <div className="np-month-strip" style={{
+              display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap',
+              padding: '1rem 1.6rem',
+              background: P.greenDeep,
+            }}>
+              <span style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(245,237,224,0.95)', background: 'rgba(245,237,224,0.14)', padding: '3px 9px', borderRadius: 100, lineHeight: 1.4 }}>
+                Once a month
+              </span>
+              <span style={{ fontSize: '0.875rem', color: 'rgba(245,237,224,0.88)', lineHeight: 1.6 }}>
+                A coach-led event for the whole community, like an <em style={{ ...serif, fontStyle: 'italic', fontSize: '0.95rem' }}>online cacao ceremony</em>, an emotional workshop, or a spiritual book club.
+              </span>
             </div>
 
           </div>
@@ -1410,72 +1420,6 @@ function ChangesSection() {
           </div>
         </Reveal>
 
-      </div>
-    </section>
-  )
-}
-
-// ── How ───────────────────────────────────────────────────────────────────────
-function HowSection() {
-  return (
-    <section id="np-how" className="np-grain" style={{ background: P.bgWarm, padding: '8rem 3rem' }}>
-      <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-        <Reveal style={{ marginBottom: '4.5rem' }}>
-          <h2 style={{
-            ...serif, margin: 0,
-            fontSize: 'clamp(34px, 4.2vw, 52px)',
-            fontWeight: 400, lineHeight: 1.08, color: P.text, letterSpacing: '-0.018em',
-          }}>
-            A simple rhythm, <em>designed to hold you.</em>
-          </h2>
-        </Reveal>
-
-        <Reveal>
-          <div style={{
-            background: 'rgba(253,251,246,0.5)',
-            border: `1px solid ${P.div}`,
-            borderRadius: 12,
-            overflow: 'hidden',
-          }}>
-            {STEPS.map((step, i) => (
-              <div key={step.num} className="np-step np-how-step" style={{
-                borderTop: i > 0 ? `1px solid ${P.div}` : 'none',
-                padding: '2.4rem 2.5rem',
-                display: 'grid', gridTemplateColumns: '5.5rem 1fr',
-                gap: '2rem', alignItems: 'start',
-              }}>
-                <span className="np-step-num" style={{
-                  ...serif, fontSize: 'clamp(2rem, 3vw, 3.5rem)',
-                  color: '#BBA98C', fontWeight: 400, lineHeight: 1, paddingTop: '0.1rem',
-                }}>
-                  {step.num}
-                </span>
-                <div>
-                  <h3 style={{ fontSize: '15.5px', fontWeight: 600, color: P.text, margin: '0 0 0.5rem' }}>{step.title}</h3>
-                  <p style={{ fontSize: '0.95rem', color: bodyText, lineHeight: 1.85, margin: 0 }}>{step.body}</p>
-                  {step.aside && (
-                    <p style={{
-                      fontSize: '0.85rem', color: bodyText, lineHeight: 1.7,
-                      margin: '0.9rem 0 0', fontStyle: 'italic',
-                      paddingLeft: '1rem', borderLeft: '1px solid rgba(140,124,104,0.45)',
-                    }}>
-                      {step.aside}
-                    </p>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        </Reveal>
-        <Reveal d={1}>
-          <div style={{ marginTop: '4rem', textAlign: 'center' }}>
-            <a href="/quiz" style={{ textDecoration: 'none' }}>
-              <button className="np-btn-accent" style={btnAccent}>
-                Find your path →
-              </button>
-            </a>
-          </div>
-        </Reveal>
       </div>
     </section>
   )
@@ -1932,9 +1876,8 @@ export default function NewPage() {
         <PracticeSection />
         <ScheduleSection />
         <ChangesSection />
-        <HowSection />
-        <FAQSection />
         <FinalCTASection />
+        <FAQSection />
       </main>
       <FooterSection />
     </div>
