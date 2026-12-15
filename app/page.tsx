@@ -57,6 +57,14 @@ const CSS = `
   /* Changes selector */
   .np-selector-btn{background:none;border:none;cursor:pointer;width:100%;text-align:left;padding:0;transition:opacity .2s}
   .np-selector-btn:hover{opacity:.8}
+  @property --np-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+  .np-aya{position:relative;isolation:isolate;overflow:visible!important;background:transparent!important}
+  .np-aya::before,.np-aya::after{content:'';position:absolute;inset:0;border-radius:inherit;z-index:-1;background:conic-gradient(from var(--np-a),#E8A040,#C8508A,#3E8E7E,#7A5AA6,#E07040,#E8A040);animation:np-aya-spin 7s linear infinite}
+  .np-aya::after{inset:-6px;z-index:-2;filter:blur(18px);opacity:.6}
+  .np-aya-label{position:relative;z-index:1;text-shadow:0 1px 8px rgba(40,27,13,.35)}
+  .np-aya:hover::after{opacity:.9}
+  @keyframes np-aya-spin{to{--np-a:360deg}}
+  @media (prefers-reduced-motion: reduce){.np-aya,.np-aya::before,.np-aya::after{animation:none!important}}
   .np-sel-arrow{color:rgba(247,243,236,0.38);padding:0 0 0 1.55rem;height:18px;line-height:0}
   .np-draw{stroke-dasharray:1;stroke-dashoffset:1}
   .np-draw-head{opacity:0}
@@ -537,8 +545,8 @@ function Hero() {
 
           <Reveal d={3}>
             <a href="/quiz" style={{ textDecoration: 'none', display: 'inline-block' }}>
-              <button className="np-btn-accent" style={btnAccent}>
-                Find your path →
+              <button className="np-btn-accent np-aya" style={btnAccent}>
+                <span className="np-aya-label">Find your path →</span>
               </button>
             </a>
             <div className="np-hero-new" style={{ display: 'none', marginTop: 18 }}>
