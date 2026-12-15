@@ -704,7 +704,7 @@ const PILLARS = [
     desc: 'A new theme every Monday, and small ways to live it out.',
     features: [
       { name: 'Monday themes', body: 'Each week opens a new theme from a different part of integration, like mind, body, spirit, or relationships, with short audios, micro-practices, and prompts to carry through your week.' },
-      { name: 'Life experiments', body: 'Each week, one small thing to try in your real life, often something you would never have thought to do. Then notice what happens.' },
+      { name: 'Life experiments', body: 'Each week, one small thing to try in your real life, a little outside your usual routine. Then notice what happens.' },
     ],
   },
   {
