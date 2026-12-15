@@ -208,7 +208,7 @@ const btnAccent: CSSProperties = {
 
 // ── Who icons ─────────────────────────────────────────────────────────────────
 const WHO_ICONS: Record<string, ReactNode> = {
-  'Losing the afterglow': (
+  'Practices that keep slipping': (
     <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
       <circle cx="12" cy="12" r="3.5" />
       <line x1="12" y1="2.5" x2="12" y2="5" />
@@ -221,7 +221,7 @@ const WHO_ICONS: Record<string, ReactNode> = {
       <line x1="4.5" y1="4.5" x2="6.3" y2="6.3" strokeOpacity="0.22" />
     </svg>
   ),
-  'Navigating the overwhelm': (
+  'Needing a place to just talk': (
     <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
       <path d="M3 7 C6 7 6 11 9 11 C12 11 12 7 15 7 C18 7 18 11 21 11" />
       <path d="M3 13 C6 13 6 17 9 17 C12 17 12 13 15 13 C18 13 18 17 21 17" strokeOpacity="0.5" />
@@ -237,7 +237,7 @@ const WHO_ICONS: Record<string, ReactNode> = {
       <line x1="13.5" y1="12" x2="15" y2="12" />
     </svg>
   ),
-  'Living in your head': (
+  'Fewer people you can be honest with': (
     <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
       <path d="M9 21 L9 18.5 C6 17 4 14.5 4 11 C4 6.5 7.5 3 12 3 C16.5 3 20 6.5 20 11 C20 14.5 18 17 15 18.5 L15 21 Z" />
       <circle cx="12" cy="11" r="1.5" strokeOpacity="0.8" />
@@ -306,10 +306,10 @@ const ICONS: Record<string, ReactNode> = {
 
 // ── Data ──────────────────────────────────────────────────────────────────────
 const WHO_ITEMS = [
-  { title: 'Losing the afterglow', body: 'You have profound insights, but struggle to translate them into everyday life as old routines pull you back in.' },
-  { title: 'Navigating the overwhelm', body: 'You had a deeply opening experience, but struggle to stay grounded as intense emotions surface in daily life.' },
-  { title: 'Feeling the disconnect', body: "Your internal world shifted, but your environment hasn't, leaving you feeling alienated from the people in your life." },
-  { title: 'Living in your head', body: 'You realize your stuckness lives in your body, and trying to figure everything out in your head is no longer working.' },
+  { title: 'Fewer people you can be honest with', body: "Since your ceremony, it's harder to talk to the people closest to you. You want to be fully honest about what happened, and there aren't many people you can be." },
+  { title: 'Feeling the disconnect', body: "Your inner world shifted, but the life around you didn't. Some days you feel out of step with the people you love most." },
+  { title: 'Practices that keep slipping', body: "Maybe you had a few integration calls, or started a practice or two. Without people around you doing it too, it's been easy to let them slip." },
+  { title: 'Needing a place to just talk', body: "You want somewhere to say what's good, what's hard, and what you're still figuring out, without anyone judging it or trying to fix it." },
 ]
 
 
@@ -601,7 +601,7 @@ function WhoSection() {
                 fontWeight: 400, lineHeight: 1.08,
                 color: P.text, letterSpacing: '-0.018em', maxWidth: '14ch',
               }}>
-                For anyone navigating life after a <em>transformative retreat.</em>
+                For anyone who came home with more to say than <em>people to say it to.</em>
               </h2>
             </Reveal>
             <Reveal d={1}>
