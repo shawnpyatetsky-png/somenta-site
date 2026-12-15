@@ -601,7 +601,7 @@ function WhoSection() {
                 fontWeight: 400, lineHeight: 1.08,
                 color: P.text, letterSpacing: '-0.018em', maxWidth: '14ch',
               }}>
-                For anyone who came home with more to say than <em>people to say it to.</em>
+                For anyone who came home changed, with <em>no one to talk to about it.</em>
               </h2>
             </Reveal>
             <Reveal d={1}>
