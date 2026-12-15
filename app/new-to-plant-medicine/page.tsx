@@ -41,32 +41,29 @@ export default function NewToPlantMedicinePage() {
           <h1 style={{ ...serif, fontSize: 'clamp(38px, 5.4vw, 62px)', fontWeight: 400, lineHeight: 1.06, letterSpacing: '-0.02em', margin: '0 0 1.5rem' }}>
             Curious about <em>plant medicine?</em>
           </h1>
-          <p style={{ fontSize: '1.05rem', color: bodyText, lineHeight: 1.8, margin: '0 0 3rem', maxWidth: '54ch' }}>
-            So were we. Nothing beats talking to people who have actually experienced it, which is why we put together a free WhatsApp group to ask real people real questions before you decide anything.
+          <p style={{ fontSize: '1.05rem', color: bodyText, lineHeight: 1.8, margin: '0 0 2.75rem', maxWidth: '54ch' }}>
+            So were we. Nothing beats talking to people who have actually experienced it, which is why we put together a <strong style={{ color: P.accent, fontWeight: 600 }}>free WhatsApp group</strong> to ask real people real questions before you decide anything.
           </p>
         </div>
 
-        <div className="pm-in" style={{ animationDelay: '.12s', borderTop: `1px solid ${P.div}`, marginBottom: '3.25rem' }}>
+        <div className="pm-in" style={{ animationDelay: '.12s', textAlign: 'center', marginBottom: '3.25rem' }}>
+          <a href={WHATSAPP_URL} className="pm-btn" target="_blank" rel="noopener noreferrer">
+            Join the WhatsApp group for free
+          </a>
+          <p style={{ fontSize: '0.9rem', margin: '1.4rem 0 0' }}>
+            <a href="/quiz" className="pm-back">Already back from an experience? See what Somenta offers</a>
+          </p>
+        </div>
+
+        <div className="pm-in" style={{ animationDelay: '.24s', borderTop: `1px solid ${P.div}` }}>
           {POINTS.map((pt) => (
             <div key={pt.title} style={{ padding: '1.5rem 0', borderBottom: `1px solid ${P.div}` }}>
               <h2 style={{ ...serif, fontSize: '1.3rem', fontWeight: 500, margin: '0 0 0.4rem', lineHeight: 1.25 }}>{pt.title}</h2>
               <p style={{ fontSize: '0.95rem', color: bodyText, lineHeight: 1.75, margin: 0 }}>{pt.body}</p>
             </div>
           ))}
-        </div>
-
-        <div className="pm-in" style={{ animationDelay: '.24s' }}>
-          <a href={WHATSAPP_URL} className="pm-btn" target="_blank" rel="noopener noreferrer">
-            Join the WhatsApp group
-          </a>
-          <p style={{ fontSize: '0.85rem', color: P.muted, margin: '1rem 0 0' }}>
-            Free to join.
-          </p>
-          <p style={{ fontSize: '0.8rem', color: P.muted, lineHeight: 1.7, margin: '2.75rem 0 0', maxWidth: '58ch' }}>
+          <p style={{ fontSize: '0.8rem', color: P.muted, lineHeight: 1.7, margin: '2.5rem 0 0', maxWidth: '58ch' }}>
             Somenta doesn&rsquo;t provide or sell any substances, and nothing shared in the group is medical advice.
-          </p>
-          <p style={{ fontSize: '0.9rem', margin: '2rem 0 0' }}>
-            <a href="/" className="pm-back">Already back from an experience? See what Somenta offers</a>
           </p>
         </div>
       </main>
