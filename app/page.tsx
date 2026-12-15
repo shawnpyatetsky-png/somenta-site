@@ -78,7 +78,6 @@ const CSS = `
   .np-week-day:not(.np-week-day-active):hover{transform:translateY(-1px)}
   .np-week-day:not(.np-week-day-active):hover{background:rgba(184,80,48,0.05)!important}
 
-  .np-new-short{display:none}
   @media(max-width:600px){
     .np-nav-new{display:none!important}
     .np-hero-new{display:block!important}
@@ -88,8 +87,6 @@ const CSS = `
     /* Nav — flex on mobile so CTA sits at far right */
     .np-nav-links{display:none!important}
     .np-nav-cta{padding:10px 16px!important;font-size:13px!important}
-    .np-new-full{display:none}
-    .np-new-short{display:inline!important}
     .np-nav-inner{display:flex!important;justify-content:space-between!important;align-items:center!important;grid-template-columns:unset!important;gap:0!important}
 
     /* Hero */
@@ -417,8 +414,7 @@ function Nav() {
             fontSize: '13.5px', letterSpacing: '0.01em', whiteSpace: 'nowrap',
           }}
         >
-          <span className="np-new-full">Curious about plant medicine?</span>
-          <span className="np-new-short">Plant medicine?</span>
+          Curious about plant medicine?
         </a>
         <a
           href="https://community.joinsomenta.com"
