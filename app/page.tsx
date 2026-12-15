@@ -102,7 +102,6 @@ const CSS = `
     .np-hero-q-extra{display:none!important}
 
     /* Changes — bring up bottom quote */
-    .np-changes-bottom{margin-top:2rem!important}
 
     /* Who */
     .np-who-grid{grid-template-columns:1fr!important;gap:2.5rem!important}
@@ -297,20 +296,18 @@ const JL = (s: string) => <><span style={{ fontSize: '8.5px', fontWeight: 700, l
 
 const WEEK_DAYS = [
   {
-    day: 'Monday', tag: 'New Theme · Live Meditation',
+    day: 'Monday', tag: 'New Theme · Live Meditations in mornings and evenings',
     theme: 'A new theme begins',
     sentences: [
       <>This week&rsquo;s theme lands in the community, with short audios, micro-practices, and prompts to {EM('carry with you through the week.')}</>,
-      JL('Without trying to fix or judge it, where is your body currently holding tension or bracing against change?'),
-      'Live meditation, morning and evening.',
+      JL('Think of the last time you felt genuinely free. Not happy — free. What were the conditions? What was absent?'),
     ],
   },
   {
-    day: 'Tuesday', tag: 'Live Breathwork',
+    day: 'Tuesday', tag: 'Live Breathwork Sessions in mornings and evenings',
     theme: 'Breathe together',
     sentences: [
-      '20-minute live breathwork, morning and evening.',
-      EM('Drop in when it fits your day. Come as often as you like.'),
+      '20-minute live breathwork sessions, drop in when it fits your day.',
     ],
   },
   {
@@ -318,15 +315,14 @@ const WEEK_DAYS = [
     theme: 'Practice, share, connect',
     sentences: [
       'A short practice, then a share circle, then time to just talk. Different every week.',
-      EM('Open to every member, and kept small so everyone has room to share.'),
+      EM('Kept small so everyone has room to share.'),
     ],
   },
   {
-    day: 'Thursday', tag: 'Life Experiment · Live Breathwork',
+    day: 'Thursday', tag: 'Life Experiment · Live Breathwork in mornings and evenings',
     theme: 'This week\u2019s life experiment',
     sentences: [
       <>One small thing to try in your real life this week. Then {EM('notice what happens.')}</>,
-      '20-minute live breathwork, morning and evening.',
     ],
   },
   {
@@ -712,22 +708,22 @@ const PILLARS = [
     desc: 'A new theme every Monday, and small ways to live it out.',
     features: [
       { name: 'Monday themes', body: 'Each week opens a new theme from a different part of integration, like mind, body, spirit, or relationships, with short audios, micro-practices, and prompts to carry through your week.' },
-      { name: 'Life experiments', body: 'One small thing to try in your real life each week, then notice what happens. Often something you would never have thought to do on your own.' },
+      { name: 'Life experiments', body: 'Each week, one small thing to try in your real life, often something you would never have thought to do. Then notice what happens.' },
     ],
   },
   {
     key: 'live', title: 'Live practice', tag: 'Most days', cue: 'See more',
     desc: 'Breathe, sit, and share together, live, throughout the week.',
     features: [
-      { name: 'Breathwork & meditation', body: '20-minute live breathwork and meditation sessions, mornings and evenings. Join the ones that fit your day.' },
-      { name: 'Share circles', body: 'Small circles, open to every member, to talk through what is coming up with people who get it. Between circles, everyone in the community can message each other.' },
+      { name: 'Breathwork & meditation', body: '20-minute live breathwork and meditation sessions, mornings and evenings, where you practice together with other members. Join the ones that fit your day.' },
+      { name: 'Share circles', body: 'Small circles to talk through what is coming up with people who get it. Between circles, everyone in the community can message each other.' },
     ],
   },
   {
-    key: 'deeper', title: 'Go deeper', tag: 'Coach-led', cue: 'See more',
-    desc: 'Monthly events, direct access to coaches, and short tracks when you want more.',
+    key: 'deeper', title: 'Go deeper', tag: 'Every month', cue: 'See more',
+    desc: 'Monthly events and book clubs, direct access to coaches, and short tracks when you want more.',
     features: [
-      { name: 'Monthly events', body: 'Once a month, a coach-led event for the whole community, like an online cacao ceremony or an emotional workshop. Plus extras like spiritual book clubs.' },
+      { name: 'Monthly events', body: 'Once a month, a coach-led event for the whole community, like an online cacao ceremony or an emotional workshop, plus a spiritual book club.' },
       { name: 'Coaches & tracks', body: 'Message integration coaches 1:1, or ask them questions live in share circles. Short coach-led tracks go deeper on things like heartbreak, loss, and creativity.' },
     ],
   },
@@ -1252,7 +1248,7 @@ function ScheduleSection() {
                 Once a month
               </span>
               <span style={{ fontSize: '0.875rem', color: 'rgba(245,237,224,0.88)', lineHeight: 1.6 }}>
-                A coach-led event for the whole community, like an <em style={{ ...serif, fontStyle: 'italic', fontSize: '0.95rem' }}>online cacao ceremony</em>, an emotional workshop, or a spiritual book club.
+                A coach-led event for the whole community, like an <em style={{ ...serif, fontStyle: 'italic', fontSize: '0.95rem' }}>online cacao ceremony</em> or an emotional workshop, plus a spiritual book club.
               </span>
             </div>
 
@@ -1282,7 +1278,7 @@ function ChangesSection() {
   const firstName = item.name.split(/[,·]/)[0].trim()
 
   return (
-    <section id="np-stories" style={{ background: P.green, padding: '8rem 3rem' }}>
+    <section id="np-stories" style={{ background: P.green, padding: '8rem 3rem 4.5rem' }}>
       <div style={{ maxWidth: 1100, margin: '0 auto' }}>
 
         <div className="np-changes-grid" style={{ display: 'grid', gridTemplateColumns: '38% 1fr', gap: '5rem', alignItems: 'end' }}>
@@ -1407,19 +1403,6 @@ function ChangesSection() {
 
         </div>
 
-        <Reveal style={{ marginTop: '5rem', textAlign: 'center' }}>
-          <div className="np-changes-bottom">
-          <p style={{
-            ...serif, fontStyle: 'italic',
-            fontSize: 'clamp(17px, 1.6vw, 21px)',
-            fontWeight: 400, color: P.bg, lineHeight: 1.6,
-            maxWidth: '55ch', margin: '0 auto',
-          }}>
-            You live more in alignment with what matters to you — feeling more present, more aware, and more compassionate along the way.
-          </p>
-          </div>
-        </Reveal>
-
       </div>
     </section>
   )
@@ -1428,8 +1411,11 @@ function ChangesSection() {
 // ── Final CTA ─────────────────────────────────────────────────────────────────
 function FinalCTASection() {
   return (
-    <section style={{ background: P.greenDeep, padding: '8rem 3rem', textAlign: 'center' }}>
+    <section style={{ background: P.green, padding: '2rem 3rem 8rem', textAlign: 'center' }}>
       <div style={{ maxWidth: 680, margin: '0 auto' }}>
+        <Reveal>
+          <div aria-hidden="true" style={{ width: 1, height: 64, background: 'rgba(247,243,236,0.35)', margin: '0 auto 3rem' }} />
+        </Reveal>
         <Reveal>
           <h2 style={{
             ...serif,
