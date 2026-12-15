@@ -57,6 +57,30 @@ const CSS = `
   /* Changes selector */
   .np-selector-btn{background:none;border:none;cursor:pointer;width:100%;text-align:left;padding:0;transition:opacity .2s}
   .np-selector-btn:hover{opacity:.8}
+  .np-sel-arrow{color:rgba(247,243,236,0.38);padding:0 0 0 1.55rem;height:18px;line-height:0}
+  .np-draw{stroke-dasharray:1;stroke-dashoffset:1}
+  .np-draw-head{opacity:0}
+  .nf[data-v] .np-draw{animation:np-draw 1.4s cubic-bezier(.5,0,.2,1) .15s forwards}
+  .nf[data-v] .np-draw-head{animation:np-fade .4s ease 1.45s forwards}
+  @keyframes np-draw{to{stroke-dashoffset:0}}
+  @keyframes np-fade{to{opacity:1}}
+  .np-path-btn{display:inline-flex;align-items:center;gap:14px;background:#FDFBF6;color:#281B0D;text-decoration:none;border-radius:100px;padding:10px 10px 10px 30px;font-size:16px;font-weight:600;letter-spacing:.02em;box-shadow:0 0 0 0 rgba(253,251,246,.35);animation:np-ring 2.8s ease-out 2s infinite;transition:transform .2s,box-shadow .2s}
+  .np-path-btn:hover{transform:translateY(-2px)}
+  .np-path-btn-arrow{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#C87840;color:#FDFBF6;transition:transform .25s}
+  .np-path-btn:hover .np-path-btn-arrow{transform:translateX(4px)}
+  @keyframes np-ring{0%{box-shadow:0 0 0 0 rgba(253,251,246,.32)}70%{box-shadow:0 0 0 14px rgba(253,251,246,0)}100%{box-shadow:0 0 0 0 rgba(253,251,246,0)}}
+  .np-trail{list-style:none;margin:2.75rem auto 0;padding:0;display:flex;justify-content:center;gap:0;max-width:640px}
+  .np-trail-step{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:.7rem;padding:0 .5rem}
+  .np-trail-step+.np-trail-step::before{content:'';position:absolute;top:13px;right:calc(50% + 20px);width:calc(100% - 40px);border-top:1.3px dashed rgba(247,243,236,.35)}
+  .np-trail-dot{width:27px;height:27px;border-radius:50%;border:1.3px solid rgba(247,243,236,.5);color:rgba(247,243,236,.85);font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:500}
+  .np-trail-label{font-size:13.5px;color:rgba(247,243,236,.72);line-height:1.45}
+  @media(max-width:600px){
+    .np-trail{flex-direction:column;align-items:flex-start;gap:1.4rem;max-width:260px}
+    .np-trail-step{flex-direction:row;gap:.9rem;padding:0}
+    .np-trail-step+.np-trail-step::before{top:auto;bottom:calc(100% + 2px);left:13px;right:auto;width:0;height:calc(1.4rem - 4px);border-top:none;border-left:1.3px dashed rgba(247,243,236,.35)}
+    .np-trail-label{text-align:left}
+  }
+  @media (prefers-reduced-motion: reduce){.np-draw{stroke-dashoffset:0!important;animation:none!important}.np-draw-head{opacity:1!important;animation:none!important}.np-path-btn{animation:none!important}}
   .np-inline-quote{display:none}
 
   /* Schedule image shimmer */
@@ -130,8 +154,8 @@ const CSS = `
 
     /* Mobile rhythm — tighter gutters, calmer vertical spacing */
     section:not(.np-hero-section){padding:4.5rem 1.25rem!important}
-    #np-stories{padding-bottom:0!important}
-    .np-final-cta{padding-top:3rem!important}
+    section#np-stories{padding-bottom:0!important}
+    section.np-final-cta{padding-top:1rem!important}
     footer{padding:2rem 1.25rem!important}
     .np-who-card{padding:1.6rem 0.25rem!important;gap:1.1rem!important}
 
@@ -323,7 +347,7 @@ const WEEK_DAYS = [
     theme: 'This week\u2019s life experiment',
     sentences: [
       <>One small thing to try in your real life this week. Then {EM('notice what happens.')}</>,
-      XL('Pick something you already do every day, like waiting for your coffee or stopping at a red light. Every time it happens, take 3 slow breaths. On Sunday, compare it with your Monday tally.'),
+      XL('The next time you feel tension rise, in traffic, in a hard conversation, in a rush, take 3 slow breaths before you say or do anything. Notice what you choose differently in that space.'),
     ],
   },
   {
@@ -397,17 +421,7 @@ function Nav() {
         </span>
       </button>
       {/* Links center */}
-      <div className="np-nav-links" style={{ display: 'flex', gap: '32px', justifyContent: 'center' }}>
-        {([['np-value', "What\u2019s Inside"], ['np-stories', 'Transformations'], ['np-faq', 'FAQ']] as [string, string][]).map(([id, label]) => (
-          <button key={id} onClick={() => go(id)} className="np-nav-link" style={{
-            background: 'none', border: 'none', cursor: 'pointer',
-            fontSize: '13.5px', color: P.text,
-            letterSpacing: '0.01em', padding: '6px 0',
-          }}>
-            {label}
-          </button>
-        ))}
-      </div>
+      <div className="np-nav-links" />
       {/* Right cluster: log in (existing members) + primary CTA */}
       <div style={{ justifySelf: 'end', display: 'flex', alignItems: 'center', gap: 'clamp(12px, 2vw, 22px)' }}>
         <a
@@ -1304,11 +1318,19 @@ function ChangesSection() {
                   const isActive = i === active
                   const tFirstName = t.name.split(/[,·]/)[0].trim()
                   return (
-                    <div key={t.name} style={{ borderRadius: 10, background: isActive ? 'rgba(253,251,246,0.1)' : 'transparent', transition: 'background 0.25s' }}>
+                    <Fragment key={t.name}>
+                    {i > 0 && (
+                      <div className="np-sel-arrow" aria-hidden="true">
+                        <svg width="12" height="18" viewBox="0 0 12 18" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M6 1 L6 16" /><path d="M2 12 L6 16 L10 12" />
+                        </svg>
+                      </div>
+                    )}
+                    <div style={{ borderRadius: 10, background: isActive ? 'rgba(253,251,246,0.1)' : 'transparent', transition: 'background 0.25s' }}>
                       <button
                         className="np-selector-btn"
                         onClick={() => setActive(i)}
-                        style={{ padding: '1.4rem 1rem 1.4rem 1.25rem' }}
+                        style={{ padding: '1rem 1rem 1rem 1.25rem' }}
                       >
                         <p style={{
                             ...serif, margin: 0,
@@ -1338,6 +1360,7 @@ function ChangesSection() {
                         </div>
                       )}
                     </div>
+                    </Fragment>
                   )
                 })}
               </div>
@@ -1409,10 +1432,44 @@ function ChangesSection() {
 }
 
 // ── Final CTA ─────────────────────────────────────────────────────────────────
+// A drawn line picks up from the arrows beside the member shifts and curves into
+// the heading; the button then opens onto a short trail of what comes next.
+function PathIntoCTA() {
+  const ref = useRef<HTMLDivElement>(null)
+  const [w, setW] = useState(0)
+  useEffect(() => {
+    const el = ref.current; if (!el) return
+    const ro = new ResizeObserver(([e]) => setW(e.contentRect.width))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  const h = 150
+  const startX = 30
+  const cx = w / 2
+  return (
+    <div ref={ref} className="np-cta-path" aria-hidden="true" style={{ maxWidth: 1100, margin: '0 auto', height: h }}>
+      {w > 0 && (
+        <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} fill="none" style={{ display: 'block', overflow: 'visible' }}>
+          <path
+            className="np-draw"
+            pathLength={1}
+            d={`M ${startX} 0 C ${startX} ${h * 0.6}, ${cx} ${h * 0.3}, ${cx} ${h - 6}`}
+            stroke="rgba(247,243,236,0.4)" strokeWidth="1.3" strokeLinecap="round"
+          />
+          <path className="np-draw-head" d={`M ${cx - 5} ${h - 11} L ${cx} ${h - 6} L ${cx + 5} ${h - 11}`} stroke="rgba(247,243,236,0.55)" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      )}
+    </div>
+  )
+}
+
+const TRAIL = ['Answer a few questions', 'Find your weekly rhythm', 'Meet your people']
+
 function FinalCTASection() {
   return (
-    <section className="np-final-cta" style={{ background: P.green, padding: '5rem 3rem 8rem', textAlign: 'center' }}>
-      <div style={{ maxWidth: 680, margin: '0 auto' }}>
+    <section className="np-final-cta" style={{ background: P.green, padding: '0 3rem 7rem', textAlign: 'center' }}>
+      <Reveal><PathIntoCTA /></Reveal>
+      <div style={{ maxWidth: 760, margin: '1.75rem auto 0' }}>
         <Reveal>
           <h2 style={{
             ...serif,
@@ -1428,21 +1485,28 @@ function FinalCTASection() {
           <p style={{
             ...serif, fontStyle: 'italic',
             fontSize: 'clamp(1.3rem, 2.2vw, 1.9rem)',
-            color: P.accent, margin: '0 0 3.5rem',
+            color: P.accent, margin: '0 0 2.75rem',
           }}>
             Your people are here.
           </p>
         </Reveal>
         <Reveal d={2}>
-          <a href="/quiz" style={{ textDecoration: 'none', display: 'inline-block' }}>
-            <button className="np-btn-light" style={{
-              background: P.light, color: P.text, border: 'none',
-              borderRadius: 100, padding: '18px 44px',
-              fontSize: '16px', fontWeight: 600, cursor: 'pointer', letterSpacing: '0.02em',
-            }}>
-              Find your path →
-            </button>
+          <a href="/quiz" className="np-path-btn">
+            <span>Find your path</span>
+            <span className="np-path-btn-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8 L13 8" /><path d="M9 4 L13 8 L9 12" /></svg>
+            </span>
           </a>
+        </Reveal>
+        <Reveal d={3}>
+          <ol className="np-trail">
+            {TRAIL.map((step, i) => (
+              <li key={step} className="np-trail-step">
+                <span className="np-trail-dot">{i + 1}</span>
+                <span className="np-trail-label">{step}</span>
+              </li>
+            ))}
+          </ol>
         </Reveal>
       </div>
     </section>
