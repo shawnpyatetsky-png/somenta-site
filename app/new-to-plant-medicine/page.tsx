@@ -39,7 +39,7 @@ export default function NewToPlantMedicinePage() {
       <main className="pm-wrap" style={{ maxWidth: 720, margin: '0 auto', padding: '9rem 3rem 6rem' }}>
         <div className="pm-in">
           <p style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase', color: P.muted, margin: '0 0 1.25rem' }}>
-            New to plant medicine?
+            Curious about plant medicine?
           </p>
           <h1 style={{ ...serif, fontSize: 'clamp(38px, 5.4vw, 62px)', fontWeight: 400, lineHeight: 1.06, letterSpacing: '-0.02em', margin: '0 0 1.5rem' }}>
             Ask the people <em>who&rsquo;ve been there.</em>

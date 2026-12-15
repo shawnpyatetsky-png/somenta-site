@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'New to plant medicine? · Somenta',
+  title: 'Curious about plant medicine? · Somenta',
   description: 'A free WhatsApp group to ask integration coaches your questions, hear about live events, and meet people who have been there.',
   openGraph: {
-    title: 'New to plant medicine? · Somenta',
+    title: 'Curious about plant medicine? · Somenta',
     description: 'A free WhatsApp group to ask integration coaches your questions, hear about live events, and meet people who have been there.',
   },
 }

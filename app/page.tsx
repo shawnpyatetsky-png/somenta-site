@@ -417,8 +417,8 @@ function Nav() {
             fontSize: '13.5px', letterSpacing: '0.01em', whiteSpace: 'nowrap',
           }}
         >
-          <span className="np-new-full">New to plant medicine?</span>
-          <span className="np-new-short">New here?</span>
+          <span className="np-new-full">Curious about plant medicine?</span>
+          <span className="np-new-short">Plant medicine?</span>
         </a>
         <a
           href="https://community.joinsomenta.com"
@@ -438,7 +438,7 @@ function Nav() {
             borderRadius: 100, padding: '14px 28px',
             fontSize: '14px', fontWeight: 600, cursor: 'pointer', letterSpacing: '0.01em', whiteSpace: 'nowrap',
           }}>
-            Find your path
+            New here?
           </button>
         </a>
       </div>
@@ -530,7 +530,7 @@ function Hero() {
             </a>
             <div className="np-hero-new" style={{ display: 'none', marginTop: 18 }}>
               <a href="/new-to-plant-medicine" style={{ color: P.rust, fontSize: '14px', textDecoration: 'none', borderBottom: '1px solid rgba(184,80,48,0.35)' }}>
-                New to plant medicine? Start here
+                Curious about plant medicine? Start here
               </a>
             </div>
           </Reveal>
