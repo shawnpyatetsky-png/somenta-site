@@ -1638,30 +1638,29 @@ const FAQ_TOP: FAQItem[] = [
   {
     q: 'What exactly is Somenta?',
     paras: [
-      "Somenta is an online, peer-supported digital sanctuary designed to help you integrate profound insights and live in balance.",
-      "Our framework is built on a unique blend of holistic integration, peer support, and somatic (body-based) practices — such as breathwork, guided meditation, and Yoga Nidra — designed to gently regulate your nervous system and help you build supportive daily rhythms.",
+      "Somenta is an online community for life after a plant medicine experience, a retreat, or anything else that cracked something open. Each week brings a new theme, live breathwork and meditation, small share circles, and a life experiment to try in your real life, with people who actually get what you're going through.",
+      "It works through the body as much as the mind: simple breath, movement, and meditation practices that help what you found settle into how you actually live.",
     ],
   },
   {
-    q: "I'm already busy. How much time does this take, and will I fall behind?",
+    q: "I'm already busy. How much time does this take?",
     paras: [
-      "Your baseline commitment is just over an hour a week: a 60-minute Live Class and four bite-sized, 2-minute daily check-ins designed to restore your energy instead of draining it.",
-      "Please know there is no \"falling behind\" here. Our flexible participation naturally builds in \"permission to fail,\" meaning you can engage on your own terms without ever experiencing guilt if you miss a few days.",
+      "As much or as little as you want. A light week is reading Monday's theme and trying Thursday's life experiment. If you want more, drop into any of the 20-minute live breathwork or meditation sessions, the Friday journaling room, or a share circle on Wednesday evening or Sunday morning.",
+      "There's no falling behind. Every live session is drop-in, and a new theme starts every Monday.",
     ],
   },
   {
-    q: "How is Somenta different from meditation or breathwork apps?",
+    q: 'How is Somenta different from meditation or breathwork apps?',
     paras: [
-      "Most wellness apps are solo content libraries that rely entirely on your own willpower. Somenta removes this heavy mental friction by giving you a single, curated daily rhythm.",
-      "And the best part is, you aren't doing it alone. You are anchored by an action-oriented community — giving you the live peer accountability and human connection required to make your insights land permanently.",
+      "Apps give you a library and leave the rest to your willpower. Somenta gives you a weekly rhythm and real people to do it with.",
+      "You practice live alongside other members, talk through what's coming up in small circles, and can message coaches and each other directly.",
     ],
   },
   {
-    q: "What is an Intimate Peer Pod?",
+    q: 'What happens in a share circle?',
     paras: [
-      "Our Intimate Peer Pod is a 12-week facilitated share circle sprint designed for deep, reflective work. When you join a Pod, you are carefully matched with a small group of 8 to 10 peers and an expert facilitator.",
-      "Because you meet with the exact same trusted people each week, you build a profound level of emotional safety and peer accountability.",
-      "It is the perfect tier for anyone ready to go beyond solo practices to safely process what is surfacing with a dedicated group of peers who truly understand the journey.",
+      "Every Wednesday evening and Sunday morning, we start with a short practice, then open a share circle, then leave time to just talk. It's different every week.",
+      "Circles are kept small so everyone has room to be heard. Share as much or as little as you want, or just listen.",
     ],
   },
 ]
@@ -1671,64 +1670,54 @@ const FAQ_CATEGORIES: FAQCategory[] = [
     title: 'The Somenta Experience',
     items: [
       {
-        q: "What is integration, and do I really need it?",
+        q: 'Do I need to have done plant medicine to join?',
         paras: [
-          "Yes. Integration is the vital, ongoing practice of translating the insights from a profound journey into your everyday reality.",
-          "A journey or retreat acts as a beautiful catalyst that plants a seed for change, but even the most blissful experiences will naturally fade without the structured, daily intention required to help that seed grow.",
+          "Somenta is for anyone coming back from an experience that cracked something open, whether that was ayahuasca, psilocybin, ketamine, a breathwork retreat, or something else.",
+          "If you're curious about plant medicine but haven't done it yet, our free WhatsApp group is a better place to start. [Learn more here](/new-to-plant-medicine).",
         ],
       },
       {
-        q: "Is Somenta a replacement for traditional therapy?",
+        q: 'What is integration, and do I really need it?',
         paras: [
-          "No, Somenta is designed to be a gentle, action-oriented complement to your therapy, not a replacement.",
-          "While traditional therapy is a vital tool for exploring your past and treating specific symptoms, Somenta is an action-oriented community built to help your insights land.",
-          "We focus on your present and future through:",
-          "✓ Gentle daily practices to calm your nervous system.",
-          "✓ A holistic approach to align the six core areas of your life.",
-          "✓ Community connection to surround you with peers who truly understand your journey.",
-          "We provide the peer connection and somatic practices to help you actively apply your insights today. Please note that we do not provide clinical psychotherapy or medical advice.",
+          "Integration is what you do with an experience after it's over: turning what you saw or felt into how you actually live.",
+          "Even big experiences fade without it. Old routines are strong, and most people come home with no one to talk to about what happened. Integration is how the insight sticks.",
         ],
       },
       {
-        q: "Will Somenta cure my anxiety, overwhelm, or disconnect?",
+        q: 'Is Somenta a replacement for therapy?',
         paras: [
-          "While there is no overnight \"cure,\" Somenta is lovingly designed to support you through these exact struggles.",
-          "Profound journeys are beautiful catalysts for change, but they don't do the daily work for you. Somenta provides the accessible somatic practices and intimate community support you need to:",
-          "✓ Gently process heavy emotions",
-          "✓ Safely release trapped tension",
-          "✓ Build a lasting, heartfelt connection to yourself and others",
+          "No. Somenta works alongside therapy, not instead of it.",
+          "Therapy is a place to dig into your past and work through specific issues. Somenta is about right now: practices you can use this week, and people to do them with.",
+          "We don't provide clinical psychotherapy or medical advice.",
         ],
       },
     ],
   },
   {
-    title: 'Your Time & Daily Practices',
+    title: 'Your Week & Live Sessions',
     items: [
       {
-        q: "What happens during the Live Weekly Class?",
+        q: 'What does a week look like?',
         paras: [
-          "This is where our community comes together in real time.",
-          "In these 60-minute live sessions, an expert facilitator guides the group through deep somatic practices like meditation, breathwork, and Yoga Nidra, and then opens up intimate breakout rooms.",
-          "While there might be a brief moment for journaling at the end, the focus is on body-based healing and providing a safe, structured space to share and build deep connections with peers who understand exactly what you are going through.",
+          "✓ Monday: a new theme, with short audios, micro-practices, and prompts",
+          "✓ Thursday: a life experiment to try in your real life",
+          "✓ Live breathwork and meditation, mornings and evenings through the week",
+          "✓ Share circles on Wednesday evening and Sunday morning",
+          "✓ A journaling room on Friday mornings",
+          "Once a month, there's a coach-led event for the whole community, like an online cacao ceremony or an emotional workshop, plus a spiritual book club.",
         ],
       },
       {
-        q: "What exactly happens in the Practice Room?",
+        q: 'Do I need experience with meditation, breathwork, or journaling?',
         paras: [
-          "The Practice Room is your private, digital sanctuary. Twice a week, you will log into a virtual room alongside other community members.",
-          "A facilitator will gently guide the group by playing a 2-minute somatic audio to calm your nervous system. For your first session of the week, you will be given a 3-minute, highly focused journal prompt. During your second session later in the week, you will use that same calm state to gently reflect on how that prompt is going.",
-          "It is bite-sized, frictionless, and incredibly restorative. You can do these 5-minute practices anywhere:",
-          "✓ At your desk",
-          "✓ On your couch",
-          "✓ Even in your parked car",
+          "Not at all. Every practice is guided, and nothing assumes you've done it before.",
+          "Journal prompts are short and specific, so you'll never be left staring at a blank page.",
         ],
       },
       {
-        q: "Do I need prior experience with somatic practices, journaling, or meditation?",
+        q: 'Do I have to be on camera or share?',
         paras: [
-          "Absolutely not. You do not need any prior experience to feel at home here.",
-          "\"Somatic\" simply means body-based, and every exercise we offer is fully guided. Our journal prompts are highly specific and take less than 3 minutes, so you will never be left staring at a blank page.",
-          "We only ask that you join our live classes from a quiet, undisturbed space where your nervous system can completely relax.",
+          "No. Cameras are optional, and you never have to share. Listening is a completely valid way to take part.",
         ],
       },
     ],
@@ -1737,25 +1726,23 @@ const FAQ_CATEGORIES: FAQCategory[] = [
     title: 'Membership, Safety, & Support',
     items: [
       {
-        q: "How much does it cost, and am I locked into a contract?",
+        q: 'How much does it cost, and am I locked in?',
         paras: [
           "Your first month is free, so you can settle into a rhythm before paying for anything. After that, membership is $25/month.",
-          "You are never locked in. You can cancel anytime, or use our \"Pause\" feature to step away for a month to integrate on your own and return right where you left off.",
-          "We also offer a free Find Your Path Assessment to recommend the exact tier of support that feels best for you right now.",
+          "You're never locked in, and you can cancel anytime.",
+          "Not sure if it's for you yet? The Find Your Path quiz only takes a few minutes.",
         ],
       },
       {
-        q: "Is the community private and safe?",
+        q: 'Is the community private?',
         paras: [
-          "Yes. Deep inner work requires absolute emotional safety.",
-          "What is shared in the community stays in the community, and we have strict, heavily moderated guidelines to protect your identity and ensure confidentiality.",
-          "Because this is a peer-supported community, it is not suitable for individuals experiencing severe psychiatric crises or active trauma.",
+          "Yes. What's shared in the community stays in the community, and every member agrees to keep it that way.",
         ],
       },
       {
-        q: "Who is Somenta not for?",
+        q: 'Who is Somenta not for?',
         paras: [
-          "Somenta is a peer-supported community, not a clinical crisis center. It is not suitable for individuals currently experiencing severe psychiatric crises, active trauma, or those seeking a replacement for acute medical care.",
+          "Somenta is a peer community, not a crisis service. It isn't right for anyone currently in a severe mental health crisis, or looking for a replacement for medical or psychiatric care.",
         ],
       },
     ],
@@ -1763,11 +1750,11 @@ const FAQ_CATEGORIES: FAQCategory[] = [
 ]
 
 const FAQ_FOOTER: FAQItem = {
-  q: "What if I still have questions before joining?",
+  q: 'What if I still have questions before joining?',
   paras: [
-    "We'd love to help!",
-    "You can send us an email at hello@joinsomenta.com, or schedule a quick, 15-minute alignment call with our team here: [Click to schedule a call](https://calendly.com/jake-joinsomenta/30min).",
-    "We are here to help you decide if Somenta feels like the right fit for your journey.",
+    "We'd love to help.",
+    "Email us at hello@joinsomenta.com, or [book a quick call with our team](https://calendly.com/jake-joinsomenta/30min).",
+    "We'll help you figure out whether Somenta is the right fit.",
   ],
 }
 

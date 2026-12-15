@@ -39,7 +39,7 @@ export default function NewToPlantMedicinePage() {
       <main className="pm-wrap" style={{ maxWidth: 720, margin: '0 auto', padding: '9rem 3rem 6rem' }}>
         <div className="pm-in">
           <h1 style={{ ...serif, fontSize: 'clamp(38px, 5.4vw, 62px)', fontWeight: 400, lineHeight: 1.06, letterSpacing: '-0.02em', margin: '0 0 1.5rem' }}>
-            Curious about <em>plant medicine.</em>
+            Curious about <em>plant medicine?</em>
           </h1>
           <p style={{ fontSize: '1.05rem', color: bodyText, lineHeight: 1.8, margin: '0 0 3rem', maxWidth: '54ch' }}>
             So were we. Nothing beats talking to people who have actually experienced it, which is why we put together a free WhatsApp group to ask real people real questions before you decide anything.
