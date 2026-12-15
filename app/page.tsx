@@ -530,8 +530,7 @@ function Hero() {
                 fontSize: 'clamp(14px, min(1.2vw, 1.9vh), 17px)', lineHeight: 1.8,
                 color: P.text, margin: 0, opacity: 0.82,
               }}>
-                Weekly themes, live breathwork and meditation, share circles, and monthly coach-led ceremonies with people who actually get it.{' '}
-                <em style={{ fontStyle: 'italic', fontWeight: 500 }}>Not another content library.</em>
+                Weekly themes, live breathwork and meditation, share circles, and monthly coach-led ceremonies with people who actually get it.
               </p>
             </div>
           </Reveal>
