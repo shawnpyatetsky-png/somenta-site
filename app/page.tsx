@@ -1244,7 +1244,7 @@ function ScheduleSection() {
                 Once a month
               </span>
               <span style={{ fontSize: '0.875rem', color: 'rgba(245,237,224,0.88)', lineHeight: 1.6 }}>
-                A coach-led event for the whole community, like an <em style={{ ...serif, fontStyle: 'italic', fontSize: '0.95rem' }}>online cacao ceremony</em> or an emotional workshop, plus a spiritual book club.
+                A coach-led event for the whole community, like an <em style={{ ...serif, fontStyle: 'italic', fontSize: '0.95rem' }}>online cacao ceremony</em> or an emotional workshop.
               </span>
             </div>
 
