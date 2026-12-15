@@ -289,6 +289,7 @@ const WHO_ITEMS = [
 
 const EM = (s: string) => <em style={{ fontStyle: 'italic', color: P.text }}>{s}</em>
 const AL = (s: string) => <><span style={{ fontSize: '8.5px', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: P.rust, marginRight: '0.45rem' }}>Audio</span>{s}</>
+const XL = (s: string) => <><span style={{ fontSize: '8.5px', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: P.rust, marginRight: '0.45rem' }}>Experiment</span><em style={{ fontStyle: 'italic' }}>&ldquo;{s}&rdquo;</em></>
 const JL = (s: string) => <><span style={{ fontSize: '8.5px', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: P.rust, marginRight: '0.45rem' }}>Prompt</span><em style={{ fontStyle: 'italic' }}>&ldquo;{s}&rdquo;</em></>
 
 const WEEK_DAYS = [
@@ -297,7 +298,7 @@ const WEEK_DAYS = [
     theme: 'A new theme begins',
     sentences: [
       <>This week&rsquo;s theme lands in the community, with short audios, micro-practices, and prompts to {EM('carry with you through the week.')}</>,
-      JL('Think of the last time you felt genuinely free. Not happy — free. What were the conditions? What was absent?'),
+      JL('For the rest of today, make a tally every time you catch yourself noticing your breath. 2 or 27, neither is better. Hold on to your number, we\u2019ll come back to it.'),
     ],
   },
   {
@@ -320,6 +321,7 @@ const WEEK_DAYS = [
     theme: 'This week\u2019s life experiment',
     sentences: [
       <>One small thing to try in your real life this week. Then {EM('notice what happens.')}</>,
+      XL('Pick something you already do every day, like waiting for your coffee or stopping at a red light. Every time it happens, take 3 slow breaths. On Sunday, compare it with your Monday tally.'),
     ],
   },
   {
