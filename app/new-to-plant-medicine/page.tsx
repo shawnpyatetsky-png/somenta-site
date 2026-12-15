@@ -4,9 +4,9 @@ import { P, serif, bodyText } from '@/lib/theme'
 const WHATSAPP_URL = '#'
 
 const POINTS = [
-  { title: 'Ask coaches your questions', body: 'Integration coaches are in the group to answer what you are wondering about, big or small.' },
-  { title: 'Hear about live events', body: 'Get invites to live events so you can see what Somenta is like and whether it feels right for you.' },
-  { title: 'Meet people who have done it', body: 'Talk with people who have been through it and can tell you what it was actually like.' },
+  { title: 'Ask coaches your questions', body: 'Facilitators and integration coaches that we know, love, and trust are in the group to answer anything you\u2019re wondering about, big or small.' },
+  { title: 'Hear about live events', body: 'We\u2019ll host live Q&As as well as panel discussions so you can hear about plant medicine, ceremonies, preparation, and integration.' },
+  { title: 'Meet people who have actually done it', body: 'Talk directly with people who have sat with all kinds of plant medicine and will be honest about their experience.' },
 ]
 
 const CSS = `
@@ -38,14 +38,11 @@ export default function NewToPlantMedicinePage() {
 
       <main className="pm-wrap" style={{ maxWidth: 720, margin: '0 auto', padding: '9rem 3rem 6rem' }}>
         <div className="pm-in">
-          <p style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase', color: P.muted, margin: '0 0 1.25rem' }}>
-            Curious about plant medicine?
-          </p>
           <h1 style={{ ...serif, fontSize: 'clamp(38px, 5.4vw, 62px)', fontWeight: 400, lineHeight: 1.06, letterSpacing: '-0.02em', margin: '0 0 1.5rem' }}>
-            Ask the people <em>who&rsquo;ve been there.</em>
+            Curious about <em>plant medicine.</em>
           </h1>
           <p style={{ fontSize: '1.05rem', color: bodyText, lineHeight: 1.8, margin: '0 0 3rem', maxWidth: '54ch' }}>
-            Curious about a ceremony or a retreat, or just trying to understand what it&rsquo;s all about? Our free WhatsApp group is a place to ask real questions before you decide anything.
+            So were we. Nothing beats talking to people who have actually experienced it, which is why we put together a free WhatsApp group to ask real people real questions before you decide anything.
           </p>
         </div>
 
