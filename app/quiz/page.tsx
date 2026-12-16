@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
-import { P, serif, bodyText } from '@/lib/theme'
+import { P, serif, bodyText, photoGrade } from '@/lib/theme'
 import { CURRENT_CIRCLES, BACKUP_CIRCLES, formatForViewer, zoneName } from '@/lib/circles'
 
 // ── Links shown on the last screen ────────────────────────────────────────────
@@ -47,11 +47,68 @@ const TOTAL_STEPS = 7
 
 // Screen number → progress step (null = no step label)
 const STEP_FOR_SCREEN: Record<number, number | null> = {
-  0: null, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 5, 7: 6, 8: 7, 9: null,
+  0: null, 1: 1, 2: 2, 3: 3, 4: null, 5: 4, 6: null, 7: 5, 8: 6, 9: 7, 10: null,
 }
 const SCREEN_NAMES: Record<number, string> = {
-  0: 'welcome', 1: 'name', 2: 'time_since', 3: 'looking_for', 4: 'people',
-  5: 'circle_times', 6: 'backup_times', 7: 'heard_from', 8: 'contact', 9: 'done',
+  0: 'welcome', 1: 'name', 2: 'time_since', 3: 'looking_for', 4: 'looking_for_seen', 5: 'people',
+  6: 'people_seen', 7: 'heard_from', 8: 'circle_times', 9: 'contact', 10: 'done',
+}
+
+// Rust emphasis — the one phrase a skimmer's eye lands on
+const Hi = ({ children }: { children: React.ReactNode }) => (
+  <em style={{ ...serif, fontStyle: 'italic', color: P.rust, fontWeight: 500 }}>{children}</em>
+)
+
+// Real member quotes (from the original quiz)
+const QUOTE_ROUTINE = { quote: '"I feel like I\'m falling right back into my standard route as a result of not having [support]... It\'s almost as if I\'m trapped in a world that I don\'t want to live in, but I\'m in."', attribution: '— Damon, 52 · Plant Medicine Retreat' }
+const QUOTE_ANGER = { quote: '"I came back with a ton of anger... there\'s this sense of healing and this sense of anger that I don\'t have anywhere to put at all. It makes integration for me very clouded."', attribution: '— Damon, 52 · Plant Medicine Retreat' }
+const QUOTE_UNDERSTAND = { quote: '"There are things in life that people just don\'t understand. You can\'t explain this to people and you can talk to people about it to an extent, but they don\'t really get it."', attribution: '— Steve, 45 · Plant Medicine Retreat' }
+
+// Shown after "What are you most looking for?" — keyed by their first pick
+const LOOKING_SEEN: Record<string, { heading: string; body: React.ReactNode; quote?: { quote: string; attribution: string } }> = {
+  [LOOKING_FOR[0]]: {
+    heading: "That feeling doesn't have to stay at the retreat.",
+    body: <>For most people it starts to fade once regular life picks back up. A weekly rhythm with people who&rsquo;ve been there is how you <Hi>keep finding your way back to it</Hi>.</>,
+    quote: QUOTE_ROUTINE,
+  },
+  [LOOKING_FOR[1]]: {
+    heading: "It's hard to explain this to people who haven't been there.",
+    body: <>You shouldn&rsquo;t have to translate it every time. In a circle, the people listening <Hi>already get it</Hi>.</>,
+    quote: QUOTE_UNDERSTAND,
+  },
+  [LOOKING_FOR[2]]: {
+    heading: "What came up doesn't always settle on its own.",
+    body: <>Some of it is beautiful and some of it is heavy. Integration goes better when you have <Hi>somewhere to put it</Hi>, every week, with the same people.</>,
+    quote: QUOTE_ANGER,
+  },
+  [LOOKING_FOR[3]]: {
+    heading: "You don't have to figure this out alone.",
+    body: <>Our coaches are experienced plant medicine facilitators, and you can <Hi>ask them questions directly</Hi>, in circles or one on one.</>,
+  },
+  [LOOKING_FOR[4]]: {
+    heading: 'Willpower alone rarely beats old routines.',
+    body: <>A simple weekly rhythm, shared with other people, is what <Hi>keeps the practices going</Hi> when motivation dips.</>,
+    quote: QUOTE_ROUTINE,
+  },
+}
+
+// Shown after "Do you have people you can talk to?"
+const PEOPLE_SEEN: Record<string, { heading: string; body1: string; body2: React.ReactNode }> = {
+  [PEOPLE[0]]: {
+    heading: "You don't have to do this alone.",
+    body1: "Going through something this big by yourself can feel isolating, like you're speaking a language no one around you knows.",
+    body2: <>There&rsquo;s real relief the first time you share it and someone says, <Hi>&ldquo;I know exactly what you mean.&rdquo;</Hi> That&rsquo;s what our circles are for.</>,
+  },
+  [PEOPLE[1]]: {
+    heading: "People who care about you can still miss what you're going through.",
+    body1: "It's tiring to keep explaining, filtering, or translating what's shifted inside you.",
+    body2: <>Circles are a place to say it unfiltered, to people who <Hi>understand right away</Hi>.</>,
+  },
+  [PEOPLE[2]]: {
+    heading: "That's a real foundation.",
+    body1: 'Having people who understand you is rarer than it should be.',
+    body2: <>Circles add a steady weekly rhythm, and <Hi>more people who get it</Hi>.</>,
+  },
 }
 
 // ── CSS ───────────────────────────────────────────────────────────────────────
@@ -160,6 +217,30 @@ const list = (items: React.ReactNode) => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>{items}</div>
 )
 
+function QuoteCard({ quote, attribution }: { quote: string; attribution: string }) {
+  return (
+    <div style={{ marginTop: '1.75rem', padding: '1.3rem 1.5rem 1.15rem', background: P.bgWarm, borderRadius: 14, border: `1px solid ${P.div}`, textAlign: 'left' }}>
+      <p style={{ ...serif, fontSize: '2rem', color: P.rust, lineHeight: 0.9, margin: '0 0 0.35rem' }}>&ldquo;</p>
+      <p style={{ ...serif, fontStyle: 'italic', fontSize: '0.95rem', color: P.text, lineHeight: 1.75, margin: '0 0 0.6rem', opacity: 0.88 }}>{quote.replace(/^"|"$/g, '')}</p>
+      <p style={{ fontSize: '11px', color: P.muted, margin: 0, letterSpacing: '0.08em' }}>{attribution}</p>
+    </div>
+  )
+}
+
+function Seen({ name, heading, children }: { name: string; heading: string; children: React.ReactNode }) {
+  return (
+    <>
+      <p style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.22em', textTransform: 'uppercase', color: P.rust, margin: '0 0 1.1rem' }}>
+        We hear you{name ? `, ${name}` : ''}
+      </p>
+      <h2 style={{ ...serif, margin: '0 0 1rem', fontSize: 'clamp(22px, 3.4vw, 29px)', fontWeight: 400, lineHeight: 1.22, color: P.text, letterSpacing: '-0.015em' }}>
+        {heading}
+      </h2>
+      {children}
+    </>
+  )
+}
+
 // ── Page ──────────────────────────────────────────────────────────────────────
 export default function SurveyPage() {
   const [screen, setScreen] = useState(0)
@@ -167,8 +248,7 @@ export default function SurveyPage() {
   const [timeSince, setTimeSince] = useState('')
   const [lookingFor, setLookingFor] = useState<string[]>([])
   const [people, setPeople] = useState('')
-  const [circleIds, setCircleIds] = useState<string[]>([])   // current circle picks, or [NONE]
-  const [backupIds, setBackupIds] = useState<string[]>([])   // backup picks, or [NONE]
+  const [circleIds, setCircleIds] = useState<string[]>([])   // circle times picked, or [NONE]
   const [circleOther, setCircleOther] = useState('')
   const [heardFrom, setHeardFrom] = useState('')
   const [heardOther, setHeardOther] = useState('')
@@ -199,8 +279,7 @@ export default function SurveyPage() {
   }, [screen])
 
   const go = (n: number) => { setScreen(n); window.scrollTo({ top: 0 }) }
-  const neitherCurrent = circleIds.includes(NONE)
-  const noneOfBackups = backupIds.includes(NONE)
+  const noneWork = circleIds.includes(NONE)
 
   // Toggle a time; "none" clears the others and the others clear "none"
   function toggleTime(list: string[], set: (v: string[]) => void, id: string) {
@@ -221,7 +300,6 @@ export default function SurveyPage() {
     }
     setEmailError('')
     setSending(true)
-    const picked = neitherCurrent ? backupIds.filter(x => x !== NONE) : circleIds
     try {
       await fetch('/api/survey', {
         method: 'POST',
@@ -229,8 +307,8 @@ export default function SurveyPage() {
         body: JSON.stringify({
           name, email, otherContact, timeSince, lookingFor,
           peopleToTalkTo: people,
-          circleIds: picked,
-          circleOther: neitherCurrent && noneOfBackups ? circleOther : '',
+          circleIds: circleIds.filter(x => x !== NONE),
+          circleOther: noneWork ? circleOther : '',
           viewerZone,
           heardFrom: heardFrom === 'Other' ? `Other: ${heardOther}` : heardFrom,
           anythingElse, src,
@@ -240,12 +318,13 @@ export default function SurveyPage() {
       // Never block someone from reaching the community over a network hiccup
     }
     setSending(false)
-    go(9)
+    go(10)
   }
 
   const step = STEP_FOR_SCREEN[screen]
-  const progress = step ? (step / TOTAL_STEPS) * 100 : screen === 9 ? 100 : 0
+  const progress = step ? (step / TOTAL_STEPS) * 100 : screen === 10 ? 100 : 0
   const zone = zoneName(viewerZone)
+  const first = name.trim()
 
   function renderScreen() {
     switch (screen) {
@@ -255,16 +334,14 @@ export default function SurveyPage() {
           <p style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.22em', textTransform: 'uppercase', color: P.rust, margin: '0 0 1.25rem' }}>
             Free for your first 2 weeks
           </p>
-          <h1 style={{ ...serif, margin: '0 0 1rem', fontSize: 'clamp(28px, 4.5vw, 40px)', fontWeight: 400, lineHeight: 1.12, color: P.text, letterSpacing: '-0.02em' }}>
+          <h1 style={{ ...serif, margin: '0 0 1rem', fontSize: 'clamp(30px, 5vw, 44px)', fontWeight: 400, lineHeight: 1.1, color: P.text, letterSpacing: '-0.02em' }}>
             Find people who understand.
           </h1>
-          <p style={{ fontSize: '16px', color: bodyText, lineHeight: 1.75, margin: '0 auto 2.25rem', maxWidth: '42ch' }}>
-            Somenta is a community for people who&rsquo;ve had meaningful plant medicine experiences.
-            We meet in live circles online: a short guided practice, then real conversation.
-            Cameras are optional, and you only share if you want to.
+          <p style={{ fontSize: '16px', color: bodyText, lineHeight: 1.7, margin: '0 auto 2.25rem', maxWidth: '34ch' }}>
+            A few quick questions to get you into the community.
           </p>
           <button type="button" className="sv-btn" onClick={() => go(1)}>Get started</button>
-          <p style={{ fontSize: '13px', color: P.muted, margin: '1rem 0 0' }}>Takes about 2 minutes. Your answers stay private within the Somenta team.</p>
+          <p style={{ fontSize: '13px', color: P.muted, margin: '1rem 0 0' }}>Takes about 2 minutes.</p>
         </div>
       )
 
@@ -281,7 +358,7 @@ export default function SurveyPage() {
       // ── Time since ──────────────────────────────────────────────────────────
       case 2: return (
         <div className="sv-in">
-          <Header step={step} question="How long ago was your most recent retreat, ceremony, or plant medicine experience?" />
+          <Header step={step} question={`Nice to meet you${first ? `, ${first}` : ''}. How long ago was your most recent retreat, ceremony, or plant medicine experience?`} />
           {list(TIME_SINCE.map(o => <Option key={o} label={o} selected={timeSince === o} onSelect={() => setTimeSince(o)} />))}
           <Footer onBack={() => go(1)} onNext={() => go(3)} disabled={!timeSince} />
         </div>
@@ -298,55 +375,44 @@ export default function SurveyPage() {
         </div>
       )
 
+      // ── Seen: what they're looking for ──────────────────────────────────────
+      case 4: {
+        const seen = LOOKING_SEEN[lookingFor[0]]
+        if (!seen) return null
+        return (
+          <div className="sv-in">
+            <Seen name={first} heading={seen.heading}>
+              <p style={{ fontSize: '16px', color: bodyText, lineHeight: 1.75, margin: 0 }}>{seen.body}</p>
+              {seen.quote && <QuoteCard {...seen.quote} />}
+            </Seen>
+            <Footer onBack={() => go(3)} onNext={() => go(5)} />
+          </div>
+        )
+      }
+
       // ── People to talk to ───────────────────────────────────────────────────
-      case 4: return (
+      case 5: return (
         <div className="sv-in">
           <Header step={step} question="Do you have people in your life you can talk openly with about your experience?" />
           {list(PEOPLE.map(o => <Option key={o} label={o} selected={people === o} onSelect={() => setPeople(o)} />))}
-          <Footer onBack={() => go(3)} onNext={() => go(5)} disabled={!people} />
+          <Footer onBack={() => go(4)} onNext={() => go(6)} disabled={!people} />
         </div>
       )
 
-      // ── Current circle times ────────────────────────────────────────────────
-      case 5: return (
-        <div className="sv-in">
-          <Header step={step}
-            question="Our live circles meet every week. Could you make any of these?"
-            hint={`Shown in your time zone (${zone}). Pick any that work.`} />
-          {list([
-            ...CURRENT_CIRCLES.map(s => (
-              <Option key={s.id} label={formatForViewer(s, viewerZone)} multi
-                selected={circleIds.includes(s.id)} onSelect={() => toggleTime(circleIds, setCircleIds, s.id)} />
-            )),
-            <Option key={NONE} label="Neither works for me" multi
-              selected={neitherCurrent} onSelect={() => toggleTime(circleIds, setCircleIds, NONE)} />,
-          ])}
-          <Footer onBack={() => go(4)} onNext={() => go(neitherCurrent ? 6 : 7)} disabled={circleIds.length === 0} />
-        </div>
-      )
-
-      // ── Backup circle times ─────────────────────────────────────────────────
-      case 6: return (
-        <div className="sv-in">
-          <Header step={step}
-            question="No problem. We're planning new circles. Would any of these work?"
-            hint={`Shown in your time zone (${zone}). Pick any that work.`} />
-          {list([
-            ...BACKUP_CIRCLES.map(s => (
-              <Option key={s.id} label={formatForViewer(s, viewerZone)} multi
-                selected={backupIds.includes(s.id)} onSelect={() => toggleTime(backupIds, setBackupIds, s.id)} />
-            )),
-            <Option key={NONE} label="None of these. Here's what would work." multi
-              selected={noneOfBackups} onSelect={() => toggleTime(backupIds, setBackupIds, NONE)} />,
-          ])}
-          {noneOfBackups && (
-            <input className="sv-input" style={{ marginTop: '0.75rem' }} placeholder="e.g. Saturday mornings, or weekday evenings after 7"
-              value={circleOther} onChange={e => setCircleOther(e.target.value)} autoFocus />
-          )}
-          <Footer onBack={() => go(5)} onNext={() => go(7)}
-            disabled={backupIds.length === 0 || (noneOfBackups && !circleOther.trim())} />
-        </div>
-      )
+      // ── Seen: their support ─────────────────────────────────────────────────
+      case 6: {
+        const seen = PEOPLE_SEEN[people]
+        if (!seen) return null
+        return (
+          <div className="sv-in">
+            <Seen name={first} heading={seen.heading}>
+              <p style={{ fontSize: '16px', color: bodyText, lineHeight: 1.75, margin: '0 0 0.9rem' }}>{seen.body1}</p>
+              <p style={{ fontSize: '16px', color: bodyText, lineHeight: 1.75, margin: 0 }}>{seen.body2}</p>
+            </Seen>
+            <Footer onBack={() => go(5)} onNext={() => go(7)} />
+          </div>
+        )
+      }
 
       // ── Heard from ──────────────────────────────────────────────────────────
       case 7: return (
@@ -357,14 +423,47 @@ export default function SurveyPage() {
             <input className="sv-input" style={{ marginTop: '0.75rem' }} placeholder="Where did you hear about us?"
               value={heardOther} onChange={e => setHeardOther(e.target.value)} autoFocus />
           )}
-          <Footer onBack={() => go(neitherCurrent ? 6 : 5)} onNext={() => go(8)} disabled={!heardFrom} />
+          <Footer onBack={() => go(6)} onNext={() => go(8)} disabled={!heardFrom} />
+        </div>
+      )
+
+      // ── Circle times ────────────────────────────────────────────────────────
+      case 8: return (
+        <div className="sv-in">
+          <Header step={step}
+            question={`${first ? `${first}, which` : 'Which'} live circle times could you make?`}
+            hint="Besides live breathwork and meditation sessions you can drop into through the week, members meet in small live circles: a short practice, then an open share." />
+          <p style={{ fontSize: '12px', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: P.muted, margin: '0 0 0.6rem' }}>
+            Circles meeting now · your time ({zone})
+          </p>
+          {list(CURRENT_CIRCLES.map(s => (
+            <Option key={s.id} label={formatForViewer(s, viewerZone)} multi
+              selected={circleIds.includes(s.id)} onSelect={() => toggleTime(circleIds, setCircleIds, s.id)} />
+          )))}
+          <p style={{ fontSize: '12px', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: P.muted, margin: '1.5rem 0 0.6rem' }}>
+            New circles we&rsquo;re planning
+          </p>
+          {list([
+            ...BACKUP_CIRCLES.map(s => (
+              <Option key={s.id} label={formatForViewer(s, viewerZone)} multi
+                selected={circleIds.includes(s.id)} onSelect={() => toggleTime(circleIds, setCircleIds, s.id)} />
+            )),
+            <Option key={NONE} label="None of these work. Here's what would." multi
+              selected={noneWork} onSelect={() => toggleTime(circleIds, setCircleIds, NONE)} />,
+          ])}
+          {noneWork && (
+            <input className="sv-input" style={{ marginTop: '0.75rem' }} placeholder="e.g. Saturday mornings, or weekday evenings after 7"
+              value={circleOther} onChange={e => setCircleOther(e.target.value)} autoFocus />
+          )}
+          <Footer onBack={() => go(7)} onNext={() => go(9)}
+            disabled={circleIds.length === 0 || (noneWork && !circleOther.trim())} />
         </div>
       )
 
       // ── Contact ─────────────────────────────────────────────────────────────
-      case 8: return (
+      case 9: return (
         <form className="sv-in" onSubmit={e => { e.preventDefault(); finish() }}>
-          <Header step={step} question={`Last step${name.trim() ? `, ${name.trim()}` : ''}. Where should we send your invite?`} />
+          <Header step={step} question={`Last step${first ? `, ${first}` : ''}. Where should we send your invite?`} />
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             <input className="sv-input" type="email" name="email" autoComplete="email" placeholder="Email address"
               value={email} onChange={e => { setEmail(e.target.value); setEmailError('') }} autoFocus />
@@ -375,26 +474,44 @@ export default function SurveyPage() {
               placeholder="Anything else you'd like us to know? (optional)"
               value={anythingElse} onChange={e => setAnythingElse(e.target.value)} />
           </div>
-          <Footer onBack={() => go(7)} onNext={finish} nextLabel={sending ? 'Sending...' : 'Finish'} disabled={!email.trim() || sending} />
+          <Footer onBack={() => go(8)} onNext={finish} nextLabel={sending ? 'Sending...' : 'Finish'} disabled={!email.trim() || sending} />
         </form>
       )
 
       // ── Done ────────────────────────────────────────────────────────────────
-      case 9: return (
-        <div className="sv-in" style={{ textAlign: 'center' }}>
-          <h1 style={{ ...serif, margin: '0 0 1rem', fontSize: 'clamp(28px, 4.5vw, 38px)', fontWeight: 400, lineHeight: 1.15, color: P.text, letterSpacing: '-0.02em' }}>
-            You&rsquo;re in{name.trim() ? `, ${name.trim()}` : ''}.
-          </h1>
-          <p style={{ fontSize: '16px', color: bodyText, lineHeight: 1.75, margin: '0 auto 2.25rem', maxWidth: '40ch' }}>
-            Join the community on Circle to meet everyone. We&rsquo;ll follow up by email about your circle time.
-          </p>
-          <a href={CIRCLE_URL} className="sv-btn">Join the community</a>
-          <p style={{ fontSize: '14px', color: P.muted, margin: '1.5rem 0 0' }}>
-            Rather talk first?{' '}
-            <a href={CALL_URL} target="_blank" rel="noopener noreferrer" style={{ color: P.rust }}>Book a call with us</a>
-          </p>
-        </div>
-      )
+      case 10: {
+        // A quote they haven't already seen in the survey
+        const shown = LOOKING_SEEN[lookingFor[0]]?.quote
+        const closing = shown === QUOTE_UNDERSTAND ? QUOTE_ROUTINE : QUOTE_UNDERSTAND
+        return (
+          <div className="sv-in" style={{ textAlign: 'center' }}>
+            <h1 style={{ ...serif, margin: '0 0 0.75rem', fontSize: 'clamp(28px, 4.5vw, 38px)', fontWeight: 400, lineHeight: 1.15, color: P.text, letterSpacing: '-0.02em' }}>
+              You&rsquo;re in{first ? `, ${first}` : ''}.
+            </h1>
+            <p style={{ fontSize: '16px', color: bodyText, lineHeight: 1.7, margin: '0 auto 1.75rem', maxWidth: '40ch' }}>
+              We&rsquo;ll follow up by email about your circle. Until then, come say hi.
+            </p>
+            <div style={{ border: `2px solid ${P.div}`, borderRadius: 20, overflow: 'hidden', background: P.light, textAlign: 'left' }}>
+              <div style={{ position: 'relative', width: '100%', height: 'clamp(150px, 26vw, 200px)' }}>
+                <Image src="/assets/meditation_class_indoors.jpg" alt="" aria-hidden="true" fill sizes="560px"
+                  style={{ objectFit: 'cover', objectPosition: 'center 14%', filter: photoGrade }} />
+                <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', background: 'linear-gradient(180deg, transparent 55%, #FDFBF6 100%)' }} />
+              </div>
+              <div style={{ padding: '0.25rem 1.5rem 1.5rem' }}>
+                <p style={{ ...serif, fontStyle: 'italic', fontSize: '15px', color: P.text, lineHeight: 1.7, margin: '0 0 0.5rem', opacity: 0.88 }}>
+                  {closing.quote}
+                </p>
+                <p style={{ fontSize: '11px', color: P.muted, margin: '0 0 1.25rem', letterSpacing: '0.08em' }}>{closing.attribution}</p>
+                <a href={CIRCLE_URL} className="sv-btn" style={{ width: '100%', textAlign: 'center', boxSizing: 'border-box' }}>Join the community</a>
+              </div>
+            </div>
+            <p style={{ fontSize: '14px', color: P.muted, margin: '1.5rem 0 0' }}>
+              Rather talk first?{' '}
+              <a href={CALL_URL} target="_blank" rel="noopener noreferrer" style={{ color: P.rust }}>Book a call with us</a>
+            </p>
+          </div>
+        )
+      }
 
       default: return null
     }
