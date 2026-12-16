@@ -1,7 +1,6 @@
 import { P, serif, bodyText } from '@/lib/theme'
 
-// TODO: replace with the real WhatsApp invite link once the group exists
-const WHATSAPP_URL = '#'
+const WHATSAPP_URL = 'https://chat.whatsapp.com/CLH01Ihpgh6C9ZPFGxFfR3'
 
 const POINTS = [
   { title: 'Ask coaches your questions', body: 'Facilitators and integration coaches that we know, love, and trust are in the group to answer anything you\u2019re wondering about, big or small.' },
