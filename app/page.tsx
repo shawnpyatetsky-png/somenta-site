@@ -57,6 +57,38 @@ const CSS = `
   /* Changes selector */
   .np-selector-btn{background:none;border:none;cursor:pointer;width:100%;text-align:left;padding:0;transition:opacity .2s}
   .np-selector-btn:hover{opacity:.8}
+  @property --np-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+  .np-aya{position:relative;isolation:isolate;overflow:visible!important;background:transparent!important}
+  .np-aya::before,.np-aya::after{content:'';position:absolute;inset:0;border-radius:inherit;z-index:-1;background:conic-gradient(from var(--np-a),#E8A040,#C8508A,#3E8E7E,#7A5AA6,#E07040,#E8A040);animation:np-aya-spin 7s linear infinite}
+  .np-aya::after{inset:-6px;z-index:-2;filter:blur(18px);opacity:.6}
+  .np-aya-label{position:relative;z-index:1;text-shadow:0 1px 8px rgba(40,27,13,.35)}
+  .np-aya:hover::after{opacity:.9}
+  @keyframes np-aya-spin{to{--np-a:360deg}}
+  @media (prefers-reduced-motion: reduce){.np-aya,.np-aya::before,.np-aya::after{animation:none!important}}
+  .np-sel-arrow{color:rgba(247,243,236,0.38);padding:0 0 0 1.55rem;height:18px;line-height:0}
+  .np-draw{stroke-dasharray:1;stroke-dashoffset:1}
+  .np-draw-head{opacity:0}
+  .nf[data-v] .np-draw{animation:np-draw 1.4s cubic-bezier(.5,0,.2,1) .15s forwards}
+  .nf[data-v] .np-draw-head{animation:np-fade .4s ease 1.45s forwards}
+  @keyframes np-draw{to{stroke-dashoffset:0}}
+  @keyframes np-fade{to{opacity:1}}
+  .np-path-btn{display:inline-flex;align-items:center;gap:14px;background:#FDFBF6;color:#281B0D;text-decoration:none;border-radius:100px;padding:10px 10px 10px 30px;font-size:16px;font-weight:600;letter-spacing:.02em;box-shadow:0 0 0 0 rgba(253,251,246,.35);animation:np-ring 2.8s ease-out 2s infinite;transition:transform .2s,box-shadow .2s}
+  .np-path-btn:hover{transform:translateY(-2px)}
+  .np-path-btn-arrow{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#C87840;color:#FDFBF6;transition:transform .25s}
+  .np-path-btn:hover .np-path-btn-arrow{transform:translateX(4px)}
+  @keyframes np-ring{0%{box-shadow:0 0 0 0 rgba(253,251,246,.32)}70%{box-shadow:0 0 0 14px rgba(253,251,246,0)}100%{box-shadow:0 0 0 0 rgba(253,251,246,0)}}
+  .np-trail{list-style:none;margin:2.75rem auto 0;padding:0;display:flex;justify-content:center;gap:0;max-width:640px}
+  .np-trail-step{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:.7rem;padding:0 .5rem}
+  .np-trail-step+.np-trail-step::before{content:'';position:absolute;top:13px;right:calc(50% + 20px);width:calc(100% - 40px);border-top:1.3px dashed rgba(247,243,236,.35)}
+  .np-trail-dot{width:27px;height:27px;border-radius:50%;border:1.3px solid rgba(247,243,236,.5);color:rgba(247,243,236,.85);font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:500}
+  .np-trail-label{font-size:13.5px;color:rgba(247,243,236,.72);line-height:1.45}
+  @media(max-width:600px){
+    .np-trail{flex-direction:column;align-items:flex-start;gap:1.4rem;max-width:260px}
+    .np-trail-step{flex-direction:row;gap:.9rem;padding:0}
+    .np-trail-step+.np-trail-step::before{top:auto;bottom:calc(100% + 2px);left:13px;right:auto;width:0;height:calc(1.4rem - 4px);border-top:none;border-left:1.3px dashed rgba(247,243,236,.35)}
+    .np-trail-label{text-align:left}
+  }
+  @media (prefers-reduced-motion: reduce){.np-draw{stroke-dashoffset:0!important;animation:none!important}.np-draw-head{opacity:1!important;animation:none!important}.np-path-btn{animation:none!important}}
   .np-inline-quote{display:none}
 
   /* Schedule image shimmer */
@@ -78,6 +110,11 @@ const CSS = `
   .np-week-day:not(.np-week-day-active):hover{transform:translateY(-1px)}
   .np-week-day:not(.np-week-day-active):hover{background:rgba(184,80,48,0.05)!important}
 
+  @media(max-width:600px){
+    .np-nav-new{display:none!important}
+    .np-hero-new{display:block!important}
+  }
+
   @media(max-width:860px){
     /* Nav — flex on mobile so CTA sits at far right */
     .np-nav-links{display:none!important}
@@ -94,7 +131,6 @@ const CSS = `
     .np-hero-q-extra{display:none!important}
 
     /* Changes — bring up bottom quote */
-    .np-changes-bottom{margin-top:2rem!important}
 
     /* Who */
     .np-who-grid{grid-template-columns:1fr!important;gap:2.5rem!important}
@@ -126,6 +162,8 @@ const CSS = `
 
     /* Mobile rhythm — tighter gutters, calmer vertical spacing */
     section:not(.np-hero-section){padding:4.5rem 1.25rem!important}
+    section#np-stories{padding-bottom:0!important}
+    section.np-final-cta{padding-top:1rem!important}
     footer{padding:2rem 1.25rem!important}
     .np-who-card{padding:1.6rem 0.25rem!important;gap:1.1rem!important}
 
@@ -178,7 +216,7 @@ const btnAccent: CSSProperties = {
 
 // ── Who icons ─────────────────────────────────────────────────────────────────
 const WHO_ICONS: Record<string, ReactNode> = {
-  'Losing the afterglow': (
+  'Practices that keep slipping': (
     <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
       <circle cx="12" cy="12" r="3.5" />
       <line x1="12" y1="2.5" x2="12" y2="5" />
@@ -191,7 +229,7 @@ const WHO_ICONS: Record<string, ReactNode> = {
       <line x1="4.5" y1="4.5" x2="6.3" y2="6.3" strokeOpacity="0.22" />
     </svg>
   ),
-  'Navigating the overwhelm': (
+  'Needing a place to just talk': (
     <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
       <path d="M3 7 C6 7 6 11 9 11 C12 11 12 7 15 7 C18 7 18 11 21 11" />
       <path d="M3 13 C6 13 6 17 9 17 C12 17 12 13 15 13 C18 13 18 17 21 17" strokeOpacity="0.5" />
@@ -207,7 +245,7 @@ const WHO_ICONS: Record<string, ReactNode> = {
       <line x1="13.5" y1="12" x2="15" y2="12" />
     </svg>
   ),
-  'Living in your head': (
+  'Fewer people you can be honest with': (
     <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
       <path d="M9 21 L9 18.5 C6 17 4 14.5 4 11 C4 6.5 7.5 3 12 3 C16.5 3 20 6.5 20 11 C20 14.5 18 17 15 18.5 L15 21 Z" />
       <circle cx="12" cy="11" r="1.5" strokeOpacity="0.8" />
@@ -219,7 +257,7 @@ const WHO_ICONS: Record<string, ReactNode> = {
 
 // ── Feature icons ─────────────────────────────────────────────────────────────
 const ICONS: Record<string, ReactNode> = {
-  'The Daily Drop': (
+  'Monday themes': (
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
       <line x1="3" y1="12" x2="4.5" y2="12" strokeOpacity="0.4" />
       <line x1="6.5" y1="9" x2="6.5" y2="15" strokeOpacity="0.6" />
@@ -229,13 +267,13 @@ const ICONS: Record<string, ReactNode> = {
       <line x1="18.5" y1="11.5" x2="18.5" y2="12.5" strokeOpacity="0.35" />
     </svg>
   ),
-  'Guided Classes': (
+  'Breathwork & meditation': (
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
       <path d="M2 12 C4.5 7 7.5 7 9.5 12 C11.5 17 14.5 17 16.5 12 C18.5 7 21 7 22 12" />
       <path d="M5 17.5 C6.2 15.2 7.8 15.2 9 17.5" strokeOpacity="0.38" />
     </svg>
   ),
-  'Integration Circles': (
+  'Share circles': (
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
       <circle cx="8" cy="8" r="3" />
       <circle cx="16" cy="8" r="3" />
@@ -245,16 +283,16 @@ const ICONS: Record<string, ReactNode> = {
       <line x1="15" y1="10.6" x2="13" y2="14" />
     </svg>
   ),
-  'The Practice Room': (
+  'Life experiments': (
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M4 5 C4 5 8 4 12 5 L12 20 C8 19 4 20 4 20 Z" />
-      <path d="M20 5 C20 5 16 4 12 5 L12 20 C16 19 20 20 20 20 Z" />
-      <line x1="15" y1="9" x2="18" y2="9" />
-      <line x1="15" y1="12.5" x2="18" y2="12.5" />
-      <line x1="15" y1="16" x2="17" y2="16" />
+      <path d="M9.5 3 L14.5 3" />
+      <path d="M10.5 3 L10.5 9 L5.2 18.2 C4.6 19.3 5.3 20.5 6.5 20.5 L17.5 20.5 C18.7 20.5 19.4 19.3 18.8 18.2 L13.5 9 L13.5 3" />
+      <path d="M7.6 15 L16.4 15" strokeOpacity="0.5" />
+      <circle cx="10.5" cy="17.6" r="0.6" strokeOpacity="0.6" />
+      <circle cx="13.6" cy="17.9" r="0.4" strokeOpacity="0.6" />
     </svg>
   ),
-  'Connection Events': (
+  'Coaches & tracks': (
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
       <circle cx="8.5" cy="7.5" r="2.5" />
       <circle cx="15.5" cy="7.5" r="2.5" />
@@ -263,7 +301,7 @@ const ICONS: Record<string, ReactNode> = {
       <path d="M10.5 18.5 C10.5 16.5 13.5 16.5 13.5 18.5" />
     </svg>
   ),
-  'Monthly Ritual': (
+  'Monthly events': (
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
       <circle cx="12" cy="8.5" r="3" />
       <path d="M6 21 C6 17 8.5 15 12 15 C15.5 15 18 17 18 21" />
@@ -276,78 +314,64 @@ const ICONS: Record<string, ReactNode> = {
 
 // ── Data ──────────────────────────────────────────────────────────────────────
 const WHO_ITEMS = [
-  { title: 'Losing the afterglow', body: 'You have profound insights, but struggle to translate them into everyday life as old routines pull you back in.' },
-  { title: 'Navigating the overwhelm', body: 'You had a deeply opening experience, but struggle to stay grounded as intense emotions surface in daily life.' },
-  { title: 'Feeling the disconnect', body: "Your internal world shifted, but your environment hasn't, leaving you feeling alienated from the people in your life." },
-  { title: 'Living in your head', body: 'You realize your stuckness lives in your body, and trying to figure everything out in your head is no longer working.' },
+  { title: 'Fewer people you can be honest with', body: "Since your ceremony, it's harder to talk to the people closest to you. You want to be fully honest about what happened, and there aren't many people you can be." },
+  { title: 'Feeling the disconnect', body: "Your inner world shifted, but the life around you didn't. Some days you feel out of step with the people you love most." },
+  { title: 'Practices that keep slipping', body: "Maybe you had a few integration calls, or started a practice or two. Without people around you doing it too, it's been easy to let them slip." },
+  { title: 'Needing a place to just talk', body: "You want somewhere to say what's good, what's hard, and what you're still figuring out, without anyone judging it or trying to fix it." },
 ]
 
 
 const EM = (s: string) => <em style={{ fontStyle: 'italic', color: P.text }}>{s}</em>
 const AL = (s: string) => <><span style={{ fontSize: '8.5px', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: P.rust, marginRight: '0.45rem' }}>Audio</span>{s}</>
+const XL = (s: string) => <><span style={{ fontSize: '8.5px', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: P.rust, marginRight: '0.45rem' }}>Experiment</span><em style={{ fontStyle: 'italic' }}>&ldquo;{s}&rdquo;</em></>
 const JL = (s: string) => <><span style={{ fontSize: '8.5px', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: P.rust, marginRight: '0.45rem' }}>Prompt</span><em style={{ fontStyle: 'italic' }}>&ldquo;{s}&rdquo;</em></>
 
 const WEEK_DAYS = [
   {
-    num: '01', day: 'Monday', tag: 'Async Drop',
-    theme: 'Establishing Safety',
+    day: 'Monday', tag: 'New Theme · Live Meditations in mornings and evenings',
+    theme: 'A new theme begins',
     sentences: [
-      AL('2-minute guided body scan to help you find a physical sense of calm.'),
-      <>The week&rsquo;s new theme arrives {EM('softly, without demand.')} Set your intention, then step away.</>,
+      <>This week&rsquo;s theme lands in the community, with short audios, micro-practices, and prompts to {EM('carry with you through the week.')}</>,
+      JL('For the rest of today, make a tally every time you catch yourself noticing your breath. 2 or 27, neither is better. Hold on to your number, we\u2019ll come back to it.'),
     ],
   },
   {
-    num: '02', day: 'Tuesday', tag: 'Async Drop & Practice Room',
-    theme: 'Observing the Tension',
+    day: 'Tuesday', tag: 'Live Breathwork Sessions in mornings and evenings',
+    theme: 'Breathe together',
     sentences: [
-      AL('2-minute guided somatic practice to gently notice physical holding.'),
-      JL('Without trying to fix or judge it, where is your body currently holding tension or bracing against change?'),
-      <>Your daily practice continues — complete it on your own time. Or do it together: a 30-minute silent co-working session, {EM('the accountability of being in the room')} without the pressure of speaking.</>,
+      '20-minute live breathwork sessions, drop in when it fits your day.',
     ],
   },
   {
-    num: '03', day: 'Wednesday', tag: 'Live Online Class',
-    theme: 'Live Somatic Regulation',
+    day: 'Wednesday', tag: 'Live Practice & Share Circle',
+    theme: 'Practice, share, connect',
     sentences: [
-      'A 60-minute session safely guided by a somatic facilitator.',
-      <><strong style={{ fontWeight: 600, color: P.text }}>This week&rsquo;s focus: Body Awareness</strong></>,
-      <><span style={{ fontSize: '8.5px', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: P.rust, marginRight: '0.45rem' }}>Class</span><em style={{ fontStyle: 'italic' }}>Through a <strong style={{ fontWeight: 600 }}>guided meditation</strong>, you will explore where your emotions live in your body, ask what they might be needing, and close with a moment of appreciation for the parts of yourself that often go unnoticed.</em></>,
-      EM('The session your nervous system has been waiting for.'),
+      'A short practice, then a share circle, then time to just talk. Different every week.',
+      EM('Kept small so everyone has room to share.'),
     ],
   },
   {
-    num: '04', day: 'Thursday', tag: 'Async Drop & Practice Room',
-    theme: 'Reflection & Undoing',
+    day: 'Thursday', tag: 'Life Experiment · Live Breathwork in mornings and evenings',
+    theme: 'This week\u2019s life experiment',
     sentences: [
-      AL('2-minute guided somatic unwinding.'),
-      JL('Reflecting on what surfaced during yesterday\'s live class, what physical tension or "armor" are you finally giving yourself permission to let go of?'),
-      <>Your daily practice continues. Another chance to drop into the Practice Room for {EM('quiet, shared accountability.')} No performance required.</>,
+      <>One small thing to try in your real life this week. Then {EM('notice what happens.')}</>,
+      XL('The next time you feel tension rise, in traffic, in a hard conversation, in a rush, take 3 slow breaths before you say or do anything. Notice what you choose differently in that space.'),
     ],
   },
   {
-    num: '05', day: 'Friday', tag: 'Async Drop',
-    theme: 'Inviting the Good',
+    day: 'Friday', tag: 'Journaling Room',
+    theme: 'Write it down',
     sentences: [
-      'A final 2-minute guided practice to gently close the week.',
-      EM('Let what landed, land.'),
+      'A quiet live room on Friday mornings to journal alongside other members.',
+      EM('No sharing required. Just the company of people doing the same thing.'),
     ],
   },
   {
-    num: '06', day: 'Saturday', tag: 'Rest',
-    theme: 'Integration in the Wild',
+    day: 'Sunday', tag: 'Live Practice & Share Circle',
+    theme: 'Close the week together',
     sentences: [
-      'No drops. No classes. Let the week settle into your body.',
-      EM('Give yourself full permission to rest, unplug, and simply experience your daily life.'),
-    ],
-  },
-  {
-    num: '07', day: 'Sunday', tag: 'Share Pod · 12-Week Sprint',
-    theme: 'Translation into Action',
-    sentences: [
-      "A closed circle of 8 to 10 peers, safely guided by a dedicated facilitator.",
-      EM("Every Sunday is your space to process the week’s insights and translate them into ongoing growth."),
-      <><strong style={{ fontWeight: 600, color: P.text }}>This week&rsquo;s focus: The Body</strong></>,
-      "You will share the physical tension that surfaced over the last few days, and together, set a new, small physical commitment for the week ahead.",
+      'A short practice and a share circle to talk through what came up this week.',
+      EM('Small circles, so there is room for everyone to be heard.'),
     ],
   },
 ]
@@ -358,12 +382,6 @@ const TESTIMONIALS = [
   { outcome: 'Staying grounded, not scattered', quote: "It's an active group with great leaders/coaches and good interactive workshops… that really help ground and bring yourself into your body and the present.", name: 'Evan, Founding Member', photo: '/assets/evan.jpg' },
 ]
 
-const STEPS = [
-  { num: '01', title: 'Find your path', body: "Take our 2-minute assessment to explore your current needs. Based on your results, we will match you with the path and level of commitment that is exactly right for you.", aside: null },
-  { num: '02', title: 'Step into your matched path', body: 'Because our community scales to your current energy levels, your assessment will guide you to the container that is exactly right for you.', aside: 'If you are ready for deep, reflective work, you will be matched with an intimate 8-to-10 person pod for a 12-week live share circle sprint. If you require a lighter commitment right now, you will be guided to our Foundation tier, giving you access to our large-group classes and events at your own pace.' },
-  { num: '03', title: 'Show up daily & weekly', body: 'Engage with our Daily Async Drops (short somatic audios and journal prompts) and our live Wednesday Regulation Class to actively calm your nervous system.', aside: null },
-  { num: '04', title: 'Stay connected', body: 'Between sessions, your community is always there. Drop into our live Practice Rooms for silent social accountability, or lean on your pod as you translate your insights into daily action.', aside: null },
-]
 
 // ── Hero quote data ───────────────────────────────────────────────────────────
 const HERO_QUOTES = [
@@ -411,19 +429,19 @@ function Nav() {
         </span>
       </button>
       {/* Links center */}
-      <div className="np-nav-links" style={{ display: 'flex', gap: '32px', justifyContent: 'center' }}>
-        {([['np-value', "What\u2019s Inside"], ['np-stories', 'Transformations'], ['np-how', 'Getting Started'], ['np-faq', 'FAQ']] as [string, string][]).map(([id, label]) => (
-          <button key={id} onClick={() => go(id)} className="np-nav-link" style={{
-            background: 'none', border: 'none', cursor: 'pointer',
-            fontSize: '13.5px', color: P.text,
-            letterSpacing: '0.01em', padding: '6px 0',
-          }}>
-            {label}
-          </button>
-        ))}
-      </div>
+      <div className="np-nav-links" />
       {/* Right cluster: log in (existing members) + primary CTA */}
       <div style={{ justifySelf: 'end', display: 'flex', alignItems: 'center', gap: 'clamp(12px, 2vw, 22px)' }}>
+        <a
+          href="/new-to-plant-medicine"
+          className="np-nav-link np-nav-new"
+          style={{
+            textDecoration: 'none', color: P.rust,
+            fontSize: '13.5px', letterSpacing: '0.01em', whiteSpace: 'nowrap',
+          }}
+        >
+          Curious about plant medicine?
+        </a>
         <a
           href="https://community.joinsomenta.com"
           target="_blank"
@@ -440,9 +458,9 @@ function Nav() {
           <button className="np-btn-outline np-nav-cta" style={{
             background: 'transparent', color: P.accent, border: `1.5px solid ${P.accent}`,
             borderRadius: 100, padding: '14px 28px',
-            fontSize: '14px', fontWeight: 600, cursor: 'pointer', letterSpacing: '0.01em',
+            fontSize: '14px', fontWeight: 600, cursor: 'pointer', letterSpacing: '0.01em', whiteSpace: 'nowrap',
           }}>
-            Find your path
+            New here?
           </button>
         </a>
       </div>
@@ -499,7 +517,7 @@ function Hero() {
 
           <Reveal>
             <p style={{ ...eyebrow, marginBottom: 24 }}>
-              For life after a retreat or plant medicine journey
+              Find people you can actually talk to.
             </p>
           </Reveal>
 
@@ -520,18 +538,22 @@ function Hero() {
                 fontSize: 'clamp(14px, min(1.2vw, 1.9vh), 17px)', lineHeight: 1.8,
                 color: P.text, margin: 0, opacity: 0.82,
               }}>
-                Daily somatic practices — breathwork, meditation, yoga nidra — plus a live weekly class and an intimate share pod of people who actually get it. So what shifted becomes how you live, before it fades.{' '}
-                <em style={{ fontStyle: 'italic', fontWeight: 500 }}>Not another content library.</em>
+                Weekly themes, live breathwork and meditation, share circles, and monthly coach-led ceremonies with people who actually get it.
               </p>
             </div>
           </Reveal>
 
           <Reveal d={3}>
             <a href="/quiz" style={{ textDecoration: 'none', display: 'inline-block' }}>
-              <button className="np-btn-accent" style={btnAccent}>
-                Find your path →
+              <button className="np-btn-accent np-aya" style={btnAccent}>
+                <span className="np-aya-label">Find your path →</span>
               </button>
             </a>
+            <div className="np-hero-new" style={{ display: 'none', marginTop: 18 }}>
+              <a href="/new-to-plant-medicine" style={{ color: P.rust, fontSize: '14px', textDecoration: 'none', borderBottom: '1px solid rgba(184,80,48,0.35)' }}>
+                Curious about plant medicine? Start here
+              </a>
+            </div>
           </Reveal>
 
         </div>
@@ -587,7 +609,7 @@ function WhoSection() {
                 fontWeight: 400, lineHeight: 1.08,
                 color: P.text, letterSpacing: '-0.018em', maxWidth: '14ch',
               }}>
-                For anyone navigating life after a <em>transformative retreat.</em>
+                For anyone who came home changed, with <em>no one to talk to about it.</em>
               </h2>
             </Reveal>
             <Reveal d={1}>
@@ -666,7 +688,7 @@ function PhilosophySection() {
             fontSize: 'clamp(16.5px, 1.5vw, 20px)', lineHeight: 1.7,
             color: 'rgba(247,243,236,0.85)', maxWidth: '44ch', margin: '0 auto',
           }}>
-            Profound experiences can leave you feeling disconnected from the everyday world. Your journey makes more sense when you are truly seen and heard by others.
+            Profound experiences can leave you feeling disconnected after you return. Your journey makes more sense when you are seen, heard, and truly supported by others.
           </p>
         </Reveal>
         <Reveal d={3}>
@@ -703,27 +725,27 @@ function PhilosophySection() {
 // ── Practice (Value) ──────────────────────────────────────────────────────────
 const PILLARS = [
   {
-    num: '01', title: 'Daily Grounding', tag: 'Solo & Async', cue: 'View Practices',
-    desc: 'Translate your insights into lasting change, even on your busiest days.',
+    key: 'week', title: 'Every week', tag: 'At your own pace', cue: 'See more',
+    desc: 'A new theme every Monday, and small ways to live it out.',
     features: [
-      { name: 'The Daily Drop', body: <><strong style={{ fontWeight: 600 }}>5 minutes a day</strong> of guided somatic audios and journaling prompts based on our Weekly Focus.</> },
-      { name: 'The Practice Room', body: 'A quiet, dedicated live space to journal and reflect alongside others who are showing up too.' },
+      { name: 'Monday themes', body: 'Each week opens a new theme from a different part of integration, like mind, body, spirit, or relationships, with short audios, micro-practices, and prompts to carry through your week.' },
+      { name: 'Life experiments', body: 'Each week, one small thing to try in your real life, a little outside your usual routine. Then notice what happens.' },
     ],
   },
   {
-    num: '02', title: 'Live Regulation', tag: 'Large Group', cue: 'View Classes',
-    desc: 'Stay present and out of your head with expert-led somatic tracking.',
+    key: 'live', title: 'Live practice', tag: 'Most days', cue: 'See more',
+    desc: 'Breathe, sit, and share together, live, throughout the week.',
     features: [
-      { name: 'Guided Classes', body: 'Live weekly breathwork, meditation, and movement to recalibrate your nervous system.' },
-      { name: 'Monthly Ritual', body: 'A monthly chance to go deeper together — a focused practice, a new theme, or a ceremony like cacao.' },
+      { name: 'Breathwork & meditation', body: '20-minute live breathwork and meditation sessions, mornings and evenings, where you practice together with other members. Join the ones that fit your day.' },
+      { name: 'Share circles', body: 'Small circles to talk through what is coming up with people who get it. Between circles, everyone in the community can message each other.' },
     ],
   },
   {
-    num: '03', title: 'Community Bonding', tag: 'Interactive', cue: 'View Gatherings',
-    desc: 'Process what is surfacing with peers who truly get it.',
+    key: 'deeper', title: 'Go deeper', tag: 'Every month', cue: 'See more',
+    desc: 'Monthly events and book clubs, direct access to coaches, and short tracks when you want more.',
     features: [
-      { name: 'Integration Circles', body: 'Intimate, 12-week facilitated share pods with the same trusted people each time.' },
-      { name: 'Connection Events', body: 'Exclusive, capped gatherings with small breakout rooms to form real, lasting relationships.' },
+      { name: 'Monthly events', body: 'Once a month, a coach-led event for the whole community, like an online cacao ceremony or an emotional workshop, plus a spiritual book club.' },
+      { name: 'Coaches & tracks', body: 'Message integration coaches 1:1, or ask them questions live in share circles. Short coach-led tracks go deeper on things like heartbreak, loss, and creativity.' },
     ],
   },
 ]
@@ -734,7 +756,7 @@ function PracticeSection() {
   return (
     <section id="np-value" className="np-grain" style={{ background: P.bg, padding: '8rem 3rem' }}>
       <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-        <div className="np-practice-grid" style={{ display: 'grid', gridTemplateColumns: '42% 58%', gap: '5rem', alignItems: 'start' }}>
+        <div className="np-practice-grid" style={{ display: 'grid', gridTemplateColumns: '42fr 58fr', gap: '5rem', alignItems: 'start' }}>
 
           <div className="np-practice-sticky" style={{ position: 'sticky', top: 110, display: 'flex', flexDirection: 'column' }}>
             <Reveal style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
@@ -778,7 +800,7 @@ function PracticeSection() {
             {PILLARS.map((pillar, i) => {
               const isOpen = openPillar === i
               return (
-                <Reveal key={pillar.num} d={i + 1 as 1 | 2 | 3}>
+                <Reveal key={pillar.key} d={i + 1 as 1 | 2 | 3}>
                   <div style={{ borderBottom: `1px solid ${P.div}` }}>
                     {/* Clickable pillar header */}
                     <button
@@ -789,9 +811,6 @@ function PracticeSection() {
                       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '1rem' }}>
                         <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.85rem', flex: 1 }}>
                           {/* Number */}
-                          <span style={{ ...serif, fontStyle: 'italic', fontSize: '12px', color: 'rgba(140,124,104,0.55)', fontWeight: 400, flexShrink: 0 }}>
-                            {pillar.num}
-                          </span>
                           <div style={{ flex: 1 }}>
                             {/* Title + tag */}
                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap', marginBottom: '0.4rem' }}>
@@ -887,8 +906,8 @@ const PHOTO_CARD_STYLE: CSSProperties = {
   width: 165, height: 274, flexShrink: 0,
   boxShadow: '0 4px 18px rgba(40,27,13,0.14)', background: '#E8E0D0',
 }
-const DAY_ABBR  = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-const DAY_DATES = ['18',  '19',  '20',  '21',  '22',  '23',  '24']
+const DAY_ABBR  = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sun']
+const DAY_DATES = ['18',  '19',  '20',  '21',  '22',  '24']
 
 const DAY_INACTIVE_BG = '#F5F0E8'  // all 7 cells when not selected
 const DAY_ACTIVE_BG   = '#EDE7D9'  // the one selected cell + content area
@@ -907,7 +926,6 @@ const MOBILE_BANNERS: Record<string, { src: string; pos: string }> = {
   Wednesday: { src: '/assets/Laying_meditation_park.jpg',   pos: 'center 55%' },
   Thursday:  { src: '/assets/reflection_undoing.jpg',       pos: 'center 86%' },
   Friday:    { src: '/assets/pexels-solo-meadow.jpg',       pos: 'center 92%' },
-  Saturday:  { src: '/assets/Integration_wild.jpg',         pos: '65% center' },
   Sunday:    { src: '/assets/inviting_good.jpg',            pos: 'center 52%' },
 }
 
@@ -917,7 +935,6 @@ const POLAROIDS: Record<string, { src: string; pos: string }> = {
   Tuesday:  { src: '/assets/body_scan.jpg',           pos: 'center center' },
   Thursday: { src: '/assets/reflection_undoing.jpg',  pos: 'center center' },
   Friday:   { src: '/assets/pexels-solo-meadow.jpg',  pos: 'center center' },
-  Saturday: { src: '/assets/Integration_wild.jpg',    pos: '65% center' },
 }
 
 // ── Shared day-panel frame: text column left, day-specific right column ──────
@@ -1003,8 +1020,8 @@ function ScheduleSection() {
   }
 
   const day = WEEK_DAYS[openDay]
-  const isWednesday = openDay === 2
-  const isSunday = openDay === 6
+  const isWednesday = day.day === 'Wednesday'
+  const isSunday = day.day === 'Sunday'
   const polaroid = POLAROIDS[day.day]
 
   return (
@@ -1021,7 +1038,7 @@ function ScheduleSection() {
           </h2>
           <p style={{ fontSize: '0.95rem', color: bodyText, lineHeight: 1.7, margin: '0 auto', maxWidth: '52ch', textAlign: 'center' }}>
             <span style={{ ...serif, fontStyle: 'italic', fontSize: '1.05rem', color: P.rust, fontWeight: 400 }}>Not another content library.</span>{' '}
-            Guided daily practices, live online classes, and a community that shows up with you — day after day.
+            Live practice most days, small share circles, and a community that shows up with you, week after week.
           </p>
         </Reveal>
 
@@ -1054,9 +1071,8 @@ function ScheduleSection() {
               {WEEK_DAYS.map((d, i) => {
                 const isActive = i === openDay
                 const isAnchorDay = d.day === 'Wednesday' || d.day === 'Sunday'
-                const isRestDay = d.day === 'Saturday'
-                const isPracticeDay = d.day === 'Tuesday' || d.day === 'Thursday'
-                const isAsyncDay = !isAnchorDay && !isRestDay && !isPracticeDay
+                                const isPracticeDay = d.day === 'Tuesday' || d.day === 'Thursday'
+                const isAsyncDay = !isAnchorDay && !isPracticeDay
                 return (
                   <button
                     key={d.day}
@@ -1118,7 +1134,7 @@ function ScheduleSection() {
                               }} />
                               Live
                             </>
-                          ) : 'Pod'}
+                          ) : 'Circle'}
                         </span>
                       ) : isPracticeDay ? (
                         <div style={{ display: 'flex', alignItems: 'flex-end', gap: '3px', height: 10 }}>
@@ -1171,9 +1187,6 @@ function ScheduleSection() {
                         <span style={{ fontSize: '9px', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#FDFBF6', lineHeight: 1 }}>Live</span>
                       </div>
                     </div>
-                    <p style={{ margin: '0.65rem 0 0', fontSize: '0.75rem', color: P.muted, lineHeight: 1.5, textAlign: 'center' }}>
-                      This week led by <strong style={{ fontWeight: 600, color: P.text }}>Britt</strong>, Somatic Facilitator
-                    </p>
                   </div>
                 </DayPanel>
               )}
@@ -1246,6 +1259,20 @@ function ScheduleSection() {
 
             </div>
 
+            {/* Monthly event strip */}
+            <div className="np-month-strip" style={{
+              display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap',
+              padding: '1rem 1.6rem',
+              background: P.greenDeep,
+            }}>
+              <span style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(245,237,224,0.95)', background: 'rgba(245,237,224,0.14)', padding: '3px 9px', borderRadius: 100, lineHeight: 1.4 }}>
+                Once a month
+              </span>
+              <span style={{ fontSize: '0.875rem', color: 'rgba(245,237,224,0.88)', lineHeight: 1.6 }}>
+                A coach-led event for the whole community, like an <em style={{ ...serif, fontStyle: 'italic', fontSize: '0.95rem' }}>online cacao ceremony</em> or an emotional workshop.
+              </span>
+            </div>
+
           </div>
 
         </Reveal>
@@ -1272,7 +1299,7 @@ function ChangesSection() {
   const firstName = item.name.split(/[,·]/)[0].trim()
 
   return (
-    <section id="np-stories" style={{ background: P.green, padding: '8rem 3rem' }}>
+    <section id="np-stories" style={{ background: P.green, padding: '8rem 3rem 0' }}>
       <div style={{ maxWidth: 1100, margin: '0 auto' }}>
 
         <div className="np-changes-grid" style={{ display: 'grid', gridTemplateColumns: '38% 1fr', gap: '5rem', alignItems: 'end' }}>
@@ -1298,11 +1325,19 @@ function ChangesSection() {
                   const isActive = i === active
                   const tFirstName = t.name.split(/[,·]/)[0].trim()
                   return (
-                    <div key={t.name} style={{ borderRadius: 10, background: isActive ? 'rgba(253,251,246,0.1)' : 'transparent', transition: 'background 0.25s' }}>
+                    <Fragment key={t.name}>
+                    {i > 0 && (
+                      <div className="np-sel-arrow" aria-hidden="true">
+                        <svg width="12" height="18" viewBox="0 0 12 18" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M6 1 L6 16" /><path d="M2 12 L6 16 L10 12" />
+                        </svg>
+                      </div>
+                    )}
+                    <div style={{ borderRadius: 10, background: isActive ? 'rgba(253,251,246,0.1)' : 'transparent', transition: 'background 0.25s' }}>
                       <button
                         className="np-selector-btn"
                         onClick={() => setActive(i)}
-                        style={{ padding: '1.4rem 1rem 1.4rem 1.25rem' }}
+                        style={{ padding: '1rem 1rem 1rem 1.25rem' }}
                       >
                         <p style={{
                             ...serif, margin: 0,
@@ -1332,6 +1367,7 @@ function ChangesSection() {
                         </div>
                       )}
                     </div>
+                    </Fragment>
                   )
                 })}
               </div>
@@ -1397,95 +1433,50 @@ function ChangesSection() {
 
         </div>
 
-        <Reveal style={{ marginTop: '5rem', textAlign: 'center' }}>
-          <div className="np-changes-bottom">
-          <p style={{
-            ...serif, fontStyle: 'italic',
-            fontSize: 'clamp(17px, 1.6vw, 21px)',
-            fontWeight: 400, color: P.bg, lineHeight: 1.6,
-            maxWidth: '55ch', margin: '0 auto',
-          }}>
-            You live more in alignment with what matters to you — feeling more present, more aware, and more compassionate along the way.
-          </p>
-          </div>
-        </Reveal>
-
-      </div>
-    </section>
-  )
-}
-
-// ── How ───────────────────────────────────────────────────────────────────────
-function HowSection() {
-  return (
-    <section id="np-how" className="np-grain" style={{ background: P.bgWarm, padding: '8rem 3rem' }}>
-      <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-        <Reveal style={{ marginBottom: '4.5rem' }}>
-          <h2 style={{
-            ...serif, margin: 0,
-            fontSize: 'clamp(34px, 4.2vw, 52px)',
-            fontWeight: 400, lineHeight: 1.08, color: P.text, letterSpacing: '-0.018em',
-          }}>
-            A simple rhythm, <em>designed to hold you.</em>
-          </h2>
-        </Reveal>
-
-        <Reveal>
-          <div style={{
-            background: 'rgba(253,251,246,0.5)',
-            border: `1px solid ${P.div}`,
-            borderRadius: 12,
-            overflow: 'hidden',
-          }}>
-            {STEPS.map((step, i) => (
-              <div key={step.num} className="np-step np-how-step" style={{
-                borderTop: i > 0 ? `1px solid ${P.div}` : 'none',
-                padding: '2.4rem 2.5rem',
-                display: 'grid', gridTemplateColumns: '5.5rem 1fr',
-                gap: '2rem', alignItems: 'start',
-              }}>
-                <span className="np-step-num" style={{
-                  ...serif, fontSize: 'clamp(2rem, 3vw, 3.5rem)',
-                  color: '#BBA98C', fontWeight: 400, lineHeight: 1, paddingTop: '0.1rem',
-                }}>
-                  {step.num}
-                </span>
-                <div>
-                  <h3 style={{ fontSize: '15.5px', fontWeight: 600, color: P.text, margin: '0 0 0.5rem' }}>{step.title}</h3>
-                  <p style={{ fontSize: '0.95rem', color: bodyText, lineHeight: 1.85, margin: 0 }}>{step.body}</p>
-                  {step.aside && (
-                    <p style={{
-                      fontSize: '0.85rem', color: bodyText, lineHeight: 1.7,
-                      margin: '0.9rem 0 0', fontStyle: 'italic',
-                      paddingLeft: '1rem', borderLeft: '1px solid rgba(140,124,104,0.45)',
-                    }}>
-                      {step.aside}
-                    </p>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        </Reveal>
-        <Reveal d={1}>
-          <div style={{ marginTop: '4rem', textAlign: 'center' }}>
-            <a href="/quiz" style={{ textDecoration: 'none' }}>
-              <button className="np-btn-accent" style={btnAccent}>
-                Find your path →
-              </button>
-            </a>
-          </div>
-        </Reveal>
       </div>
     </section>
   )
 }
 
 // ── Final CTA ─────────────────────────────────────────────────────────────────
+// A drawn line picks up from the arrows beside the member shifts and curves into
+// the heading; the button then opens onto a short trail of what comes next.
+function PathIntoCTA() {
+  const ref = useRef<HTMLDivElement>(null)
+  const [w, setW] = useState(0)
+  useEffect(() => {
+    const el = ref.current; if (!el) return
+    const ro = new ResizeObserver(([e]) => setW(e.contentRect.width))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  const h = 150
+  const startX = 30
+  const cx = w / 2
+  return (
+    <div ref={ref} className="np-cta-path" aria-hidden="true" style={{ maxWidth: 1100, margin: '0 auto', height: h }}>
+      {w > 0 && (
+        <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} fill="none" style={{ display: 'block', overflow: 'visible' }}>
+          <path
+            className="np-draw"
+            pathLength={1}
+            d={`M ${startX} 0 C ${startX} ${h * 0.6}, ${cx} ${h * 0.3}, ${cx} ${h - 6}`}
+            stroke="rgba(247,243,236,0.4)" strokeWidth="1.3" strokeLinecap="round"
+          />
+          <path className="np-draw-head" d={`M ${cx - 5} ${h - 11} L ${cx} ${h - 6} L ${cx + 5} ${h - 11}`} stroke="rgba(247,243,236,0.55)" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      )}
+    </div>
+  )
+}
+
+const TRAIL = ['Answer a few questions', 'Find your weekly rhythm', 'Meet your people']
+
 function FinalCTASection() {
   return (
-    <section style={{ background: P.greenDeep, padding: '8rem 3rem', textAlign: 'center' }}>
-      <div style={{ maxWidth: 680, margin: '0 auto' }}>
+    <section className="np-final-cta" style={{ background: P.green, padding: '0 3rem 7rem', textAlign: 'center' }}>
+      <Reveal><PathIntoCTA /></Reveal>
+      <div style={{ maxWidth: 760, margin: '1.75rem auto 0' }}>
         <Reveal>
           <h2 style={{
             ...serif,
@@ -1501,21 +1492,28 @@ function FinalCTASection() {
           <p style={{
             ...serif, fontStyle: 'italic',
             fontSize: 'clamp(1.3rem, 2.2vw, 1.9rem)',
-            color: P.accent, margin: '0 0 3.5rem',
+            color: P.accent, margin: '0 0 2.75rem',
           }}>
             Your people are here.
           </p>
         </Reveal>
         <Reveal d={2}>
-          <a href="/quiz" style={{ textDecoration: 'none', display: 'inline-block' }}>
-            <button className="np-btn-light" style={{
-              background: P.light, color: P.text, border: 'none',
-              borderRadius: 100, padding: '18px 44px',
-              fontSize: '16px', fontWeight: 600, cursor: 'pointer', letterSpacing: '0.02em',
-            }}>
-              Find your path →
-            </button>
+          <a href="/quiz" className="np-path-btn">
+            <span>Find your path</span>
+            <span className="np-path-btn-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8 L13 8" /><path d="M9 4 L13 8 L9 12" /></svg>
+            </span>
           </a>
+        </Reveal>
+        <Reveal d={3}>
+          <ol className="np-trail">
+            {TRAIL.map((step, i) => (
+              <li key={step} className="np-trail-step">
+                <span className="np-trail-dot">{i + 1}</span>
+                <span className="np-trail-label">{step}</span>
+              </li>
+            ))}
+          </ol>
         </Reveal>
       </div>
     </section>
@@ -1648,30 +1646,29 @@ const FAQ_TOP: FAQItem[] = [
   {
     q: 'What exactly is Somenta?',
     paras: [
-      "Somenta is an online, peer-supported digital sanctuary designed to help you integrate profound insights and live in balance.",
-      "Our framework is built on a unique blend of holistic integration, peer support, and somatic (body-based) practices — such as breathwork, guided meditation, and Yoga Nidra — designed to gently regulate your nervous system and help you build supportive daily rhythms.",
+      "Somenta is an online community for life after a plant medicine experience, a retreat, or anything else that cracked something open. Each week brings a new theme, live breathwork and meditation, small share circles, and a life experiment to try in your real life, with people who actually get what you're going through.",
+      "It works through the body as much as the mind: simple breath, movement, and meditation practices that help what you found settle into how you actually live.",
     ],
   },
   {
-    q: "I'm already busy. How much time does this take, and will I fall behind?",
+    q: "I'm already busy. How much time does this take?",
     paras: [
-      "Your baseline commitment is just over an hour a week: a 60-minute Live Class and four bite-sized, 2-minute daily check-ins designed to restore your energy instead of draining it.",
-      "Please know there is no \"falling behind\" here. Our flexible participation naturally builds in \"permission to fail,\" meaning you can engage on your own terms without ever experiencing guilt if you miss a few days.",
+      "As much or as little as you want. A light week is reading Monday's theme and trying Thursday's life experiment. If you want more, drop into any of the 20-minute live breathwork or meditation sessions, the Friday journaling room, or a share circle on Wednesday evening or Sunday morning.",
+      "There's no falling behind. Every live session is drop-in, and a new theme starts every Monday.",
     ],
   },
   {
-    q: "How is Somenta different from meditation or breathwork apps?",
+    q: 'How is Somenta different from meditation or breathwork apps?',
     paras: [
-      "Most wellness apps are solo content libraries that rely entirely on your own willpower. Somenta removes this heavy mental friction by giving you a single, curated daily rhythm.",
-      "And the best part is, you aren't doing it alone. You are anchored by an action-oriented community — giving you the live peer accountability and human connection required to make your insights land permanently.",
+      "Apps give you a library and leave the rest to your willpower. Somenta gives you a weekly rhythm and real people to do it with.",
+      "You practice live alongside other members, talk through what's coming up in small circles, and can message coaches and each other directly.",
     ],
   },
   {
-    q: "What is an Intimate Peer Pod?",
+    q: 'What happens in a share circle?',
     paras: [
-      "Our Intimate Peer Pod is a 12-week facilitated share circle sprint designed for deep, reflective work. When you join a Pod, you are carefully matched with a small group of 8 to 10 peers and an expert facilitator.",
-      "Because you meet with the exact same trusted people each week, you build a profound level of emotional safety and peer accountability.",
-      "It is the perfect tier for anyone ready to go beyond solo practices to safely process what is surfacing with a dedicated group of peers who truly understand the journey.",
+      "Every Wednesday evening and Sunday morning, we start with a short practice, then open a share circle, then leave time to just talk. It's different every week.",
+      "Circles are kept small so everyone has room to be heard. Share as much or as little as you want, or just listen.",
     ],
   },
 ]
@@ -1681,64 +1678,54 @@ const FAQ_CATEGORIES: FAQCategory[] = [
     title: 'The Somenta Experience',
     items: [
       {
-        q: "What is integration, and do I really need it?",
+        q: 'Do I need to have done plant medicine to join?',
         paras: [
-          "Yes. Integration is the vital, ongoing practice of translating the insights from a profound journey into your everyday reality.",
-          "A journey or retreat acts as a beautiful catalyst that plants a seed for change, but even the most blissful experiences will naturally fade without the structured, daily intention required to help that seed grow.",
+          "Somenta is for anyone coming back from an experience that cracked something open, whether that was ayahuasca, psilocybin, ketamine, a breathwork retreat, or something else.",
+          "If you're curious about plant medicine but haven't done it yet, our free WhatsApp group is a better place to start. [Learn more here](/new-to-plant-medicine).",
         ],
       },
       {
-        q: "Is Somenta a replacement for traditional therapy?",
+        q: 'What is integration, and do I really need it?',
         paras: [
-          "No, Somenta is designed to be a gentle, action-oriented complement to your therapy, not a replacement.",
-          "While traditional therapy is a vital tool for exploring your past and treating specific symptoms, Somenta is an action-oriented community built to help your insights land.",
-          "We focus on your present and future through:",
-          "✓ Gentle daily practices to calm your nervous system.",
-          "✓ A holistic approach to align the six core areas of your life.",
-          "✓ Community connection to surround you with peers who truly understand your journey.",
-          "We provide the peer connection and somatic practices to help you actively apply your insights today. Please note that we do not provide clinical psychotherapy or medical advice.",
+          "Integration is what you do with an experience after it's over: turning what you saw or felt into how you actually live.",
+          "Even big experiences fade without it. Old routines are strong, and most people come home with no one to talk to about what happened. Integration is how the insight sticks.",
         ],
       },
       {
-        q: "Will Somenta cure my anxiety, overwhelm, or disconnect?",
+        q: 'Is Somenta a replacement for therapy?',
         paras: [
-          "While there is no overnight \"cure,\" Somenta is lovingly designed to support you through these exact struggles.",
-          "Profound journeys are beautiful catalysts for change, but they don't do the daily work for you. Somenta provides the accessible somatic practices and intimate community support you need to:",
-          "✓ Gently process heavy emotions",
-          "✓ Safely release trapped tension",
-          "✓ Build a lasting, heartfelt connection to yourself and others",
+          "No. Somenta works alongside therapy, not instead of it.",
+          "Therapy is a place to dig into your past and work through specific issues. Somenta is about right now: practices you can use this week, and people to do them with.",
+          "We don't provide clinical psychotherapy or medical advice.",
         ],
       },
     ],
   },
   {
-    title: 'Your Time & Daily Practices',
+    title: 'Your Week & Live Sessions',
     items: [
       {
-        q: "What happens during the Live Weekly Class?",
+        q: 'What does a week look like?',
         paras: [
-          "This is where our community comes together in real time.",
-          "In these 60-minute live sessions, an expert facilitator guides the group through deep somatic practices like meditation, breathwork, and Yoga Nidra, and then opens up intimate breakout rooms.",
-          "While there might be a brief moment for journaling at the end, the focus is on body-based healing and providing a safe, structured space to share and build deep connections with peers who understand exactly what you are going through.",
+          "✓ Monday: a new theme, with short audios, micro-practices, and prompts",
+          "✓ Thursday: a life experiment to try in your real life",
+          "✓ Live breathwork and meditation, mornings and evenings through the week",
+          "✓ Share circles on Wednesday evening and Sunday morning",
+          "✓ A journaling room on Friday mornings",
+          "Once a month, there's a coach-led event for the whole community, like an online cacao ceremony or an emotional workshop, plus a spiritual book club.",
         ],
       },
       {
-        q: "What exactly happens in the Practice Room?",
+        q: 'Do I need experience with meditation, breathwork, or journaling?',
         paras: [
-          "The Practice Room is your private, digital sanctuary. Twice a week, you will log into a virtual room alongside other community members.",
-          "A facilitator will gently guide the group by playing a 2-minute somatic audio to calm your nervous system. For your first session of the week, you will be given a 3-minute, highly focused journal prompt. During your second session later in the week, you will use that same calm state to gently reflect on how that prompt is going.",
-          "It is bite-sized, frictionless, and incredibly restorative. You can do these 5-minute practices anywhere:",
-          "✓ At your desk",
-          "✓ On your couch",
-          "✓ Even in your parked car",
+          "Not at all. Every practice is guided, and nothing assumes you've done it before.",
+          "Journal prompts are short and specific, so you'll never be left staring at a blank page.",
         ],
       },
       {
-        q: "Do I need prior experience with somatic practices, journaling, or meditation?",
+        q: 'Do I have to be on camera or share?',
         paras: [
-          "Absolutely not. You do not need any prior experience to feel at home here.",
-          "\"Somatic\" simply means body-based, and every exercise we offer is fully guided. Our journal prompts are highly specific and take less than 3 minutes, so you will never be left staring at a blank page.",
-          "We only ask that you join our live classes from a quiet, undisturbed space where your nervous system can completely relax.",
+          "No. Cameras are optional, and you never have to share. Listening is a completely valid way to take part.",
         ],
       },
     ],
@@ -1747,25 +1734,23 @@ const FAQ_CATEGORIES: FAQCategory[] = [
     title: 'Membership, Safety, & Support',
     items: [
       {
-        q: "How much does it cost, and am I locked into a contract?",
+        q: 'How much does it cost, and am I locked in?',
         paras: [
           "Your first month is free, so you can settle into a rhythm before paying for anything. After that, membership is $25/month.",
-          "You are never locked in. You can cancel anytime, or use our \"Pause\" feature to step away for a month to integrate on your own and return right where you left off.",
-          "We also offer a free Find Your Path Assessment to recommend the exact tier of support that feels best for you right now.",
+          "You're never locked in, and you can cancel anytime.",
+          "Not sure if it's for you yet? The Find Your Path quiz only takes a few minutes.",
         ],
       },
       {
-        q: "Is the community private and safe?",
+        q: 'Is the community private?',
         paras: [
-          "Yes. Deep inner work requires absolute emotional safety.",
-          "What is shared in the community stays in the community, and we have strict, heavily moderated guidelines to protect your identity and ensure confidentiality.",
-          "Because this is a peer-supported community, it is not suitable for individuals experiencing severe psychiatric crises or active trauma.",
+          "Yes. What's shared in the community stays in the community, and every member agrees to keep it that way.",
         ],
       },
       {
-        q: "Who is Somenta not for?",
+        q: 'Who is Somenta not for?',
         paras: [
-          "Somenta is a peer-supported community, not a clinical crisis center. It is not suitable for individuals currently experiencing severe psychiatric crises, active trauma, or those seeking a replacement for acute medical care.",
+          "Somenta is a peer community, not a crisis service. It isn't right for anyone currently in a severe mental health crisis, or looking for a replacement for medical or psychiatric care.",
         ],
       },
     ],
@@ -1773,11 +1758,11 @@ const FAQ_CATEGORIES: FAQCategory[] = [
 ]
 
 const FAQ_FOOTER: FAQItem = {
-  q: "What if I still have questions before joining?",
+  q: 'What if I still have questions before joining?',
   paras: [
-    "We'd love to help!",
-    "You can send us an email at hello@joinsomenta.com, or schedule a quick, 15-minute alignment call with our team here: [Click to schedule a call](https://calendly.com/jake-joinsomenta/30min).",
-    "We are here to help you decide if Somenta feels like the right fit for your journey.",
+    "We'd love to help.",
+    "Email us at hello@joinsomenta.com, or [book a quick call with our team](https://calendly.com/jake-joinsomenta/30min).",
+    "We'll help you figure out whether Somenta is the right fit.",
   ],
 }
 
@@ -1932,9 +1917,8 @@ export default function NewPage() {
         <PracticeSection />
         <ScheduleSection />
         <ChangesSection />
-        <HowSection />
-        <FAQSection />
         <FinalCTASection />
+        <FAQSection />
       </main>
       <FooterSection />
     </div>
