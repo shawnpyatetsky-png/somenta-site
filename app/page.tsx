@@ -1761,7 +1761,7 @@ const FAQ_FOOTER: FAQItem = {
   q: 'What if I still have questions before joining?',
   paras: [
     "We'd love to help.",
-    "Email us at hello@joinsomenta.com, or [book a quick call with our team](https://calendly.com/jake-joinsomenta/30min).",
+    "Email us at hello@joinsomenta.com, or [book a quick call with our team](https://calendar.google.com/calendar/appointments/schedules/AcZssZ2xwZ4ctV3qjWVuVXgI-3sUMRvvEvY81IhkNibNzNpN89CSyE_BNn56fwRffPvSproLfZkpEg2C).",
     "We'll help you figure out whether Somenta is the right fit.",
   ],
 }

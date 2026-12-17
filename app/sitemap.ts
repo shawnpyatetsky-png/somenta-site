@@ -15,6 +15,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: 'https://www.joinsomenta.com/new-to-plant-medicine',
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
       url: 'https://www.joinsomenta.com/terms',
       lastModified: new Date(),
       changeFrequency: 'yearly',

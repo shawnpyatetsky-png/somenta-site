@@ -20,9 +20,9 @@ const nextConfig: NextConfig = {
       { source: '/pad-l', destination: '/landing-pad?src=lp-l', permanent: false },
       // Partner link — Sacred Vine Tribe (sacredvinetribe.org) → homepage, tagged
       { source: '/vine', destination: '/?src=sacredvine', permanent: false },
-      // Intake form — one form, two clean links, each ending on its own calendar
-      { source: '/call', destination: '/intake?c=s', permanent: false },
-      { source: '/connect', destination: '/intake?c=j', permanent: false },
+      // Booking links — both go to the shared 15 min booking page on hello@joinsomenta.com
+      { source: '/call', destination: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ2xwZ4ctV3qjWVuVXgI-3sUMRvvEvY81IhkNibNzNpN89CSyE_BNn56fwRffPvSproLfZkpEg2C', permanent: false },
+      { source: '/connect', destination: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ2xwZ4ctV3qjWVuVXgI-3sUMRvvEvY81IhkNibNzNpN89CSyE_BNn56fwRffPvSproLfZkpEg2C', permanent: false },
       // Join link — short, typeable alias for the long Circle invite URL.
       // Forwards straight to the community sign-up so new people create an account.
       { source: '/join', destination: 'https://community.joinsomenta.com/join?invitation_token=62db94618ed1ee9815bfd2323aa78bb89565f2ef-e4478c1a-4a2c-4dd5-b62b-e82e90cdbc7d', permanent: false },
