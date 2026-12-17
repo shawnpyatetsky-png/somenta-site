@@ -331,9 +331,6 @@ export default function SurveyPage() {
       // ── Welcome ─────────────────────────────────────────────────────────────
       case 0: return (
         <div className="sv-in" style={{ textAlign: 'center' }}>
-          <p style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.22em', textTransform: 'uppercase', color: P.rust, margin: '0 0 1.25rem' }}>
-            Free for your first 2 weeks
-          </p>
           <h1 style={{ ...serif, margin: '0 0 1rem', fontSize: 'clamp(30px, 5vw, 44px)', fontWeight: 400, lineHeight: 1.1, color: P.text, letterSpacing: '-0.02em' }}>
             Find people who understand.
           </h1>
