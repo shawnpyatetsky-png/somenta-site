@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Fraunces, Inter } from 'next/font/google'
+import localFont from 'next/font/local'
 import { GoogleAnalytics } from '@next/third-parties/google'
 import Script from 'next/script'
 import './globals.css'
@@ -57,20 +57,22 @@ const websiteSchema = {
   },
 }
 
-const fraunces = Fraunces({
-  subsets: ['latin'],
+// Fonts are stored in app/fonts so the build never has to download them from Google
+// (a failed download there broke a production build on Dec 17, 2026).
+const fraunces = localFont({
+  src: [
+    { path: './fonts/fraunces-latin-opsz-normal.woff2', weight: '100 900', style: 'normal' },
+    { path: './fonts/fraunces-latin-opsz-italic.woff2', weight: '100 900', style: 'italic' },
+  ],
   variable: '--font-fraunces',
   display: 'swap',
-  weight: 'variable',
-  style: ['normal', 'italic'],
-  axes: ['opsz'],
 })
 
-const inter = Inter({
-  subsets: ['latin'],
+const inter = localFont({
+  src: './fonts/inter-latin-wght-normal.woff2',
+  weight: '100 900',
   variable: '--font-inter',
   display: 'swap',
-  weight: ['300', '400', '500', '600'],
 })
 
 export const metadata: Metadata = {
