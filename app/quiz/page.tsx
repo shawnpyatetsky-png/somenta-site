@@ -105,9 +105,9 @@ const PEOPLE_SEEN: Record<string, { heading: string; body1: string; body2: React
     body2: <>Circles are a place to say it unfiltered, to people who <Hi>understand right away</Hi>.</>,
   },
   [PEOPLE[2]]: {
-    heading: "That's a real foundation.",
-    body1: 'Having people who understand you is rarer than it should be.',
-    body2: <>Circles add a steady weekly rhythm, and <Hi>more people who get it</Hi>.</>,
+    heading: 'Good. Keep them close.',
+    body1: "Circles don't replace that.",
+    body2: <>They add a weekly rhythm, and <Hi>more people who get it</Hi>.</>,
   },
 }
 
@@ -190,8 +190,8 @@ function Header({ step, question, hint }: { step: number | null; question: strin
   return (
     <div style={{ marginBottom: '1.75rem' }}>
       {step && (
-        <p style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase', color: P.muted, margin: '0 0 1.1rem' }}>
-          Step {step} of {TOTAL_STEPS}
+        <p style={{ fontSize: '13px', color: P.muted, margin: '0 0 1rem' }}>
+          {step} of {TOTAL_STEPS}
         </p>
       )}
       <h2 style={{ ...serif, margin: 0, fontSize: 'clamp(21px, 3vw, 27px)', fontWeight: 400, lineHeight: 1.25, color: P.text, letterSpacing: '-0.015em' }}>
@@ -230,9 +230,6 @@ function QuoteCard({ quote, attribution }: { quote: string; attribution: string 
 function Seen({ name, heading, children }: { name: string; heading: string; children: React.ReactNode }) {
   return (
     <>
-      <p style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.22em', textTransform: 'uppercase', color: P.rust, margin: '0 0 1.1rem' }}>
-        We hear you{name ? `, ${name}` : ''}
-      </p>
       <h2 style={{ ...serif, margin: '0 0 1rem', fontSize: 'clamp(22px, 3.4vw, 29px)', fontWeight: 400, lineHeight: 1.22, color: P.text, letterSpacing: '-0.015em' }}>
         {heading}
       </h2>
@@ -430,14 +427,14 @@ export default function SurveyPage() {
           <Header step={step}
             question={`${first ? `${first}, which` : 'Which'} live circle times could you make?`}
             hint="Besides live breathwork and meditation sessions you can drop into through the week, members meet in small live circles: a short practice, then an open share." />
-          <p style={{ fontSize: '12px', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: P.muted, margin: '0 0 0.6rem' }}>
-            Circles meeting now · your time ({zone})
+          <p style={{ fontSize: '14px', fontWeight: 600, color: P.text, margin: '0 0 0.6rem' }}>
+            Meeting now <span style={{ fontWeight: 400, color: P.muted }}>(your time, {zone})</span>
           </p>
           {list(CURRENT_CIRCLES.map(s => (
             <Option key={s.id} label={formatForViewer(s, viewerZone)} multi
               selected={circleIds.includes(s.id)} onSelect={() => toggleTime(circleIds, setCircleIds, s.id)} />
           )))}
-          <p style={{ fontSize: '12px', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: P.muted, margin: '1.5rem 0 0.6rem' }}>
+          <p style={{ fontSize: '14px', fontWeight: 600, color: P.text, margin: '1.5rem 0 0.6rem' }}>
             New circles we&rsquo;re planning
           </p>
           {list([
