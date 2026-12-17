@@ -43,6 +43,33 @@ const HEARD_FROM = [
 ]
 
 const NONE = 'none'
+
+// Time zones offered when someone changes theirs (labelled by a well-known city)
+const ZONE_CHOICES: [string, string][] = [
+  ['Pacific/Honolulu', 'Hawaii'],
+  ['America/Anchorage', 'Alaska'],
+  ['America/Los_Angeles', 'Pacific (Los Angeles, Vancouver)'],
+  ['America/Denver', 'Mountain (Denver)'],
+  ['America/Phoenix', 'Arizona'],
+  ['America/Chicago', 'Central (Chicago)'],
+  ['America/New_York', 'Eastern (New York, Toronto)'],
+  ['America/Mexico_City', 'Mexico City'],
+  ['America/Bogota', 'Bogotá, Lima'],
+  ['America/Sao_Paulo', 'São Paulo'],
+  ['America/Argentina/Buenos_Aires', 'Buenos Aires'],
+  ['Europe/London', 'London, Lisbon'],
+  ['Europe/Berlin', 'Central Europe (Berlin, Paris, Amsterdam)'],
+  ['Europe/Athens', 'Eastern Europe (Athens)'],
+  ['Asia/Jerusalem', 'Israel'],
+  ['Asia/Dubai', 'Dubai'],
+  ['Asia/Kolkata', 'India'],
+  ['Asia/Bangkok', 'Bangkok, Bali'],
+  ['Asia/Singapore', 'Singapore, Hong Kong'],
+  ['Asia/Tokyo', 'Tokyo, Seoul'],
+  ['Australia/Sydney', 'Sydney, Melbourne'],
+  ['Australia/Perth', 'Perth'],
+  ['Pacific/Auckland', 'New Zealand'],
+]
 const TOTAL_STEPS = 7
 
 // Screen number → progress step (null = no step label)
@@ -261,6 +288,7 @@ export default function SurveyPage() {
   const [emailError, setEmailError] = useState('')
   const [sending, setSending] = useState(false)
   const [viewerZone, setViewerZone] = useState('America/Los_Angeles')
+  const [pickingZone, setPickingZone] = useState(false)
   const [src, setSrc] = useState('')
 
   // Viewer's timezone and traffic source (?src=reddit etc.)
@@ -436,6 +464,18 @@ export default function SurveyPage() {
           <p style={{ fontSize: '14px', fontWeight: 600, color: P.text, margin: '0 0 0.6rem' }}>
             Meeting now <span style={{ fontWeight: 400, color: P.muted }}>(your time, {zone})</span>
           </p>
+          {pickingZone ? (
+            <select className="sv-input" style={{ margin: '0 0 0.75rem' }} value={viewerZone} aria-label="Your time zone"
+              onChange={e => { setViewerZone(e.target.value); setPickingZone(false) }}>
+              {!ZONE_CHOICES.some(([z]) => z === viewerZone) && <option value={viewerZone}>{viewerZone.replace(/_/g, ' ')}</option>}
+              {ZONE_CHOICES.map(([z, label]) => <option key={z} value={z}>{label}</option>)}
+            </select>
+          ) : (
+            <button type="button" onClick={() => setPickingZone(true)}
+              style={{ background: 'none', border: 'none', padding: 0, margin: '-0.3rem 0 0.75rem', fontSize: '13px', color: P.rust, cursor: 'pointer', textDecoration: 'underline', textUnderlineOffset: 3 }}>
+              Not your time zone? Change it
+            </button>
+          )}
           {list(CURRENT_CIRCLES.map(s => (
             <Option key={s.id} label={formatForViewer(s, viewerZone)} multi
               selected={circleIds.includes(s.id)} onSelect={() => toggleTime(circleIds, setCircleIds, s.id)} />
