@@ -62,11 +62,11 @@ const Hi = ({ children }: { children: React.ReactNode }) => (
 // Founding member quotes — copied word for word from the homepage (app/page.tsx).
 // Each appears once in the survey; nobody shows up twice in one run.
 type Quote = { quote: string; attribution: string }
-const Q_DAMON: Quote = { quote: 'The reflection and constant reminder of my experience and how to land it best in my daily life. Having that is extremely valuable and allows it not to fall by the wayside.', attribution: 'Damon, Founding Member' }
-const Q_STEVE: Quote = { quote: 'It\u2019s that kind of being able to connect with people who understand you\u2026 other people don\u2019t relate to because they just can\u2019t understand what that\u2019s like.', attribution: 'Steve, Founding Member' }
-const Q_CAM: Quote = { quote: "My habits have gotten better, especially when it comes to getting my daily work done and staying off of social media. I feel like I'm on the right track.", attribution: 'Cam, Founding Member' }
-const Q_EVAN: Quote = { quote: "It's an active group with great leaders/coaches and good interactive workshops\u2026 that really help ground and bring yourself into your body and the present.", attribution: 'Evan, Founding Member' }
-const Q_MADDIE: Quote = { quote: "I've been craving a space like this for years.", attribution: 'Maddie, Founding Member' }
+const Q_DAMON: Quote = { quote: 'The reflection and constant reminder of my experience and how to land it best in my daily life. Having that is extremely valuable and allows it not to fall by the wayside.', attribution: 'Damon, 52 · Founding Member' }
+const Q_STEVE: Quote = { quote: 'It\u2019s that kind of being able to connect with people who understand you\u2026 other people don\u2019t relate to because they just can\u2019t understand what that\u2019s like.', attribution: 'Steve, 45 · Founding Member' }
+const Q_CAM: Quote = { quote: "My habits have gotten better, especially when it comes to getting my daily work done and staying off of social media. I feel like I'm on the right track.", attribution: 'Cam, 30 · Founding Member' }
+const Q_EVAN: Quote = { quote: "It's an active group with great leaders/coaches and good interactive workshops\u2026 that really help ground and bring yourself into your body and the present.", attribution: 'Evan, 29 · Founding Member' }
+const Q_MADDIE: Quote = { quote: "I've been craving a space like this for years.", attribution: 'Maddie, 27 · Founding Member' }
 const CLOSING_ORDER = [Q_MADDIE, Q_CAM, Q_DAMON, Q_STEVE, Q_EVAN]
 
 // Shown after "What are you most looking for?" — keyed by their first pick
