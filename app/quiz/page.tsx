@@ -101,8 +101,8 @@ const LOOKING_SEEN: Record<string, { heading: string; body: React.ReactNode; quo
 // Shown after "Do you have people you can talk to?"
 const PEOPLE_SEEN: Record<string, { heading: string; body1: string; body2: React.ReactNode }> = {
   [PEOPLE[0]]: {
-    heading: "You don't have to do this alone.",
-    body1: "Going through something this big by yourself can feel isolating, like you're speaking a language no one around you knows.",
+    heading: 'Most of us felt that way before we found each other.',
+    body1: 'Going through something this big by yourself can feel scary and isolating.',
     body2: <>There&rsquo;s real relief the first time you share it and someone says, <Hi>&ldquo;I know exactly what you mean.&rdquo;</Hi> That&rsquo;s what our circles are for.</>,
   },
   [PEOPLE[1]]: {
@@ -112,8 +112,8 @@ const PEOPLE_SEEN: Record<string, { heading: string; body1: string; body2: React
   },
   [PEOPLE[2]]: {
     heading: 'Good. Keep them close.',
-    body1: "Circles don't replace that.",
-    body2: <>They add a weekly rhythm, and <Hi>more people who get it</Hi>.</>,
+    body1: '',
+    body2: <>Our circles offer diverse perspectives from <Hi>people who get it</Hi> from all around the world, and a weekly rhythm to keep you consistent.</>,
   },
 }
 
@@ -406,7 +406,7 @@ export default function SurveyPage() {
         return (
           <div className="sv-in">
             <Seen name={first} heading={seen.heading}>
-              <p style={{ fontSize: '16px', color: bodyText, lineHeight: 1.75, margin: '0 0 0.9rem' }}>{seen.body1}</p>
+              {seen.body1 && <p style={{ fontSize: '16px', color: bodyText, lineHeight: 1.75, margin: '0 0 0.9rem' }}>{seen.body1}</p>}
               <p style={{ fontSize: '16px', color: bodyText, lineHeight: 1.75, margin: 0 }}>{seen.body2}</p>
             </Seen>
             <Footer onBack={() => go(5)} onNext={() => go(7)} />
@@ -432,7 +432,7 @@ export default function SurveyPage() {
         <div className="sv-in">
           <Header step={step}
             question={`${first ? `${first}, which` : 'Which'} live circle times could you make?`}
-            hint="Besides live breathwork and meditation sessions you can drop into through the week, members meet in small live circles: a short practice, then an open share." />
+            hint="Every week there are several live breathwork and meditation sessions you can drop into, as well as small live circles: a short practice plus an open share." />
           <p style={{ fontSize: '14px', fontWeight: 600, color: P.text, margin: '0 0 0.6rem' }}>
             Meeting now <span style={{ fontWeight: 400, color: P.muted }}>(your time, {zone})</span>
           </p>
