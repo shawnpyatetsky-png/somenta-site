@@ -59,36 +59,42 @@ const Hi = ({ children }: { children: React.ReactNode }) => (
   <em style={{ ...serif, fontStyle: 'italic', color: P.rust, fontWeight: 500 }}>{children}</em>
 )
 
-// Real member quotes (from the original quiz)
-const QUOTE_ROUTINE = { quote: '"I feel like I\'m falling right back into my standard route as a result of not having [support]... It\'s almost as if I\'m trapped in a world that I don\'t want to live in, but I\'m in."', attribution: '— Damon, 52 · Plant Medicine Retreat' }
-const QUOTE_ANGER = { quote: '"I came back with a ton of anger... there\'s this sense of healing and this sense of anger that I don\'t have anywhere to put at all. It makes integration for me very clouded."', attribution: '— Damon, 52 · Plant Medicine Retreat' }
-const QUOTE_UNDERSTAND = { quote: '"There are things in life that people just don\'t understand. You can\'t explain this to people and you can talk to people about it to an extent, but they don\'t really get it."', attribution: '— Steve, 45 · Plant Medicine Retreat' }
+// Founding member quotes — copied word for word from the homepage (app/page.tsx).
+// Each appears once in the survey; nobody shows up twice in one run.
+type Quote = { quote: string; attribution: string }
+const Q_DAMON: Quote = { quote: 'The reflection and constant reminder of my experience and how to land it best in my daily life. Having that is extremely valuable and allows it not to fall by the wayside.', attribution: 'Damon, Founding Member' }
+const Q_STEVE: Quote = { quote: 'It\u2019s that kind of being able to connect with people who understand you\u2026 other people don\u2019t relate to because they just can\u2019t understand what that\u2019s like.', attribution: 'Steve, Founding Member' }
+const Q_CAM: Quote = { quote: "My habits have gotten better, especially when it comes to getting my daily work done and staying off of social media. I feel like I'm on the right track.", attribution: 'Cam, Founding Member' }
+const Q_EVAN: Quote = { quote: "It's an active group with great leaders/coaches and good interactive workshops\u2026 that really help ground and bring yourself into your body and the present.", attribution: 'Evan, Founding Member' }
+const Q_MADDIE: Quote = { quote: "I've been craving a space like this for years.", attribution: 'Maddie, Founding Member' }
+const CLOSING_ORDER = [Q_MADDIE, Q_CAM, Q_DAMON, Q_STEVE, Q_EVAN]
 
 // Shown after "What are you most looking for?" — keyed by their first pick
-const LOOKING_SEEN: Record<string, { heading: string; body: React.ReactNode; quote?: { quote: string; attribution: string } }> = {
+const LOOKING_SEEN: Record<string, { heading: string; body: React.ReactNode; quote?: Quote }> = {
   [LOOKING_FOR[0]]: {
-    heading: "That feeling doesn't have to stay at the retreat.",
+    heading: "That feeling doesn't have to disappear.",
     body: <>For most people it starts to fade once regular life picks back up. A weekly rhythm with people who&rsquo;ve been there is how you <Hi>keep finding your way back to it</Hi>.</>,
-    quote: QUOTE_ROUTINE,
+    quote: Q_DAMON,
   },
   [LOOKING_FOR[1]]: {
-    heading: "It's hard to explain this to people who haven't been there.",
-    body: <>You shouldn&rsquo;t have to translate it every time. In a circle, the people listening <Hi>already get it</Hi>.</>,
-    quote: QUOTE_UNDERSTAND,
+    heading: "It's hard to explain this to most people.",
+    body: <>We know that feeling when people look at you like you&rsquo;re speaking another language. Here, the people listening <Hi>already get it</Hi>.</>,
+    quote: Q_STEVE,
   },
   [LOOKING_FOR[2]]: {
-    heading: "What came up doesn't always settle on its own.",
-    body: <>Some of it is beautiful and some of it is heavy. Integration goes better when you have <Hi>somewhere to put it</Hi>, every week, with the same people.</>,
-    quote: QUOTE_ANGER,
+    heading: "The work isn't over. It's just starting.",
+    body: <>Some of what came up might&rsquo;ve been beautiful, and some of it heavy. Integration only works when you have <Hi>somewhere to put it</Hi>, every week, with the right people.</>,
+    quote: Q_MADDIE,
   },
   [LOOKING_FOR[3]]: {
     heading: "You don't have to figure this out alone.",
-    body: <>Our coaches are experienced plant medicine facilitators, and you can <Hi>ask them questions directly</Hi>, in circles or one on one.</>,
+    body: <>Online resources and courses can be overwhelming. Our coaches are experienced plant medicine facilitators who know integration isn&rsquo;t one size fits all. Here, you can <Hi>ask them questions directly</Hi>.</>,
+    quote: Q_EVAN,
   },
   [LOOKING_FOR[4]]: {
     heading: 'Willpower alone rarely beats old routines.',
     body: <>A simple weekly rhythm, shared with other people, is what <Hi>keeps the practices going</Hi> when motivation dips.</>,
-    quote: QUOTE_ROUTINE,
+    quote: Q_CAM,
   },
 }
 
@@ -221,8 +227,8 @@ function QuoteCard({ quote, attribution }: { quote: string; attribution: string 
   return (
     <div style={{ marginTop: '1.75rem', padding: '1.3rem 1.5rem 1.15rem', background: P.bgWarm, borderRadius: 14, border: `1px solid ${P.div}`, textAlign: 'left' }}>
       <p style={{ ...serif, fontSize: '2rem', color: P.rust, lineHeight: 0.9, margin: '0 0 0.35rem' }}>&ldquo;</p>
-      <p style={{ ...serif, fontStyle: 'italic', fontSize: '0.95rem', color: P.text, lineHeight: 1.75, margin: '0 0 0.6rem', opacity: 0.88 }}>{quote.replace(/^"|"$/g, '')}</p>
-      <p style={{ fontSize: '11px', color: P.muted, margin: 0, letterSpacing: '0.08em' }}>{attribution}</p>
+      <p style={{ ...serif, fontStyle: 'italic', fontSize: '0.95rem', color: P.text, lineHeight: 1.75, margin: '0 0 0.6rem', opacity: 0.88 }}>{quote}</p>
+      <p style={{ fontSize: '12px', color: P.muted, margin: 0 }}>{attribution}</p>
     </div>
   )
 }
@@ -332,7 +338,7 @@ export default function SurveyPage() {
             Find people who understand.
           </h1>
           <p style={{ fontSize: '16px', color: bodyText, lineHeight: 1.7, margin: '0 auto 2.25rem', maxWidth: '34ch' }}>
-            A few quick questions to get you into the community.
+            A few quick questions to get you settled into the community.
           </p>
           <button type="button" className="sv-btn" onClick={() => go(1)}>Get started</button>
           <p style={{ fontSize: '13px', color: P.muted, margin: '1rem 0 0' }}>Takes about 2 minutes.</p>
@@ -476,7 +482,7 @@ export default function SurveyPage() {
       case 10: {
         // A quote they haven't already seen in the survey
         const shown = LOOKING_SEEN[lookingFor[0]]?.quote
-        const closing = shown === QUOTE_UNDERSTAND ? QUOTE_ROUTINE : QUOTE_UNDERSTAND
+        const closing = CLOSING_ORDER.find(q => q !== shown)!
         return (
           <div className="sv-in" style={{ textAlign: 'center' }}>
             <h1 style={{ ...serif, margin: '0 0 0.75rem', fontSize: 'clamp(28px, 4.5vw, 38px)', fontWeight: 400, lineHeight: 1.15, color: P.text, letterSpacing: '-0.02em' }}>
@@ -493,9 +499,9 @@ export default function SurveyPage() {
               </div>
               <div style={{ padding: '0.25rem 1.5rem 1.5rem' }}>
                 <p style={{ ...serif, fontStyle: 'italic', fontSize: '15px', color: P.text, lineHeight: 1.7, margin: '0 0 0.5rem', opacity: 0.88 }}>
-                  {closing.quote}
+                  &ldquo;{closing.quote}&rdquo;
                 </p>
-                <p style={{ fontSize: '11px', color: P.muted, margin: '0 0 1.25rem', letterSpacing: '0.08em' }}>{closing.attribution}</p>
+                <p style={{ fontSize: '12px', color: P.muted, margin: '0 0 1.25rem' }}>{closing.attribution}</p>
                 <a href={CIRCLE_URL} className="sv-btn" style={{ width: '100%', textAlign: 'center', boxSizing: 'border-box' }}>Join the community</a>
               </div>
             </div>
