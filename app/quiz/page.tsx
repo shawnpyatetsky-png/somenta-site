@@ -6,10 +6,10 @@ import { P, serif, bodyText, photoGrade } from '@/lib/theme'
 import { CURRENT_CIRCLES, BACKUP_CIRCLES, formatForViewer, zoneName } from '@/lib/circles'
 
 // ── Links shown on the last screen ────────────────────────────────────────────
-// Where "Join the community" sends people (same link the old quiz flow ended on)
-const CIRCLE_URL = 'https://community.joinsomenta.com/checkout/founding-membership'
-// Booking link for a call — swap in the shared calendar link once it exists
-const CALL_URL = 'https://calendly.com/jake-joinsomenta/30min'
+// Where "Join the community" sends people: the Circle invite link
+const CIRCLE_URL = '/join'  // short alias for the Circle invite link (see next.config.ts)
+// Booking link for a call: the shared 15-minute booking page on hello@joinsomenta.com
+const CALL_URL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ2xwZ4ctV3qjWVuVXgI-3sUMRvvEvY81IhkNibNzNpN89CSyE_BNn56fwRffPvSproLfZkpEg2C'  // 15 min call with Somenta (hello@ booking page)
 
 // ── Questions ─────────────────────────────────────────────────────────────────
 const TIME_SINCE = [

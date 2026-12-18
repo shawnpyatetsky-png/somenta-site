@@ -208,7 +208,9 @@ function LandingPadContent() {
               }}>
                 Rather talk to someone first?{' '}
                 <a
-                  href="/intake"
+                  href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2xwZ4ctV3qjWVuVXgI-3sUMRvvEvY81IhkNibNzNpN89CSyE_BNn56fwRffPvSproLfZkpEg2C"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="lp-talk"
                   onClick={() => {
                     navigator.sendBeacon(
