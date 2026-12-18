@@ -134,6 +134,7 @@ const CSS = `
 
     /* Who */
     .np-who-grid{grid-template-columns:1fr!important;gap:2.5rem!important}
+    .np-founders-grid{grid-template-columns:1fr!important;gap:3rem!important}
     .np-who-photo{aspect-ratio:3/2!important;max-height:340px}
 
     /* Practice */
@@ -1520,6 +1521,65 @@ function FinalCTASection() {
   )
 }
 
+// ── Founders ──────────────────────────────────────────────────────────────────
+const FOUNDERS_STORY = [
+  "Jake was 23, living in Denver, and couldn\u2019t shake this overwhelming sense that his life had no direction. He met someone in his building who had just come back from a plant medicine experience in Peru, so Jake quit his job, sold his things, and went to do the same. He came home with real insight, but almost immediately started slipping back into his old routines.",
+  "Years later, in Argentina, he reconnected with Shawn, a friend from college. Shawn was carrying a similar frustration, so Jake told him about his experience. Shawn decided to go to Peru too, to work with the same facilitators, and snagged the last spot at their next retreat.",
+  "Once he was home, the months went by and he ran into the same problem Jake had. Talking it through, they decided to dig into integration together: how to hold on to what those challenging, beautiful experiences showed them and bring it into everyday life, instead of letting it dissolve into the routine. Somenta is what was born from that, a community for everyone who comes home and hits that same wall with nobody to share it with.",
+]
+
+function FoundersSection() {
+  return (
+    <section id="np-founders" className="np-grain" style={{ background: P.bgWarm, padding: '8rem 3rem' }}>
+      <div style={{ maxWidth: 1100, margin: '0 auto' }}>
+        <div className="np-founders-grid" style={{ display: 'grid', gridTemplateColumns: '5fr 7fr', gap: '5rem', alignItems: 'center' }}>
+
+          <Reveal>
+            <div style={{
+              background: P.light, border: `1px solid ${P.div}`,
+              borderRadius: 12, padding: 10,
+              boxShadow: '0 12px 32px rgba(40,27,13,0.10)',
+            }}>
+              <div style={{ position: 'relative', borderRadius: 6, overflow: 'hidden', aspectRatio: '4/5' }}>
+                <Image
+                  src="/assets/founders_jake_shawn.jpg"
+                  alt="Jake and Shawn, the founders of Somenta"
+                  fill sizes="(max-width: 860px) 100vw, 40vw"
+                  style={{ objectFit: 'cover', objectPosition: 'center 40%', filter: photoGrade }}
+                />
+              </div>
+              <p style={{ ...serif, fontStyle: 'italic', fontSize: '0.95rem', color: P.muted, margin: '0.7rem 0.25rem 0.15rem' }}>
+                Jake and Shawn
+              </p>
+            </div>
+          </Reveal>
+
+          <div>
+            <Reveal>
+              <p style={{ ...eyebrow, marginBottom: '0.85rem' }}>The founders</p>
+              <h2 style={{
+                ...serif, margin: '0 0 2rem',
+                fontSize: 'clamp(34px, 4.2vw, 52px)',
+                fontWeight: 400, lineHeight: 1.08, color: P.text, letterSpacing: '-0.018em',
+              }}>
+                Why we built this.
+              </h2>
+            </Reveal>
+            {FOUNDERS_STORY.map((para, i) => (
+              <Reveal key={i} d={(i + 1) as 1 | 2 | 3}>
+                <p style={{ fontSize: '0.95rem', color: P.text, opacity: 0.8, lineHeight: 1.85, margin: '0 0 1.25rem', maxWidth: '60ch' }}>
+                  {para}
+                </p>
+              </Reveal>
+            ))}
+          </div>
+
+        </div>
+      </div>
+    </section>
+  )
+}
+
 // ── FAQ ───────────────────────────────────────────────────────────────────────
 type FAQItem = { q: string; paras: string[] }
 type FAQCategory = { title: string; items: FAQItem[] }
@@ -1918,6 +1978,7 @@ export default function NewPage() {
         <ScheduleSection />
         <ChangesSection />
         <FinalCTASection />
+        <FoundersSection />
         <FAQSection />
       </main>
       <FooterSection />
