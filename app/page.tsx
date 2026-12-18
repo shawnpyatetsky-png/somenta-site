@@ -1559,7 +1559,6 @@ function FoundersSection() {
 
           <div>
             <Reveal>
-              <p style={{ ...eyebrow, marginBottom: '0.85rem' }}>The founders</p>
               <h2 style={{
                 ...serif, margin: '0 0 2rem',
                 fontSize: 'clamp(34px, 4.2vw, 52px)',
