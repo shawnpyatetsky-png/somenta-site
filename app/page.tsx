@@ -1526,7 +1526,7 @@ function FinalCTASection() {
 
 // ── Founders ──────────────────────────────────────────────────────────────────
 const FOUNDERS_STORY = [
-  "Jake was 23, living in Denver, and couldn\u2019t shake this overwhelming sense that his life had no direction. He met someone in his building who had just come back from a plant medicine experience in Peru, so Jake quit his job, sold his things, and went to do the same. He came home with real insight, but almost immediately started slipping back into his old routines.",
+  "Jake was 22, living in Denver, and couldn\u2019t shake this overwhelming sense that his life had no direction. He met someone in his building who had just come back from a plant medicine experience in Peru, so Jake quit his job, sold his things, and went to do the same. He came home with real insight, but almost immediately started slipping back into his old routines.",
   "Years later, in Argentina, he reconnected with Shawn, a friend from college. Shawn was carrying a similar frustration, so Jake told him about his experience. Shawn decided to go to Peru too, to work with the same facilitators, and snagged the last spot at their next retreat.",
   "Once he was home, the months went by and he ran into the same problem Jake had. Talking it through, they decided to dig into integration together: how to hold on to what those challenging, beautiful experiences showed them and bring it into everyday life, instead of letting it dissolve into the routine. Somenta is what was born from that, a community for everyone who comes home and hits that same wall with nobody to share it with.",
 ]
