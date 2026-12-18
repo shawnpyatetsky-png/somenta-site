@@ -19,6 +19,8 @@ const CSS = `
   .pm-btn:hover{background:#B06A30;transform:translateY(-2px);box-shadow:0 6px 22px rgba(200,120,64,.28)}
   .pm-back{color:${P.rust};text-decoration:none;border-bottom:1px solid rgba(184,80,48,.3);transition:border-color .2s}
   .pm-back:hover{border-bottom-color:${P.rust}}
+  .pm-art{float:right;height:300px;width:auto;margin:-1.5rem -0.5rem 1rem 1.5rem}
+  @media(max-width:640px){.pm-art{height:170px;margin:-0.5rem 0 0.5rem 0.75rem}}
   @media(max-width:640px){.pm-wrap{padding:6.5rem 1.4rem 4rem!important}.pm-nav{padding:0 1.25rem!important}}
 `
 
@@ -36,7 +38,9 @@ export default function NewToPlantMedicinePage() {
       </nav>
 
       <main className="pm-wrap" style={{ maxWidth: 720, margin: '0 auto', padding: '9rem 3rem 6rem' }}>
-        <div className="pm-in">
+        <div className="pm-in" style={{ display: 'flow-root' }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/assets/plant-medicine-illustration.png" alt="" aria-hidden="true" className="pm-art" />
           <h1 style={{ ...serif, fontSize: 'clamp(38px, 5.4vw, 62px)', fontWeight: 400, lineHeight: 1.06, letterSpacing: '-0.02em', margin: '0 0 1.5rem' }}>
             Curious about <em>plant medicine?</em>
           </h1>
