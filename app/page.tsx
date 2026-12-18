@@ -9,6 +9,9 @@ import heroImg from '@/public/assets/pexels-natalka-17844889.jpg'
 
 // ── CSS ───────────────────────────────────────────────────────────────────────
 const CSS = `
+  .np-founders-btn{display:inline-flex;align-items:center;gap:0.55rem;margin-top:0.75rem;padding:0.75rem 1.75rem;border:1px solid #C87840;border-radius:100px;color:#C87840;font-size:14px;font-weight:600;text-decoration:none;transition:background .2s,color .2s}
+  .np-founders-btn:hover{background:#C87840;color:#FDFBF6}
+
   .nf{opacity:0;transform:translateY(24px);transition:opacity .95s cubic-bezier(.16,1,.3,1),transform .95s cubic-bezier(.16,1,.3,1)}
   .nf[data-v]{opacity:1;transform:none}
   .nf[data-d="1"]{transition-delay:.12s}
@@ -1572,6 +1575,16 @@ function FoundersSection() {
                 </p>
               </Reveal>
             ))}
+            <Reveal d={3}>
+              <a
+                href="https://www.iamsoulsearching.com/team-1/jake-and-shawn"
+                target="_blank" rel="noopener noreferrer"
+                className="np-founders-btn"
+              >
+                Hear their story
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 8 L13 8" /><path d="M9 4 L13 8 L9 12" /></svg>
+              </a>
+            </Reveal>
           </div>
 
         </div>
