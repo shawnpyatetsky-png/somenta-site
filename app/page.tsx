@@ -1540,7 +1540,7 @@ function FinalCTASection() {
 const FOUNDERS_STORY = [
   "Jake was 22, living in Denver, and couldn\u2019t shake this overwhelming sense that his life had no direction. He met someone in his building who had just come back from a plant medicine experience in Peru, so Jake quit his job, sold his things, and went to do the same. He came home with real insight, but almost immediately started slipping back into his old routines.",
   "Years later, in Argentina, he reconnected with Shawn, a friend from college. Shawn was carrying a similar frustration, so Jake told him about his experience. Shawn decided to go to Peru too, to work with the same facilitators, and snagged the last spot at their next retreat.",
-  "Once Shawn was home, the months went by and he ran into the same problem Jake had. He was feeling isolated and wasn’t living the life he’d set out to live after his retreat. Talking it through, they decided to dig into integration together: how to hold on to what those challenging, beautiful experiences showed them and bring it into everyday life, instead of letting it dissolve into the routine. Somenta is what was born from that, a community for everyone who comes home and hits that same wall with nobody to share it with.",
+  "Once Shawn was home from his retreat, the months went by and he ran into the same problem Jake had. He was feeling isolated and wasn’t living the life he’d set out to live. Talking it through, they decided to dig into integration together: how to hold on to what those challenging, beautiful experiences showed them and bring it into everyday life, instead of letting it dissolve into the routine. Somenta is what was born from that, a community for everyone who comes home and hits that same wall with nobody to share it with.",
 ]
 
 function FoundersSection() {
@@ -1558,13 +1558,13 @@ function FoundersSection() {
               <div style={{ position: 'relative', borderRadius: 6, overflow: 'hidden', aspectRatio: '4/5' }}>
                 <Image
                   src="/assets/founders_jake_shawn.jpg"
-                  alt="Jake and Shawn, the founders of Somenta"
+                  alt="Shawn and Jake, the founders of Somenta"
                   fill sizes="(max-width: 860px) 100vw, 40vw"
                   style={{ objectFit: 'cover', objectPosition: 'center 40%', filter: photoGrade }}
                 />
               </div>
               <p style={{ ...serif, fontStyle: 'italic', fontSize: '0.95rem', color: P.muted, margin: '0.7rem 0.25rem 0.15rem' }}>
-                Jake and Shawn
+                Shawn &amp; Jake
               </p>
             </div>
           </Reveal>
