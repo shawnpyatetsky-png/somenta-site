@@ -9,6 +9,7 @@ import heroImg from '@/public/assets/pexels-natalka-17844889.jpg'
 
 // ── CSS ───────────────────────────────────────────────────────────────────────
 const CSS = `
+  #np-founders{scroll-margin-top:80px}
   .np-founders-btn{display:inline-flex;align-items:center;gap:0.55rem;margin-top:0.75rem;padding:0.75rem 1.75rem;border:1px solid #C87840;border-radius:100px;color:#C87840;font-size:14px;font-weight:600;text-decoration:none;transition:background .2s,color .2s}
   .np-founders-btn:hover{background:#C87840;color:#FDFBF6}
 
@@ -115,6 +116,7 @@ const CSS = `
 
   @media(max-width:600px){
     .np-nav-new{display:none!important}
+    .np-nav-story{display:none!important}
     .np-hero-new{display:block!important}
   }
 
@@ -436,6 +438,16 @@ function Nav() {
       <div className="np-nav-links" />
       {/* Right cluster: log in (existing members) + primary CTA */}
       <div style={{ justifySelf: 'end', display: 'flex', alignItems: 'center', gap: 'clamp(12px, 2vw, 22px)' }}>
+        <a
+          href="/#np-founders"
+          className="np-nav-link np-nav-story"
+          style={{
+            textDecoration: 'none', color: P.text,
+            fontSize: '13.5px', letterSpacing: '0.01em', whiteSpace: 'nowrap',
+          }}
+        >
+          Our story
+        </a>
         <a
           href="/new-to-plant-medicine"
           className="np-nav-link np-nav-new"
