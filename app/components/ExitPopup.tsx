@@ -112,7 +112,7 @@ export default function ExitPopup() {
           fontWeight: 400, lineHeight: 1.2, color: P.text,
           letterSpacing: '-0.015em',
         }}>
-          Take our free 2-minute assessment.
+          Not sure where to start?
         </h2>
 
         {/* Body */}
@@ -121,7 +121,7 @@ export default function ExitPopup() {
           margin: '0 0 2rem',
           fontFamily: 'var(--font-inter), -apple-system, sans-serif',
         }}>
-          Discover exactly what kind of support your nervous system needs right now.
+          Answer a few quick questions and we’ll point you to the live sessions and circle that fit your week. Takes about 2 minutes.
         </p>
 
         {/* CTA */}
@@ -138,7 +138,7 @@ export default function ExitPopup() {
             onMouseOver={e => { (e.currentTarget as HTMLButtonElement).style.background = '#B06A30' }}
             onMouseOut={e => { (e.currentTarget as HTMLButtonElement).style.background = P.accent }}
           >
-            Find my path →
+            Get started →
           </button>
         </a>
 

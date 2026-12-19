@@ -9,6 +9,10 @@ import heroImg from '@/public/assets/pexels-natalka-17844889.jpg'
 
 // ── CSS ───────────────────────────────────────────────────────────────────────
 const CSS = `
+  #np-founders{scroll-margin-top:80px}
+  .np-founders-btn{display:inline-flex;align-items:center;gap:0.55rem;margin-top:0.75rem;padding:0.75rem 1.75rem;border:1px solid #C87840;border-radius:100px;color:#C87840;font-size:14px;font-weight:600;text-decoration:none;transition:background .2s,color .2s}
+  .np-founders-btn:hover{background:#C87840;color:#FDFBF6}
+
   .nf{opacity:0;transform:translateY(24px);transition:opacity .95s cubic-bezier(.16,1,.3,1),transform .95s cubic-bezier(.16,1,.3,1)}
   .nf[data-v]{opacity:1;transform:none}
   .nf[data-d="1"]{transition-delay:.12s}
@@ -112,6 +116,7 @@ const CSS = `
 
   @media(max-width:600px){
     .np-nav-new{display:none!important}
+    .np-nav-story{display:none!important}
     .np-hero-new{display:block!important}
   }
 
@@ -134,6 +139,7 @@ const CSS = `
 
     /* Who */
     .np-who-grid{grid-template-columns:1fr!important;gap:2.5rem!important}
+    .np-founders-grid{grid-template-columns:1fr!important;gap:3rem!important}
     .np-who-photo{aspect-ratio:3/2!important;max-height:340px}
 
     /* Practice */
@@ -432,6 +438,16 @@ function Nav() {
       <div className="np-nav-links" />
       {/* Right cluster: log in (existing members) + primary CTA */}
       <div style={{ justifySelf: 'end', display: 'flex', alignItems: 'center', gap: 'clamp(12px, 2vw, 22px)' }}>
+        <a
+          href="/#np-founders"
+          className="np-nav-link np-nav-story"
+          style={{
+            textDecoration: 'none', color: P.text,
+            fontSize: '13.5px', letterSpacing: '0.01em', whiteSpace: 'nowrap',
+          }}
+        >
+          Our story
+        </a>
         <a
           href="/new-to-plant-medicine"
           className="np-nav-link np-nav-new"
@@ -1520,6 +1536,74 @@ function FinalCTASection() {
   )
 }
 
+// ── Founders ──────────────────────────────────────────────────────────────────
+const FOUNDERS_STORY = [
+  "Jake was 22, living in Denver, and couldn\u2019t shake this overwhelming sense that his life had no direction. He met someone in his building who had just come back from a plant medicine experience in Peru, so Jake quit his job, sold his things, and went to do the same. He came home with real insight, but almost immediately started slipping back into his old routines.",
+  "Years later, in Argentina, he reconnected with Shawn, a friend from college. Shawn was carrying a similar frustration, so Jake told him about his experience. Shawn decided to go to Peru too, to work with the same facilitators, and snagged the last spot at their next retreat.",
+  "Once he was home, the months went by and he ran into the same problem Jake had. Talking it through, they decided to dig into integration together: how to hold on to what those challenging, beautiful experiences showed them and bring it into everyday life, instead of letting it dissolve into the routine. Somenta is what was born from that, a community for everyone who comes home and hits that same wall with nobody to share it with.",
+]
+
+function FoundersSection() {
+  return (
+    <section id="np-founders" className="np-grain" style={{ background: P.bgWarm, padding: '8rem 3rem' }}>
+      <div style={{ maxWidth: 1100, margin: '0 auto' }}>
+        <div className="np-founders-grid" style={{ display: 'grid', gridTemplateColumns: '5fr 7fr', gap: '5rem', alignItems: 'center' }}>
+
+          <Reveal>
+            <div style={{
+              background: P.light, border: `1px solid ${P.div}`,
+              borderRadius: 12, padding: 10,
+              boxShadow: '0 12px 32px rgba(40,27,13,0.10)',
+            }}>
+              <div style={{ position: 'relative', borderRadius: 6, overflow: 'hidden', aspectRatio: '4/5' }}>
+                <Image
+                  src="/assets/founders_jake_shawn.jpg"
+                  alt="Jake and Shawn, the founders of Somenta"
+                  fill sizes="(max-width: 860px) 100vw, 40vw"
+                  style={{ objectFit: 'cover', objectPosition: 'center 40%', filter: photoGrade }}
+                />
+              </div>
+              <p style={{ ...serif, fontStyle: 'italic', fontSize: '0.95rem', color: P.muted, margin: '0.7rem 0.25rem 0.15rem' }}>
+                Jake and Shawn
+              </p>
+            </div>
+          </Reveal>
+
+          <div>
+            <Reveal>
+              <h2 style={{
+                ...serif, margin: '0 0 2rem',
+                fontSize: 'clamp(34px, 4.2vw, 52px)',
+                fontWeight: 400, lineHeight: 1.08, color: P.text, letterSpacing: '-0.018em',
+              }}>
+                Why we built this.
+              </h2>
+            </Reveal>
+            {FOUNDERS_STORY.map((para, i) => (
+              <Reveal key={i} d={(i + 1) as 1 | 2 | 3}>
+                <p style={{ fontSize: '0.95rem', color: P.text, opacity: 0.8, lineHeight: 1.85, margin: '0 0 1.25rem', maxWidth: '60ch' }}>
+                  {para}
+                </p>
+              </Reveal>
+            ))}
+            <Reveal d={3}>
+              <a
+                href="https://www.iamsoulsearching.com/team-1/jake-and-shawn"
+                target="_blank" rel="noopener noreferrer"
+                className="np-founders-btn"
+              >
+                Hear their story
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 8 L13 8" /><path d="M9 4 L13 8 L9 12" /></svg>
+              </a>
+            </Reveal>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  )
+}
+
 // ── FAQ ───────────────────────────────────────────────────────────────────────
 type FAQItem = { q: string; paras: string[] }
 type FAQCategory = { title: string; items: FAQItem[] }
@@ -1918,6 +2002,7 @@ export default function NewPage() {
         <ScheduleSection />
         <ChangesSection />
         <FinalCTASection />
+        <FoundersSection />
         <FAQSection />
       </main>
       <FooterSection />
