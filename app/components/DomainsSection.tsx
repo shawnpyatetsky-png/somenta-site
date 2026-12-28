@@ -60,6 +60,39 @@ const ICON_PATHS: Record<string, ReactNode> = {
   Nature: <><path d="M5 19C5 10 11 5 19 5c0 8-5 14-14 14Z" /><path d="M5 19 14 10" strokeOpacity="0.45" /></>,
 }
 
+// Examples are real Weekly Themes posts that have already gone out in Circle.
+type TipKey = 'theme' | 'journal' | 'experiment'
+const TIPS: Record<TipKey, { label: string; what: string; example: string }> = {
+  theme: {
+    label: 'Theme',
+    what: 'One thing to pay attention to all week, from that week\'s domain.',
+    example: 'This week, we examine the relationship you have with your own memories. Pay attention to any memories that surface, what triggered them, and what arises in your body when you think about them.',
+  },
+  journal: {
+    label: 'Journal prompt',
+    what: 'A question to sit with during the week. We come back to it together in Friday\'s Journaling Room.',
+    example: 'What\'s a memory you keep going back to or retelling? What do you think you\'ve added, dropped or changed along the way?',
+  },
+  experiment: {
+    label: 'Life experiment',
+    what: 'Something to actually go and do before the week is over.',
+    example: 'Pick a memory you share with someone else: a family trip, a fight, a night out, a house you both lived in. Before the week is over, ask them how they remember it. Tell them as little as you can, and let them go first.',
+  },
+}
+
+function Term({ k, open, set, children }: { k: TipKey; open: TipKey | null; set: (v: TipKey | null) => void; children: ReactNode }) {
+  const on = open === k
+  return (
+    <button
+      onClick={() => set(on ? null : k)} aria-expanded={on}
+      style={{ font: 'inherit', fontStyle: 'normal', fontWeight: 600, color: 'inherit', background: 'none', border: 0, padding: 0, cursor: 'pointer',
+        textDecoration: 'underline', textDecorationStyle: on ? 'solid' : 'dotted', textUnderlineOffset: 4, textDecorationThickness: 1 }}
+    >
+      {children}
+    </button>
+  )
+}
+
 // ── Ring geometry ─────────────────────────────────────────────────────────────
 // A large ring; the open area is explained inside its center.
 const W = 900, H = 800, C = W / 2, CY = H / 2, R_OUT = 330, R_IN = 222, R_ICON = 276, R_LABEL = 356, GAP = 1.2, ICON = 40
@@ -105,6 +138,7 @@ const CSS = `
 
 export default function DomainsSection() {
   const [active, setActive] = useState(0)
+  const [tip, setTip] = useState<TipKey | null>(null)
   const [narrow, setNarrow] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
@@ -146,8 +180,21 @@ export default function DomainsSection() {
             We&apos;ve broken it down into 6 easy-to-follow domains. Every week in our community focuses on one of them, though they&apos;re all connected.
           </p>
           <p style={{ ...serif, fontStyle: 'italic', fontSize: 'clamp(17px, 1.5vw, 20px)', color: P.rust, lineHeight: 1.6, margin: '1.25rem auto 0', maxWidth: 560 }}>
-            Every Monday, we drop that week&apos;s theme and a journal prompt. On Thursday, we drop a life experiment: something tangible to try and take into your life.
+            Every Monday, we drop that week&apos;s <Term k="theme" open={tip} set={setTip}>theme</Term> and a <Term k="journal" open={tip} set={setTip}>journal prompt</Term>. On Thursday, we drop a <Term k="experiment" open={tip} set={setTip}>life experiment</Term>: something tangible to try and take into your life.
           </p>
+          {tip && (
+            <div key={tip} className="dm-in" role="region" aria-label={TIPS[tip].label} style={{
+              margin: '1.25rem auto 0', maxWidth: 520, textAlign: 'left', background: P.light,
+              border: `1px solid ${P.div}`, borderRadius: 12, padding: '1.1rem 1.3rem', boxShadow: '0 10px 28px rgba(40,27,13,0.08)',
+            }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '1rem' }}>
+                <p style={{ margin: 0, fontSize: '0.78rem', color: P.muted }}>{TIPS[tip].label}</p>
+                <button onClick={() => setTip(null)} aria-label="Close" style={{ background: 'none', border: 0, cursor: 'pointer', color: P.muted, fontSize: 18, lineHeight: 1, padding: 4 }}>×</button>
+              </div>
+              <p style={{ margin: '0.35rem 0 0', fontSize: '0.92rem', color: P.text, opacity: 0.8, lineHeight: 1.7 }}>{TIPS[tip].what}</p>
+              <p style={{ ...serif, fontStyle: 'italic', margin: '0.8rem 0 0', fontSize: '1rem', color: P.text, lineHeight: 1.6, borderLeft: `2px solid ${P.rust}`, paddingLeft: '0.9rem' }}>{TIPS[tip].example}</p>
+            </div>
+          )}
         </div>
 
         <div className="dm-wrap">
