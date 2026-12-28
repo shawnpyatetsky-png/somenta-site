@@ -90,7 +90,7 @@ const CSS = `
   .dm-label{cursor:pointer;transition:fill .3s}
   .dm-center{position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
   .dm-center h3{font-size:3.8cqw;margin:0;line-height:1.15;font-weight:500}
-  .dm-center .dm-line{font-size:1.75cqw;line-height:1.6;margin:.5em 0 1.4em;color:${P.text};opacity:.72}
+  .dm-center .dm-line{font-size:2cqw;line-height:1.65;margin:.7em 0 0;max-width:30em;color:${P.text};opacity:.72}
   .dm-center .dm-ex{font-size:1.6cqw;line-height:1.5;margin:0 0 .9em}
   .dm-center .dm-ex small{display:block;font-size:.85em;color:${P.muted};margin-bottom:.15em}
   .dm-below{display:none}
@@ -130,8 +130,6 @@ export default function DomainsSection() {
     <>
       <h3 style={{ ...serif, color: d.color }}>{d.name}</h3>
       <p className="dm-line">{d.line}</p>
-      <Example label="A past theme" text={d.theme} />
-      {d.experiment && <Example label="A past life experiment" text={d.experiment} />}
     </>
   )
 
@@ -205,22 +203,9 @@ export default function DomainsSection() {
         {/* Phones: the same text under the ring */}
         <div key={`b-${d.name}`} className="dm-below dm-in">
           <h3 style={{ ...serif, fontSize: 26, fontWeight: 500, color: d.color, margin: 0 }}>{d.name}</h3>
-          <p style={{ fontSize: '0.9rem', color: P.text, opacity: 0.72, lineHeight: 1.7, margin: '0.4rem 0 1rem' }}>{d.line}</p>
-          <div style={{ fontSize: '0.95rem' }}>
-            <Example label="A past theme" text={d.theme} />
-            {d.experiment && <Example label="A past life experiment" text={d.experiment} />}
-          </div>
+          <p style={{ fontSize: '0.95rem', color: P.text, opacity: 0.72, lineHeight: 1.7, margin: '0.5rem auto 0', maxWidth: 420 }}>{d.line}</p>
         </div>
       </div>
     </section>
-  )
-}
-
-function Example({ label, text }: { label: string; text: string }) {
-  return (
-    <p className="dm-ex" style={{ margin: '0 0 0.9em', lineHeight: 1.5 }}>
-      <small style={{ display: 'block', fontSize: '0.85em', color: P.muted, marginBottom: '0.15em' }}>{label}</small>
-      <span style={{ ...serif, fontStyle: 'italic', color: P.text }}>{text}</span>
-    </p>
   )
 }
