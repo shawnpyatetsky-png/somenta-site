@@ -147,7 +147,7 @@ export default function DomainsSection() {
           <p style={{ fontSize: '0.95rem', color: P.text, opacity: 0.72, lineHeight: 1.85, margin: '1.25rem 0 0' }}>
             We&apos;ve broken it down into 6 easy-to-follow domains. Every week in our community focuses on one of them, though they&apos;re all connected.
           </p>
-          <p style={{ fontSize: '0.95rem', color: P.text, opacity: 0.72, lineHeight: 1.85, margin: '0.9rem 0 0' }}>
+          <p style={{ ...serif, fontStyle: 'italic', fontSize: 'clamp(17px, 1.5vw, 20px)', color: P.rust, lineHeight: 1.6, margin: '1.25rem auto 0', maxWidth: 560 }}>
             Every Monday, we drop that week&apos;s theme and a journal prompt. On Thursday, we drop a life experiment: something tangible to try and take into your life.
           </p>
         </div>
