@@ -1,8 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import Image from 'next/image'
-import { P, serif, photoGrade } from '@/lib/theme'
+import { P, serif } from '@/lib/theme'
 
 // The six areas the weekly themes rotate through. Colors match the domain colors used in Circle.
 // Examples are reworded from real past Weekly Themes posts.
@@ -61,7 +60,9 @@ const ICON_PATHS: Record<string, ReactNode> = {
 }
 
 // ── Ring geometry ─────────────────────────────────────────────────────────────
-const W = 660, H = 560, C = W / 2, CY = H / 2, R_OUT = 200, R_IN = 122, R_ICON = 161, R_LABEL = 224, GAP = 1.4, ICON = 34
+// A large ring; the open area is explained inside its center.
+const W = 900, H = 800, C = W / 2, CY = H / 2, R_OUT = 330, R_IN = 222, R_ICON = 276, R_LABEL = 356, GAP = 1.2, ICON = 40
+const INNER = R_IN * 0.8 // half-width of the text box inside the ring
 
 function polar(r: number, deg: number) {
   const a = (deg - 90) * Math.PI / 180
@@ -74,25 +75,31 @@ function arcPath(start: number, end: number) {
   return `M${x1} ${y1} A${R_OUT} ${R_OUT} 0 0 1 ${x2} ${y2} L${x3} ${y3} A${R_IN} ${R_IN} 0 0 0 ${x4} ${y4} Z`
 }
 
+const pct = (v: number, of: number) => `${(v / of) * 100}%`
+
 const CSS = `
   .dm-reveal{opacity:0;transform:translateY(22px);transition:opacity .95s cubic-bezier(.16,1,.3,1),transform .95s cubic-bezier(.16,1,.3,1)}
   .dm-reveal[data-v]{opacity:1;transform:none}
+  .dm-wrap{position:relative;max-width:900px;margin:0 auto;container-type:inline-size}
   .dm-seg{cursor:pointer}
   .dm-seg path.dm-arc{transition:fill .35s ease}
-  .dm-seg .dm-ico{transition:color .35s ease}
   .dm-seg:not(.on):hover path.dm-arc{fill-opacity:.6}
   .dm-seg:focus{outline:none}
   .dm-seg:focus-visible path.dm-arc{stroke:${P.text};stroke-width:1.5}
   .dm-label{cursor:pointer;transition:fill .3s}
+  .dm-center{position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+  .dm-center h3{font-size:3.8cqw;margin:0;line-height:1.15;font-weight:500}
+  .dm-center .dm-line{font-size:1.75cqw;line-height:1.6;margin:.5em 0 1.4em;color:${P.text};opacity:.72}
+  .dm-center .dm-ex{font-size:1.6cqw;line-height:1.5;margin:0 0 .9em}
+  .dm-center .dm-ex small{display:block;font-size:.85em;color:${P.muted};margin-bottom:.15em}
+  .dm-below{display:none}
   @keyframes dm-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   .dm-in{animation:dm-in .45s cubic-bezier(.16,1,.3,1) both}
-  .dm-photo img{transition:opacity .6s ease}
-  @media(max-width:860px){
-    .dm-grid{grid-template-columns:1fr!important;gap:2rem!important}
-    .dm-ring{max-width:320px;margin:0 auto;width:100%}
-    .dm-labels{display:none}
+  @media(max-width:700px){
+    .dm-labels,.dm-center{display:none}
+    .dm-below{display:block;margin-top:1.5rem;text-align:center}
   }
-  @media (prefers-reduced-motion: reduce){.dm-reveal{opacity:1;transform:none;transition:none}.dm-in{animation:none}.dm-photo img,.dm-seg path.dm-arc{transition:none}}
+  @media (prefers-reduced-motion: reduce){.dm-reveal{opacity:1;transform:none;transition:none}.dm-in{animation:none}.dm-seg path.dm-arc{transition:none}}
 `
 
 export default function DomainsSection() {
@@ -108,9 +115,9 @@ export default function DomainsSection() {
     return () => obs.disconnect()
   }, [])
 
-  // On phones the outside labels are hidden, so crop the ring's empty margin
+  // On phones the text moves under the ring, so crop the ring's empty margin
   useEffect(() => {
-    const mq = window.matchMedia('(max-width: 860px)')
+    const mq = window.matchMedia('(max-width: 700px)')
     const on = () => setNarrow(mq.matches)
     on(); mq.addEventListener('change', on)
     return () => mq.removeEventListener('change', on)
@@ -118,13 +125,21 @@ export default function DomainsSection() {
 
   const d = DOMAINS[active]
   const step = 360 / DOMAINS.length
+  const text = (
+    <>
+      <h3 style={{ ...serif, color: d.color }}>{d.name}</h3>
+      <p className="dm-line">{d.line}</p>
+      <Example label="A past theme" text={d.theme} />
+      {d.experiment && <Example label="A past life experiment" text={d.experiment} />}
+    </>
+  )
 
   return (
-    <section id="np-domains" className="np-grain" style={{ background: P.bg, padding: '7rem 3rem 8rem' }}>
+    <section id="np-domains" className="np-grain" style={{ background: P.bg, padding: '7rem 1.5rem 7rem' }}>
       <style>{CSS}</style>
       <div ref={ref} className="dm-reveal" style={{ maxWidth: 1140, margin: '0 auto' }}>
 
-        <div style={{ maxWidth: 620, marginBottom: '3rem' }}>
+        <div style={{ maxWidth: 640, margin: '0 auto 1rem', textAlign: 'center' }}>
           <h2 style={{ ...serif, margin: 0, fontSize: 'clamp(34px, 4.2vw, 52px)', fontWeight: 400, lineHeight: 1.08, color: P.text, letterSpacing: '-0.018em' }}>
             Six parts of your life, <em>one week at a time.</em>
           </h2>
@@ -133,73 +148,63 @@ export default function DomainsSection() {
           </p>
         </div>
 
-        <div className="dm-grid" style={{ display: 'grid', gridTemplateColumns: '1.05fr 1fr', gap: '4rem', alignItems: 'center' }}>
-
-          {/* Ring */}
-          <div className="dm-ring">
-            <svg
-              viewBox={narrow ? `${C - R_OUT - 8} ${CY - R_OUT - 8} ${2 * R_OUT + 16} ${2 * R_OUT + 16}` : `0 0 ${W} ${H}`}
-              width="100%" role="group" aria-label="The six areas of integration"
-            >
+        <div className="dm-wrap">
+          <svg
+            viewBox={narrow ? `${C - R_OUT - 8} ${CY - R_OUT - 8} ${2 * R_OUT + 16} ${2 * R_OUT + 16}` : `0 0 ${W} ${H}`}
+            width="100%" role="group" aria-label="The six areas of integration" style={{ display: 'block' }}
+          >
+            {DOMAINS.map((dm, i) => {
+              const mid = i * step
+              const on = i === active
+              const [ix, iy] = polar(R_ICON, mid)
+              return (
+                <g
+                  key={dm.name}
+                  className={`dm-seg${on ? ' on' : ''}`}
+                  role="button" tabIndex={0} aria-label={dm.name} aria-pressed={on}
+                  onClick={() => setActive(i)}
+                  onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActive(i) } }}
+                >
+                  <path className="dm-arc" d={arcPath(mid - step / 2 + GAP, mid + step / 2 - GAP)}
+                    fill={on ? dm.color : `${dm.color}1F`} stroke={on ? dm.color : `${dm.color}40`} strokeWidth={1} />
+                  <svg x={ix - ICON / 2} y={iy - ICON / 2} width={ICON} height={ICON} viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" strokeWidth={1.3} strokeLinecap="round" strokeLinejoin="round"
+                    style={{ color: on ? P.light : dm.color, pointerEvents: 'none' }}>
+                    {ICON_PATHS[dm.name]}
+                  </svg>
+                </g>
+              )
+            })}
+            <g className="dm-labels">
               {DOMAINS.map((dm, i) => {
-                const mid = i * step
-                const on = i === active
-                const [ix, iy] = polar(R_ICON, mid)
+                const [x, y] = polar(R_LABEL, i * step)
+                const anchor = Math.abs(x - C) < 4 ? 'middle' : x > C ? 'start' : 'end'
                 return (
-                  <g
-                    key={dm.name}
-                    className={`dm-seg${on ? ' on' : ''}`}
-                    role="button" tabIndex={0} aria-label={dm.name} aria-pressed={on}
-                    onClick={() => setActive(i)}
-                    onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActive(i) } }}
-                  >
-                    <path className="dm-arc" d={arcPath(mid - step / 2 + GAP, mid + step / 2 - GAP)}
-                      fill={on ? dm.color : `${dm.color}1F`} stroke={on ? dm.color : `${dm.color}40`} strokeWidth={1} />
-                    <svg className="dm-ico" x={ix - ICON / 2} y={iy - ICON / 2} width={ICON} height={ICON} viewBox="0 0 24 24"
-                      fill="none" stroke="currentColor" strokeWidth={1.3} strokeLinecap="round" strokeLinejoin="round"
-                      style={{ color: on ? P.light : dm.color, pointerEvents: 'none' }}>
-                      {ICON_PATHS[dm.name]}
-                    </svg>
-                  </g>
+                  <text key={dm.name} className="dm-label" x={x} y={y + 7} textAnchor={anchor} onClick={() => setActive(i)}
+                    style={{ ...serif, fontSize: 22, fill: i === active ? dm.color : P.muted }}>
+                    {dm.name}
+                  </text>
                 )
               })}
-              <g className="dm-labels">
-                {DOMAINS.map((dm, i) => {
-                  const [x, y] = polar(R_LABEL, i * step)
-                  const anchor = Math.abs(x - C) < 4 ? 'middle' : x > C ? 'start' : 'end'
-                  return (
-                    <text key={dm.name} className="dm-label" x={x} y={y + 6} textAnchor={anchor} onClick={() => setActive(i)}
-                      style={{ ...serif, fontSize: 19, fill: i === active ? dm.color : P.muted }}>
-                      {dm.name}
-                    </text>
-                  )
-                })}
-              </g>
-              <text key={d.name} x={C} y={CY + 9} textAnchor="middle" className="dm-in"
-                style={{ ...serif, fontStyle: 'italic', fontSize: d.name.length > 9 ? 24 : 30, fill: d.color }}>
-                {d.name}
-              </text>
-            </svg>
-          </div>
+            </g>
+          </svg>
 
-          {/* Card for the selected area: mounted photo + text, same language as the rest of the site */}
-          <div style={{ background: P.light, border: `1px solid ${P.div}`, borderRadius: 12, padding: 10, boxShadow: '0 12px 32px rgba(40,27,13,0.10)' }}>
-            <div className="dm-photo" style={{ position: 'relative', borderRadius: 6, overflow: 'hidden', aspectRatio: '16/9' }}>
-              {DOMAINS.map((dm, i) => (
-                <Image key={dm.name} src={dm.photo} alt="" aria-hidden="true" fill sizes="(max-width: 860px) 100vw, 40vw"
-                  style={{ objectFit: 'cover', objectPosition: dm.pos ?? 'center', filter: photoGrade, opacity: i === active ? 1 : 0 }} />
-              ))}
-            </div>
-            <div key={d.name} className="dm-in" style={{ padding: '1.6rem 1.4rem 1.2rem' }}>
-              <h3 style={{ ...serif, fontSize: 'clamp(22px, 2vw, 26px)', fontWeight: 500, color: d.color, margin: 0, lineHeight: 1.2 }}>
-                {d.name}
-              </h3>
-              <p style={{ fontSize: '0.9rem', color: P.text, opacity: 0.72, lineHeight: 1.7, margin: '0.4rem 0 1.25rem' }}>
-                {d.line}
-              </p>
-              <Example label="A past theme" text={d.theme} />
-              {d.experiment && <Example label="A past life experiment" text={d.experiment} />}
-            </div>
+          {/* The open area, explained inside the ring */}
+          <div key={d.name} className="dm-center dm-in" aria-live="polite" style={{
+            left: pct(C - INNER, W), width: pct(2 * INNER, W),
+            top: pct(CY - INNER, H), height: pct(2 * INNER, H),
+          }}>
+            {text}
+          </div>
+        </div>
+
+        {/* Phones: the same text under the ring */}
+        <div key={`b-${d.name}`} className="dm-below dm-in">
+          <h3 style={{ ...serif, fontSize: 26, fontWeight: 500, color: d.color, margin: 0 }}>{d.name}</h3>
+          <p style={{ fontSize: '0.9rem', color: P.text, opacity: 0.72, lineHeight: 1.7, margin: '0.4rem 0 1rem' }}>{d.line}</p>
+          <div style={{ fontSize: '0.95rem' }}>
+            <Example label="A past theme" text={d.theme} />
+            {d.experiment && <Example label="A past life experiment" text={d.experiment} />}
           </div>
         </div>
       </div>
@@ -209,9 +214,9 @@ export default function DomainsSection() {
 
 function Example({ label, text }: { label: string; text: string }) {
   return (
-    <p style={{ margin: 0, padding: '0.85rem 0', borderTop: `1px solid ${P.div}`, lineHeight: 1.6 }}>
-      <span style={{ display: 'block', fontSize: '0.78rem', color: P.muted, marginBottom: '0.2rem' }}>{label}</span>
-      <span style={{ ...serif, fontStyle: 'italic', fontSize: '1rem', color: P.text }}>{text}</span>
+    <p className="dm-ex" style={{ margin: '0 0 0.9em', lineHeight: 1.5 }}>
+      <small style={{ display: 'block', fontSize: '0.85em', color: P.muted, marginBottom: '0.15em' }}>{label}</small>
+      <span style={{ ...serif, fontStyle: 'italic', color: P.text }}>{text}</span>
     </p>
   )
 }
