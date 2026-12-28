@@ -4,7 +4,6 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { P, serif } from '@/lib/theme'
 
 // The six areas the weekly themes rotate through. Colors match the domain colors used in Circle.
-// Examples are taken from real Weekly Themes posts Jake approved.
 const DOMAINS: { name: string; color: string; line: string; theme: string; experiment?: string; photo: string; pos?: string }[] = [
   {
     name: 'Mind', color: '#3F5A66',
@@ -22,7 +21,7 @@ const DOMAINS: { name: string; color: string; line: string; theme: string; exper
   },
   {
     name: 'Spirit', color: '#6B4E6E',
-    line: "How closely the way you live matches who you really are. The more aligned you are with yourself, the stronger your sense of spirit.",
+    line: "The gap between who you are and how you're living. The smaller it gets, the more alive and connected you feel.",
     theme: "Going looking for awe, and staying with it a little longer than you normally would.",
     experiment: "Get to the highest view you can reach for 10 minutes, or stand outside on your street after midnight.",
     photo: '/assets/guy_practice.jpg', pos: 'center 35%',
