@@ -188,7 +188,10 @@ export default function DomainsSection() {
               border: `1px solid ${P.div}`, borderRadius: 12, padding: '1.1rem 1.3rem', boxShadow: '0 10px 28px rgba(40,27,13,0.08)',
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '1rem' }}>
-                <p style={{ margin: 0, fontSize: '0.78rem', color: P.muted }}>{TIPS[tip].label}</p>
+                <p style={{ margin: 0, fontSize: '0.78rem', color: P.muted }}>
+                  {TIPS[tip].label} <span style={{ margin: '0 0.35em' }}>·</span>
+                  <span style={{ color: '#B85030' }}>from a Relationships week</span>
+                </p>
                 <button onClick={() => setTip(null)} aria-label="Close" style={{ background: 'none', border: 0, cursor: 'pointer', color: P.muted, fontSize: 18, lineHeight: 1, padding: 4 }}>×</button>
               </div>
               <p style={{ margin: '0.35rem 0 0', fontSize: '0.92rem', color: P.text, opacity: 0.8, lineHeight: 1.7 }}>{TIPS[tip].what}</p>
