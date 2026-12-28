@@ -141,10 +141,13 @@ export default function DomainsSection() {
 
         <div style={{ maxWidth: 640, margin: '0 auto 1rem', textAlign: 'center' }}>
           <h2 style={{ ...serif, margin: 0, fontSize: 'clamp(34px, 4.2vw, 52px)', fontWeight: 400, lineHeight: 1.08, color: P.text, letterSpacing: '-0.018em' }}>
-            Six parts of your life, <em>one week at a time.</em>
+            Integration isn&apos;t <em>one size fits all.</em>
           </h2>
           <p style={{ fontSize: '0.95rem', color: P.text, opacity: 0.72, lineHeight: 1.85, margin: '1.25rem 0 0' }}>
-            Each week focuses on one part of your life. Monday brings a theme and a journal prompt, Thursday a life experiment to try. After all six, it starts again with new ones.
+            We&apos;ve broken it down into 6 easy-to-follow domains. Every week in our community focuses on one of them, though they&apos;re all connected.
+          </p>
+          <p style={{ fontSize: '0.95rem', color: P.text, opacity: 0.72, lineHeight: 1.85, margin: '0.9rem 0 0' }}>
+            Every Monday, we drop that week&apos;s theme and a journal prompt. On Thursday, we drop a life experiment: something tangible to try and take into your life.
           </p>
         </div>
 
