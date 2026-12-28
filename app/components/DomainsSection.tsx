@@ -4,47 +4,48 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { P, serif } from '@/lib/theme'
 
 // The six areas the weekly themes rotate through. Colors match the domain colors used in Circle.
-// Examples are reworded from real past Weekly Themes posts.
+// Examples are taken from real Weekly Themes posts Jake approved.
 const DOMAINS: { name: string; color: string; line: string; theme: string; experiment?: string; photo: string; pos?: string }[] = [
   {
     name: 'Mind', color: '#3F5A66',
-    line: 'The thoughts you keep having, and where they come from.',
-    theme: 'Notice one thought that keeps coming back, and let it be there without trying to fix it.',
+    line: "Your thoughts, the loops they get stuck in, and where they come from.",
+    theme: "The conversations you rehearse in your head: who they're with, and what your body does while they run.",
+    experiment: "Go somewhere alone for 10 minutes and say every thought out loud as it comes, the boring ones included.",
     photo: '/assets/journal1.jpg', pos: 'center 60%',
   },
   {
     name: 'Body', color: '#C87840',
-    line: 'Where you carry things, and what helps them move.',
-    theme: 'Notice where you hold tension during the day: your jaw, your shoulders, your belly.',
-    experiment: 'Move for 10 minutes breathing only through your nose.',
+    line: "What your body does on its own, and what it holds onto.",
+    theme: "The habits your body runs without asking you: which side you favor, which shoe goes on first.",
+    experiment: "Spend a full day doing everything from your other side, even when it feels clumsy.",
     photo: '/assets/girls_cozy_2.jpg', pos: '60% center',
   },
   {
     name: 'Spirit', color: '#6B4E6E',
-    line: 'What feels meaningful, and the quiet moments where you notice it.',
-    theme: 'Do one everyday chore in complete silence. No phone, no music.',
-    experiment: 'Spend a few minutes doing something only because you enjoy it.',
+    line: "Awe, meaning, and whatever you connected with in ceremony.",
+    theme: "Going looking for awe, and staying with it a little longer than you normally would.",
+    experiment: "Get to the highest view you can reach for 10 minutes, or stand outside on your street after midnight.",
     photo: '/assets/guy_practice.jpg', pos: 'center 35%',
   },
   {
     name: 'Lifestyle', color: '#8A6A3A',
-    line: 'Your habits, your routines and the spaces you live in.',
-    theme: "Find one object in your home that hasn't moved in years. Why is it still there?",
-    experiment: 'Change one thing in a room you spend a lot of time in.',
+    line: "Your habits, your routines and the spaces you live in.",
+    theme: "Starting the new year from who you already are, not who you think you should be.",
+    experiment: "Pick back up something you loved doing years ago, and do it again for 15 minutes.",
     photo: '/assets/journal_coffee.jpg',
   },
   {
     name: 'Relationships', color: '#B85030',
-    line: 'The people in your life, and the version of you each one gets.',
-    theme: 'Notice the memories that come up on their own, and what you feel in your body when they do.',
-    experiment: "Reach out to one person you've drifted away from.",
+    line: "Family, friends, partners, strangers, and the version of you each one gets.",
+    theme: "The relationship you have with your own memories, and how they change each time you tell them.",
+    experiment: "Ask someone how they remember a moment you shared. Tell them as little as you can, and let them go first.",
     photo: '/assets/breathwork_park_test.jpg', pos: 'center 70%',
   },
   {
     name: 'Nature', color: '#2D5A40',
-    line: "Getting outside and paying attention to what's already there.",
-    theme: 'Watch the sunset for 5 minutes, with nothing else to do.',
-    experiment: 'Catch the sunrise, then notice how it felt different from the sunset.',
+    line: "Time outside, and noticing what's been there the whole time.",
+    theme: "Watching the sunset for 5 minutes and noticing which colors disappear first.",
+    experiment: "Catch the sunrise, then notice how it felt different from the sunset.",
     photo: '/assets/nature_card.jpg',
   },
 ]
