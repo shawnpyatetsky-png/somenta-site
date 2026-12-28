@@ -4,45 +4,45 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import Image from 'next/image'
 import { P, serif, photoGrade } from '@/lib/theme'
 
-// The six areas the weekly themes rotate through.
+// The six areas the weekly themes rotate through. Colors match the domain colors used in Circle.
 // Examples are reworded from real past Weekly Themes posts.
-const DOMAINS: { name: string; line: string; theme: string; experiment?: string; photo: string; pos?: string }[] = [
+const DOMAINS: { name: string; color: string; line: string; theme: string; experiment?: string; photo: string; pos?: string }[] = [
   {
-    name: 'Mind',
+    name: 'Mind', color: '#3F5A66',
     line: 'The thoughts you keep having, and where they come from.',
     theme: 'Notice one thought that keeps coming back, and let it be there without trying to fix it.',
     photo: '/assets/journal1.jpg', pos: 'center 60%',
   },
   {
-    name: 'Body',
+    name: 'Body', color: '#C87840',
     line: 'Where you carry things, and what helps them move.',
     theme: 'Notice where you hold tension during the day: your jaw, your shoulders, your belly.',
     experiment: 'Move for 10 minutes breathing only through your nose.',
     photo: '/assets/girls_cozy_2.jpg', pos: '60% center',
   },
   {
-    name: 'Spirit',
+    name: 'Spirit', color: '#6B4E6E',
     line: 'What feels meaningful, and the quiet moments where you notice it.',
     theme: 'Do one everyday chore in complete silence. No phone, no music.',
     experiment: 'Spend a few minutes doing something only because you enjoy it.',
     photo: '/assets/guy_practice.jpg', pos: 'center 35%',
   },
   {
-    name: 'Lifestyle',
+    name: 'Lifestyle', color: '#8A6A3A',
     line: 'Your habits, your routines and the spaces you live in.',
     theme: "Find one object in your home that hasn't moved in years. Why is it still there?",
     experiment: 'Change one thing in a room you spend a lot of time in.',
     photo: '/assets/journal_coffee.jpg',
   },
   {
-    name: 'Relationships',
+    name: 'Relationships', color: '#B85030',
     line: 'The people in your life, and the version of you each one gets.',
     theme: 'Notice the memories that come up on their own, and what you feel in your body when they do.',
     experiment: "Reach out to one person you've drifted away from.",
     photo: '/assets/breathwork_park_test.jpg', pos: 'center 70%',
   },
   {
-    name: 'Nature',
+    name: 'Nature', color: '#2D5A40',
     line: "Getting outside and paying attention to what's already there.",
     theme: 'Watch the sunset for 5 minutes, with nothing else to do.',
     experiment: 'Catch the sunrise, then notice how it felt different from the sunset.',
@@ -80,8 +80,7 @@ const CSS = `
   .dm-seg{cursor:pointer}
   .dm-seg path.dm-arc{transition:fill .35s ease}
   .dm-seg .dm-ico{transition:color .35s ease}
-  .dm-seg:hover path.dm-arc{fill:${P.bgWarm}}
-  .dm-seg.on:hover path.dm-arc{fill:${P.rust}}
+  .dm-seg:not(.on):hover path.dm-arc{fill-opacity:.6}
   .dm-seg:focus{outline:none}
   .dm-seg:focus-visible path.dm-arc{stroke:${P.text};stroke-width:1.5}
   .dm-label{cursor:pointer;transition:fill .3s}
@@ -155,10 +154,10 @@ export default function DomainsSection() {
                     onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActive(i) } }}
                   >
                     <path className="dm-arc" d={arcPath(mid - step / 2 + GAP, mid + step / 2 - GAP)}
-                      fill={on ? P.rust : P.light} stroke={on ? P.rust : P.div} strokeWidth={1} />
+                      fill={on ? dm.color : `${dm.color}1F`} stroke={on ? dm.color : `${dm.color}40`} strokeWidth={1} />
                     <svg className="dm-ico" x={ix - ICON / 2} y={iy - ICON / 2} width={ICON} height={ICON} viewBox="0 0 24 24"
                       fill="none" stroke="currentColor" strokeWidth={1.3} strokeLinecap="round" strokeLinejoin="round"
-                      style={{ color: on ? P.light : P.rust, pointerEvents: 'none' }}>
+                      style={{ color: on ? P.light : dm.color, pointerEvents: 'none' }}>
                       {ICON_PATHS[dm.name]}
                     </svg>
                   </g>
@@ -170,14 +169,14 @@ export default function DomainsSection() {
                   const anchor = Math.abs(x - C) < 4 ? 'middle' : x > C ? 'start' : 'end'
                   return (
                     <text key={dm.name} className="dm-label" x={x} y={y + 6} textAnchor={anchor} onClick={() => setActive(i)}
-                      style={{ ...serif, fontSize: 19, fill: i === active ? P.text : P.muted }}>
+                      style={{ ...serif, fontSize: 19, fill: i === active ? dm.color : P.muted }}>
                       {dm.name}
                     </text>
                   )
                 })}
               </g>
               <text key={d.name} x={C} y={CY + 9} textAnchor="middle" className="dm-in"
-                style={{ ...serif, fontStyle: 'italic', fontSize: d.name.length > 9 ? 24 : 30, fill: P.text }}>
+                style={{ ...serif, fontStyle: 'italic', fontSize: d.name.length > 9 ? 24 : 30, fill: d.color }}>
                 {d.name}
               </text>
             </svg>
@@ -192,7 +191,7 @@ export default function DomainsSection() {
               ))}
             </div>
             <div key={d.name} className="dm-in" style={{ padding: '1.6rem 1.4rem 1.2rem' }}>
-              <h3 style={{ ...serif, fontSize: 'clamp(22px, 2vw, 26px)', fontWeight: 500, color: P.text, margin: 0, lineHeight: 1.2 }}>
+              <h3 style={{ ...serif, fontSize: 'clamp(22px, 2vw, 26px)', fontWeight: 500, color: d.color, margin: 0, lineHeight: 1.2 }}>
                 {d.name}
               </h3>
               <p style={{ fontSize: '0.9rem', color: P.text, opacity: 0.72, lineHeight: 1.7, margin: '0.4rem 0 1.25rem' }}>
