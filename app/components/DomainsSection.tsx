@@ -135,7 +135,7 @@ const CSS = `
   @media (prefers-reduced-motion: reduce){.dm-reveal{opacity:1;transform:none;transition:none}.dm-in{animation:none}.dm-seg path.dm-arc{transition:none}}
 `
 
-export default function DomainsSection() {
+export default function DomainsSection({ asPage = false }: { asPage?: boolean }) {
   const [active, setActive] = useState(0)
   const [tip, setTip] = useState<TipKey | null>(null)
   const [narrow, setNarrow] = useState(false)
@@ -167,14 +167,18 @@ export default function DomainsSection() {
   )
 
   return (
-    <section id="np-domains" className="np-grain" style={{ background: P.bg, padding: '7rem 1.5rem 7rem' }}>
+    <section id="np-domains" className="np-grain" style={{ background: P.bg, padding: asPage ? '8.5rem 1.5rem 3rem' : '7rem 1.5rem 7rem' }}>
       <style>{CSS}</style>
       <div ref={ref} className="dm-reveal" style={{ maxWidth: 1140, margin: '0 auto' }}>
 
         <div style={{ maxWidth: 640, margin: '0 auto 1rem', textAlign: 'center' }}>
-          <h2 style={{ ...serif, margin: 0, fontSize: 'clamp(34px, 4.2vw, 52px)', fontWeight: 400, lineHeight: 1.08, color: P.text, letterSpacing: '-0.018em' }}>
+          {asPage
+            ? <h1 style={{ ...serif, margin: 0, fontSize: 'clamp(38px, 5.4vw, 62px)', fontWeight: 400, lineHeight: 1.08, color: P.text, letterSpacing: '-0.018em' }}>
             Integration isn&apos;t <em>one size fits all.</em>
-          </h2>
+          </h1>
+            : <h2 style={{ ...serif, margin: 0, fontSize: 'clamp(34px, 4.2vw, 52px)', fontWeight: 400, lineHeight: 1.08, color: P.text, letterSpacing: '-0.018em' }}>
+            Integration isn&apos;t <em>one size fits all.</em>
+          </h2>}
           <p style={{ fontSize: '0.95rem', color: P.text, opacity: 0.72, lineHeight: 1.85, margin: '1.25rem 0 0' }}>
             We&apos;ve broken it down into 6 easy-to-follow domains. Every week in our community focuses on one of them, though they&apos;re all connected.
           </p>

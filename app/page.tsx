@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useRef, Fragment } from 'react'
 import ExitPopup from './components/ExitPopup'
-import DomainsSection from './components/DomainsSection'
 import type { ReactNode, CSSProperties } from 'react'
 import Image from 'next/image'
 import { P, serif, bodyText, photoGrade } from '@/lib/theme'
@@ -118,6 +117,7 @@ const CSS = `
   @media(max-width:600px){
     .np-nav-new{display:none!important}
     .np-nav-story{display:none!important}
+    .np-nav-approach{display:none!important}
     .np-hero-new{display:block!important}
   }
 
@@ -439,6 +439,16 @@ function Nav() {
       <div className="np-nav-links" />
       {/* Right cluster: log in (existing members) + primary CTA */}
       <div style={{ justifySelf: 'end', display: 'flex', alignItems: 'center', gap: 'clamp(12px, 2vw, 22px)' }}>
+        <a
+          href="/approach"
+          className="np-nav-link np-nav-approach"
+          style={{
+            textDecoration: 'none', color: P.text,
+            fontSize: '13.5px', letterSpacing: '0.01em', whiteSpace: 'nowrap',
+          }}
+        >
+          Our approach
+        </a>
         <a
           href="/#np-founders"
           className="np-nav-link np-nav-story"
@@ -2002,7 +2012,6 @@ export default function NewPage() {
         <PhilosophySection />
         <PracticeSection />
         <ScheduleSection />
-        <DomainsSection />
         <ChangesSection />
         <FinalCTASection />
         <FoundersSection />
