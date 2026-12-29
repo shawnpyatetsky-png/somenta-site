@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, Fragment } from 'react'
 import ExitPopup from './components/ExitPopup'
+import DomainsSection from './components/DomainsSection'
 import type { ReactNode, CSSProperties } from 'react'
 import Image from 'next/image'
 import { P, serif, bodyText, photoGrade } from '@/lib/theme'
@@ -2001,6 +2002,7 @@ export default function NewPage() {
         <PhilosophySection />
         <PracticeSection />
         <ScheduleSection />
+        <DomainsSection />
         <ChangesSection />
         <FinalCTASection />
         <FoundersSection />
